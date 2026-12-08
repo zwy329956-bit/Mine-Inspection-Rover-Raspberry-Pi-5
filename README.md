@@ -153,7 +153,7 @@
 
 | 端口 | 服务脚本 / `systemd` 单元 | 核心 API 端点 | 职责与容错机制 |
 | ---: | :--- | :--- | :--- |
-| **`:8016`** | [`desktop/bin/lunqu-settings.py`](desktop/bin/lunqu-settings.py)<br>`lunqu-settings.service` | `GET /api/state`<br>`POST /api/set`<br>`POST /api/test_voice` | 全局系统设置中心：调用 `xrandr --output HDMI-2 --brightness` 实时调亮度（40%–115%）、`wpctl` 调 PipeWire 音量（0%–150%）/静音/试听、持久化 4 主题/字号/粗框线/HUD 显隐 |
+| **`:8016`** | [`desktop/bin/lunqu-settings.py`](desktop/bin/lunqu-settings.py)<br>`lunqu-settings.service` | `GET /api/state`<br>`POST /api/set`<br>`POST /api/test-audio` | 全局系统设置中心：调用 `xrandr --output HDMI-2 --brightness` 实时调亮度（40%–115%）、`wpctl` 调 PipeWire 音量（0%–150%）/静音/试听、持久化 4 主题/字号/粗框线/HUD 显隐 |
 | **`:8015`** | `python3 -m http.server`<br>`lunqu-www.service` | `/sensors.html` `/cams.html`<br>`/defects.html` `/map2.html`<br>`/settings.html` `/teleop.html` | 静态前端资产与跨端口主题插件（`lunqu-claude-plugin.js` / CSS）分发 |
 | **`:8002`** | [`services/sensor_reader.py`](services/sensor_reader.py)<br>`sensor-reader.service` | `GET /data` · `GET /history`<br>`GET /cmd?l=&r=`<br>`GET /tune?kp=&ki=&ff=&trim=` | STM32 `/dev/ttyAMA0`（115200）异步读桥：HTTP/1.1 Keep-Alive 10 Hz 遥测输出、30 min 滚动历史抽稀、速度限幅 `±4300` 下发 |
 | **`:8001`** | [`services/cam_stream.py`](services/cam_stream.py)<br>`cam-stream.service` | `GET /stream.mjpg`<br>`GET /zoom?z=1..8`<br>`GET /snap_full` · `/stats.json` | IMX219 CSI 顶板相机 Picamera2 多播 MJPEG、传感器级 `ScalerCrop` 数字变焦、3280×2464 全幅抓拍 + **6 s 无帧自杀拉起看门狗** |
@@ -177,27 +177,45 @@
 
 ### 2. 一键部署与健康巡检
 
+> **仓库外大文件与固件前置说明**：为保持 Git 仓库轻量，本仓未提交大模型权重与二进制固件。首次从零部署时需额外准备：① TinyU-Net 裂缝分割权重 `~/unet.onnx`（1.95 MB）；② Vosk 中文语音模型与播报音频 `~/voice/`；③ 7 寸屏定制 EDID 文件 `/lib/firmware/edid/panel.bin`（供 `cmdline.txt` 注入）；④ 桌面壁纸与 Dock 图标资产（`~/www/assets/`、`~/.local/share/icons/lunqu/`）。
+
 ```bash
 # 1) 安装底层系统规则与音频自愈脚本
 sudo cp system/udev/99-ldlidar.rules /etc/udev/rules.d/ && sudo udevadm control --reload-rules
 sudo cp system/usr_local_bin/hdmi-audio-fix.sh /usr/local/bin/ && sudo chmod +x /usr/local/bin/hdmi-audio-fix.sh
 
 # 2) 部署桌面引擎、前端套件与开机自启
+mkdir -p ~/bin ~/www ~/.config/autostart
 cp -r desktop/bin/* ~/bin/ && chmod +x ~/bin/*.sh ~/bin/*.py
 cp -r desktop/www/* ~/www/
 cp desktop/autostart/*.desktop ~/.config/autostart/
 
-# 3) 注册并启动全部核心 systemd 微服务
+# 3) 部署后端微服务与 SLAM/导航脚本（与 systemd ExecStart 路径一一对应）
+mkdir -p ~/crack_img ~/crack ~/nav/web ~/ros2_ws ~/carto ~/docker_local
+cp services/*.py ~/
+cp -r services/crack_img/* ~/crack_img/
+cp -r services/crack_live/* ~/crack/
+cp -r slam_nav/nav/* ~/nav/
+cp -r slam_nav/ros2_ws/* ~/ros2_ws/
+cp -r slam_nav/carto/* ~/carto/
+cp -r slam_nav/docker/* ~/docker_local/
+cp slam_nav/scripts/*.sh ~/ && chmod +x ~/*.sh ~/ros2_ws/*.sh
+
+# 4) （可选）构建 Docker ROS 2 Jazzy + Cartographer 镜像
+cd ~/docker_local && bash build.sh && bash build2.sh && cd -
+
+# 5) 注册并启动全部核心 systemd 微服务（defect_service 默认 COUNTS_PER_M=8860，与 odom_env.sh 一致）
 sudo cp system/systemd/*.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now \
   lunqu-www lunqu-settings sensor-reader cam-stream mjpeg-relay \
   defect-service imgcrack manual-flow calib-web voice-service lidar-stack hdmi-audio-fix
 
-# 4) 实机一键状态核验
+# 6) 实机一键状态核验
 systemctl is-active lunqu-www lunqu-settings sensor-reader cam-stream mjpeg-relay defect-service manual-flow lidar-stack
 curl -s http://127.0.0.1:8016/api/state
-vcgencmd get_throttled   # 预期输出 throttled=0x0
+curl -s http://127.0.0.1:8003/health   # 核对 counts_per_m=8860.0
+vcgencmd get_throttled                 # 预期输出 throttled=0x0
 ```
 
 ---

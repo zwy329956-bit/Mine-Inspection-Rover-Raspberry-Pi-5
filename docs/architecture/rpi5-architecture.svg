@@ -103,7 +103,7 @@
     <text x="16" y="29" class="nt">系统设置中心 lunqu-settings</text>
     <rect x="302" y="11" width="66" height="24" rx="12" class="pill-o"/>
     <text x="335" y="23" text-anchor="middle" dominant-baseline="central" class="port-o">:8016</text>
-    <text x="16" y="57" class="ns">GET /api/state · POST /api/set · /api/test_voice</text>
+    <text x="16" y="57" class="ns">GET /api/state · POST /api/set · /api/test-audio</text>
     <text x="16" y="82" class="ns">实时调 HDMI-2 亮度 / PipeWire 音量 / 4 主题持久化</text>
   </g>
 

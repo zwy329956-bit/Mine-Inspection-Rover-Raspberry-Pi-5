@@ -7,6 +7,7 @@ User=sleeper
 WorkingDirectory=/home/sleeper
 Environment=XDG_RUNTIME_DIR=/run/user/1000
 Environment=PULSE_SERVER=unix:/run/user/1000/pulse/native
+Environment=COUNTS_PER_M=8860
 ExecStart=/usr/bin/python3 /home/sleeper/defect_service.py
 Restart=always
 RestartSec=3
