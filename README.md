@@ -3,14 +3,14 @@
   <p><strong>轮曲巡检机器人 · 树莓派 5 原生车载桌面引擎、零框架 Web 前端套件与多端口 Python 微服务后端</strong><br>
   GTK3+Cairo 透明 HUD 与悬浮 Dock · 7 套暖羊皮纸/深色双主题 Web 应用 · :8016 跨端口全局设置中心 · 12+ 独立 Python/Docker 后端 API</p>
   <p>
+    <a href="https://robot.qinxuan.xyz/"><img alt="Web Demo · robot.qinxuan.xyz" src="https://img.shields.io/badge/Live%20Site-robot.qinxuan.xyz-C85D3B?style=flat-square&labelColor=1E1D1B"></a>
+    <a href="https://github.com/zwy329956-bit/xunjianending"><img alt="Full Rover Repo · xunjianending" src="https://img.shields.io/badge/Companion%20Repo-xunjianending-2E6844?style=flat-square&labelColor=1E1D1B"></a>
     <img alt="Platform · Raspberry Pi 5" src="https://img.shields.io/badge/Platform-Raspberry%20Pi%205%20(Debian%2013)-D97757?style=flat-square&labelColor=1E1D1B">
     <img alt="Desktop · GTK3 + Cairo" src="https://img.shields.io/badge/Desktop-GTK3%20%2B%20Cairo%20HUD%20%2F%20Dock-4A7C59?style=flat-square&labelColor=1E1D1B">
+    <br>
     <img alt="Frontend · Vanilla HTML/CSS/JS" src="https://img.shields.io/badge/Frontend-Zero--Framework%207%20Apps-C96442?style=flat-square&labelColor=1E1D1B">
     <img alt="Theme · 4 Themes Sync" src="https://img.shields.io/badge/Theme-4%20Themes%20Cross--Port%20Sync-B87D2B?style=flat-square&labelColor=1E1D1B">
-    <br>
     <img alt="Backend · Python 3 Microservices" src="https://img.shields.io/badge/Backend-12%2B%20Python%20Services-4B647D?style=flat-square&labelColor=1E1D1B">
-    <img alt="Display · 1024×600 HDMI-A-2" src="https://img.shields.io/badge/Display-1024%C3%97600%20HDMI--A--2-5E5D59?style=flat-square&labelColor=1E1D1B">
-    <img alt="Ops · 19 Systemd Units" src="https://img.shields.io/badge/Ops-19%20Systemd%20Units-7A776E?style=flat-square&labelColor=1E1D1B">
     <img alt="Codebase · 88 Files / 11.7k+ LOC" src="https://img.shields.io/badge/Core-88%20Files%20%2F%2011.7k%2B%20LOC-3D3C38?style=flat-square&labelColor=1E1D1B">
   </p>
   <p>
@@ -251,6 +251,22 @@ Mine-Inspection-Rover-Raspberry-Pi-5/
 
 ---
 
-<div align="center">
-  <sub>整车 STM32 固件、硬件 BOM 与 84 项实测数据详见主仓：<a href="https://github.com/zwy329956-bit/xunjianending"><code>zwy329956-bit/xunjianending</code></a></sub>
-</div>
+## 项目生态联动与在线展示网站
+
+<table>
+  <tr>
+    <td width="72%" valign="middle">
+      <p><strong>🔗 双仓库分工与协同</strong></p>
+      <ul>
+        <li><strong>本仓 · 树莓派 5 桌面与前后端仓（<code>Mine-Inspection-Rover-Raspberry-Pi-5</code>）</strong>：聚焦车载 1024×600 原生桌面（GTK3+Cairo HUD / 悬浮 Dock）、7 套零框架双主题 Web 应用、<code>:8016</code> 跨端口设置总线及 12+ 独立后端 API。</li>
+        <li><strong>整车全栈主仓 · <a href="https://github.com/zwy329956-bit/xunjianending"><code>zwy329956-bit/xunjianending</code></a></strong>：收录 STM32F103 实时电控固件、完整硬件 BOM 与引脚映射、K210 边缘视觉实验、6 大类 84 项测评证据及项目海报文档。</li>
+      </ul>
+      <p><strong>🌐 项目在线展示网站</strong>：<a href="https://robot.qinxuan.xyz/"><strong>https://robot.qinxuan.xyz/</strong></a><br>
+      <sub>支持手机扫码或 NFC 触碰直接访问，在线浏览整机三维模型、系统架构与巡检演示。</sub></p>
+    </td>
+    <td width="28%" align="center" valign="middle">
+      <a href="https://robot.qinxuan.xyz/"><img src="docs/img/qr-robot-qinxuan.png" width="168" alt="扫码访问项目在线展示网站 https://robot.qinxuan.xyz/"></a><br>
+      <sub><b>扫码直达在线网站</b><br><code>robot.qinxuan.xyz</code></sub>
+    </td>
+  </tr>
+</table>

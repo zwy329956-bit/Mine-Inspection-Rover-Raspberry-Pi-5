@@ -1,14 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 156" width="1120" height="156" role="img" aria-label="树莓派 5 车载桌面与前后端系统核心体量总览">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" width="1200" height="200" role="img" aria-label="树莓派 5 车载桌面与前后端系统核心体量总览">
   <defs>
     <style>
-      .bg { fill: #FAF7F2; stroke: #DFD8CC; stroke-width: 1.5; }
-      .card { fill: #FFFFFF; stroke: #E5DED2; stroke-width: 1.25; }
-      .eyebrow { font-family: "Segoe UI", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11px; font-weight: 600; fill: #7A746B; letter-spacing: 0.6px; }
-      .val { font-family: Georgia, "Times New Roman", "Noto Serif SC", serif; font-size: 26px; font-weight: 700; fill: #1F1E1C; }
+      .bg { fill: #FAF7F2; stroke: #DFD8CC; stroke-width: 2; }
+      .card { fill: #FFFFFF; stroke: #D8CFC0; stroke-width: 1.6; }
+      .eyebrow { font-family: "Segoe UI", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 13px; font-weight: 700; fill: #706A61; letter-spacing: 0.7px; }
+      .val { font-family: Georgia, "Times New Roman", "Noto Serif SC", serif; font-size: 32px; font-weight: 700; fill: #181715; }
+      .unit { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; font-size: 16px; font-weight: 700; fill: #4E4942; }
       .val-accent { fill: #C85D3B; }
-      .val-green { fill: #3E6B4C; }
-      .val-blue { fill: #3B5B78; }
-      .sub { font-family: "Segoe UI", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11.5px; fill: #5D5851; }
+      .val-green { fill: #2E6844; }
+      .val-blue { fill: #2F5577; }
+      .sub { font-family: "Segoe UI", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 14px; font-weight: 600; fill: #4A453E; }
       .bar-orange { fill: #D97757; }
       .bar-slate { fill: #4B647D; }
       .bar-green { fill: #4A7C59; }
@@ -18,59 +19,65 @@
     </style>
   </defs>
 
-  <rect x="1" y="1" width="1118" height="154" rx="14" class="bg"/>
+  <rect x="2" y="2" width="1196" height="196" rx="16" class="bg"/>
 
-  <g transform="translate(18, 18)">
-    <rect width="170" height="120" rx="10" class="card"/>
-    <rect x="0" y="0" width="170" height="4" rx="2" class="bar-orange"/>
-    <text x="14" y="28" class="eyebrow">DESKTOP ENGINE</text>
-    <text x="14" y="66" class="val val-accent">GTK3 <tspan font-size="14" font-weight="600" fill="#5D5851">+ Cairo</tspan></text>
-    <text x="14" y="88" class="sub">透明实时 HUD + 悬浮 Dock</text>
-    <text x="14" y="106" class="sub">1024×600 HDMI-A-2 原生</text>
+  <!-- Card 1 -->
+  <g transform="translate(20, 20)">
+    <rect width="182" height="160" rx="12" class="card"/>
+    <rect x="0" y="0" width="182" height="6" rx="3" class="bar-orange"/>
+    <text x="14" y="34" class="eyebrow">DESKTOP OS</text>
+    <text x="14" y="78" class="val val-accent">GTK3</text>
+    <text x="14" y="106" class="sub">透明 HUD + 悬浮 Dock</text>
+    <text x="14" y="132" class="sub">1024×600 原生输出</text>
   </g>
 
-  <g transform="translate(200, 18)">
-    <rect width="170" height="120" rx="10" class="card"/>
-    <rect x="0" y="0" width="170" height="4" rx="2" class="bar-clay"/>
-    <text x="14" y="28" class="eyebrow">WEB FRONTEND</text>
-    <text x="14" y="66" class="val">7 <tspan font-size="14" font-weight="600" fill="#5D5851">Car-PC Apps</tspan></text>
-    <text x="14" y="88" class="sub">零框架原生 HTML/CSS/JS</text>
-    <text x="14" y="106" class="sub">贝塞尔波形 · 980×455 窗口</text>
+  <!-- Card 2 -->
+  <g transform="translate(216, 20)">
+    <rect width="182" height="160" rx="12" class="card"/>
+    <rect x="0" y="0" width="182" height="6" rx="3" class="bar-clay"/>
+    <text x="14" y="34" class="eyebrow">WEB FRONTEND</text>
+    <text x="14" y="78" class="val">7 <tspan class="unit">套应用</tspan></text>
+    <text x="14" y="106" class="sub">零框架原生 HTML/JS</text>
+    <text x="14" y="132" class="sub">贝塞尔平滑波形</text>
   </g>
 
-  <g transform="translate(382, 18)">
-    <rect width="170" height="120" rx="10" class="card"/>
-    <rect x="0" y="0" width="170" height="4" rx="2" class="bar-amber"/>
-    <text x="14" y="28" class="eyebrow">THEME SYNC</text>
-    <text x="14" y="66" class="val val-accent">4 <tspan font-size="14" font-weight="600" fill="#5D5851">Themes</tspan></text>
-    <text x="14" y="88" class="sub">暖羊皮纸默认 · 一键深浅</text>
-    <text x="14" y="106" class="sub">:8016 跨端口实时全局同步</text>
+  <!-- Card 3 -->
+  <g transform="translate(412, 20)">
+    <rect width="182" height="160" rx="12" class="card"/>
+    <rect x="0" y="0" width="182" height="6" rx="3" class="bar-amber"/>
+    <text x="14" y="34" class="eyebrow">THEME SYNC</text>
+    <text x="14" y="78" class="val val-accent">4 <tspan class="unit">套主题</tspan></text>
+    <text x="14" y="106" class="sub">暖羊皮纸默认</text>
+    <text x="14" y="132" class="sub">:8016 跨端口同步</text>
   </g>
 
-  <g transform="translate(564, 18)">
-    <rect width="170" height="120" rx="10" class="card"/>
-    <rect x="0" y="0" width="170" height="4" rx="2" class="bar-slate"/>
-    <text x="14" y="28" class="eyebrow">BACKEND APIS</text>
-    <text x="14" y="66" class="val val-blue">12+ <tspan font-size="14" font-weight="600" fill="#5D5851">Services</tspan></text>
-    <text x="14" y="88" class="sub">端口 :8000 – :8016 解耦</text>
-    <text x="14" y="106" class="sub">REST · MJPEG · WebSocket</text>
+  <!-- Card 4 -->
+  <g transform="translate(608, 20)">
+    <rect width="182" height="160" rx="12" class="card"/>
+    <rect x="0" y="0" width="182" height="6" rx="3" class="bar-slate"/>
+    <text x="14" y="34" class="eyebrow">BACKEND APIS</text>
+    <text x="14" y="78" class="val val-blue">12+ <tspan class="unit">服务</tspan></text>
+    <text x="14" y="106" class="sub">:8000 – :8016 解耦</text>
+    <text x="14" y="132" class="sub">REST · MJPEG · WS</text>
   </g>
 
-  <g transform="translate(746, 18)">
-    <rect width="170" height="120" rx="10" class="card"/>
-    <rect x="0" y="0" width="170" height="4" rx="2" class="bar-green"/>
-    <text x="14" y="28" class="eyebrow">SYSTEM OPS</text>
-    <text x="14" y="66" class="val val-green">19 <tspan font-size="14" font-weight="600" fill="#5D5851">Units</tspan></text>
-    <text x="14" y="88" class="sub">systemd 看门狗 + 音频自愈</text>
-    <text x="14" y="106" class="sub">xrandr 亮度 · wpctl 音量</text>
+  <!-- Card 5 -->
+  <g transform="translate(804, 20)">
+    <rect width="182" height="160" rx="12" class="card"/>
+    <rect x="0" y="0" width="182" height="6" rx="3" class="bar-green"/>
+    <text x="14" y="34" class="eyebrow">SYSTEM OPS</text>
+    <text x="14" y="78" class="val val-green">19 <tspan class="unit">单元</tspan></text>
+    <text x="14" y="106" class="sub">systemd 看门狗</text>
+    <text x="14" y="132" class="sub">亮度/音量实时控制</text>
   </g>
 
-  <g transform="translate(928, 18)">
-    <rect width="174" height="120" rx="10" class="card"/>
-    <rect x="0" y="0" width="174" height="4" rx="2" class="bar-charcoal"/>
-    <text x="14" y="28" class="eyebrow">PI 5 CODEBASE</text>
-    <text x="14" y="66" class="val">88 <tspan font-size="14" font-weight="600" fill="#5D5851">Files</tspan></text>
-    <text x="14" y="88" class="sub">11,758 行树莓派端源码</text>
-    <text x="14" y="106" class="sub">全套实机现截 UI 验收</text>
+  <!-- Card 6 -->
+  <g transform="translate(1000, 20)">
+    <rect width="180" height="160" rx="12" class="card"/>
+    <rect x="0" y="0" width="180" height="6" rx="3" class="bar-charcoal"/>
+    <text x="14" y="34" class="eyebrow">PI 5 CODEBASE</text>
+    <text x="14" y="78" class="val">88 <tspan class="unit">文件</tspan></text>
+    <text x="14" y="106" class="sub">11,758 行核心源码</text>
+    <text x="14" y="132" class="sub">9 张实机现截 UI</text>
   </g>
 </svg>

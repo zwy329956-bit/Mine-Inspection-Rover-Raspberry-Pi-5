@@ -1,169 +1,172 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" width="1120" height="520" role="img" aria-label="树莓派 5 前后端分离架构与跨端口通信拓扑">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 780" width="1280" height="780" role="img" aria-label="树莓派 5 车载桌面与前后端分离架构拓扑">
   <defs>
-    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4A4640"/>
     </marker>
-    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#C85D3B"/>
     </marker>
-    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3E6B4C"/>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2E6844"/>
     </marker>
     <style>
-      .canvas { fill: #FAF7F2; stroke: #DFD8CC; stroke-width: 1.5; }
-      .band { fill: #F2ECE1; stroke: #DDD4C5; stroke-width: 1.2; }
-      .band-fe { fill: #FFFBF4; stroke: #DFC9AE; stroke-width: 1.3; }
-      .band-be { fill: #F3F6F9; stroke: #C8D6E3; stroke-width: 1.3; }
-      .node { fill: #FFFFFF; stroke: #D6CEC0; stroke-width: 1.3; }
-      .node-accent { fill: #FFF7F2; stroke: #D97757; stroke-width: 1.5; }
-      .node-green { fill: #F4FAF6; stroke: #4A7C59; stroke-width: 1.5; }
-      .node-blue { fill: #F5F9FC; stroke: #4B647D; stroke-width: 1.5; }
-      .title { font-family: Georgia, "Noto Serif SC", serif; font-size: 18px; font-weight: 700; fill: #1F1E1C; }
-      .subtitle { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #6B655D; }
-      .band-title { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; font-size: 12px; font-weight: 700; fill: #4E4942; letter-spacing: 0.4px; }
-      .nt { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; font-size: 12.5px; font-weight: 700; fill: #23211E; }
-      .ns { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; font-size: 10.5px; fill: #605A52; }
-      .port { font-family: Consolas, monospace; font-size: 10.5px; font-weight: 700; fill: #C85D3B; }
-      .port-b { font-family: Consolas, monospace; font-size: 10.5px; font-weight: 700; fill: #3B5B78; }
-      .port-g { font-family: Consolas, monospace; font-size: 10.5px; font-weight: 700; fill: #3E6B4C; }
-      .edge { stroke: #4A4640; stroke-width: 1.5; fill: none; }
-      .edge-o { stroke: #C85D3B; stroke-width: 1.6; fill: none; }
-      .edge-g { stroke: #3E6B4C; stroke-width: 1.6; fill: none; }
+      .canvas { fill: #FAF7F2; stroke: #DFD8CC; stroke-width: 2; }
+      .band-fe { fill: #FFFBF4; stroke: #DFC9AE; stroke-width: 1.6; }
+      .band-be { fill: #F3F7FA; stroke: #C2D3E2; stroke-width: 1.6; }
+      .band-os { fill: #F2ECE1; stroke: #DDD4C5; stroke-width: 1.6; }
+      .node { fill: #FFFFFF; stroke: #D2C8B8; stroke-width: 1.6; }
+      .node-accent { fill: #FFF8F3; stroke: #D97757; stroke-width: 1.8; }
+      .node-green { fill: #F4FAF6; stroke: #3E7B54; stroke-width: 1.8; }
+      .node-blue { fill: #F6FAFD; stroke: #446582; stroke-width: 1.8; }
+      .title { font-family: Georgia, "Noto Serif SC", "Microsoft YaHei", serif; font-size: 24px; font-weight: 700; fill: #181715; }
+      .subtitle { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; font-size: 14.5px; font-weight: 500; fill: #5E5850; }
+      .band-title { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; font-size: 15px; font-weight: 700; fill: #3E3A34; letter-spacing: 0.4px; }
+      .nt { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; font-size: 16.5px; font-weight: 700; fill: #1C1A18; }
+      .ns { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; font-size: 13.5px; font-weight: 500; fill: #4A453E; }
+      .pill-o { fill: #FCECE4; stroke: #D97757; stroke-width: 1.2; }
+      .pill-b { fill: #E7F0F8; stroke: #446582; stroke-width: 1.2; }
+      .pill-g { fill: #E5F4EA; stroke: #3E7B54; stroke-width: 1.2; }
+      .port-o { font-family: Consolas, "Courier New", monospace; font-size: 13px; font-weight: 700; fill: #B34B2B; }
+      .port-b { font-family: Consolas, "Courier New", monospace; font-size: 13px; font-weight: 700; fill: #2E5272; }
+      .port-g { font-family: Consolas, "Courier New", monospace; font-size: 13px; font-weight: 700; fill: #2A6340; }
+      .edge { stroke: #4A4640; stroke-width: 2; fill: none; }
+      .edge-o { stroke: #C85D3B; stroke-width: 2.2; fill: none; }
+      .edge-g { stroke: #2E6844; stroke-width: 2.2; fill: none; }
     </style>
   </defs>
 
-  <rect x="1" y="1" width="1118" height="518" rx="14" class="canvas"/>
-  <text x="26" y="34" class="title">Raspberry Pi 5 车载桌面与前后端分离架构拓扑</text>
-  <text x="26" y="54" class="subtitle">原生 GTK3+Cairo 桌面层 + 零框架静态 Web 前端（:8015）+ 统一主题状态总线（:8016）+ 独立 Python/Docker 后端微服务（:8000–:8013）</text>
+  <rect x="2" y="2" width="1276" height="776" rx="16" class="canvas"/>
+  <text x="32" y="44" class="title">Raspberry Pi 5 车载桌面与前后端分离架构拓扑</text>
+  <text x="32" y="70" class="subtitle">原生 GTK3 + Cairo 桌面层 · 零框架静态 Web 前端（:8015）· 跨端口主题状态总线（:8016）· 独立 Python / Docker 后端 API（:8000–:8013）</text>
 
-  <!-- Layer 1: Native Desktop + Frontend UI -->
-  <rect x="22" y="72" width="1076" height="156" rx="10" class="band-fe"/>
-  <text x="36" y="92" class="band-title">FRONTEND &amp; DESKTOP LAYER · 1024×600 原生车载桌面引擎与 7 套 Web 应用前端</text>
+  <!-- LAYER 1: FRONTEND & DESKTOP -->
+  <rect x="26" y="92" width="1228" height="202" rx="12" class="band-fe"/>
+  <text x="44" y="120" class="band-title">LAYER 1 · 原生车载桌面引擎与 7 套零框架 Web 应用前端（1024×600）</text>
 
-  <!-- Native Desktop -->
-  <g transform="translate(36, 104)">
-    <rect width="236" height="110" rx="8" class="node-green"/>
-    <text x="12" y="22" class="nt">GTK3 + Cairo 原生桌面套件</text>
-    <text x="12" y="42" class="ns">• lunqu-hud.py：透明实时仪表盘</text>
-    <text x="12" y="59" class="ns">  CPU/内存/FPS圆环 + 4传感 + 6心跳</text>
-    <text x="12" y="77" class="ns">• lunqu-dock.py：XShape 悬浮 Dock</text>
-    <text x="12" y="94" class="ns">• lunqu-app.sh：980×455 独立窗</text>
+  <!-- Card 1A: GTK3 Desktop -->
+  <g transform="translate(44, 134)">
+    <rect width="340" height="142" rx="10" class="node-green"/>
+    <text x="16" y="28" class="nt">GTK3 + Cairo 原生桌面套件</text>
+    <text x="16" y="56" class="ns">• lunqu-hud.py：透明实时 HUD 仪表盘</text>
+    <text x="16" y="80" class="ns">  CPU / 内存 / FPS 圆环 + 4 传感 + 6 心跳</text>
+    <text x="16" y="104" class="ns">• lunqu-dock.py：XShape 圆角悬浮 Dock</text>
+    <text x="16" y="128" class="ns">• lunqu-app.sh：980×455 独立应用窗</text>
   </g>
 
-  <!-- Static Web Suite -->
-  <g transform="translate(288, 104)">
-    <rect width="468" height="110" rx="8" class="node-accent"/>
-    <text x="12" y="22" class="nt">7 套零框架车载 Web 应用（Chromium --app / 移动端浏览器）</text>
-    <text x="416" y="22" class="port">:8015</text>
-    <text x="12" y="42" class="ns">• sensors.html：Catmull-Rom 贝塞尔波形 + Bento Grid    • cams.html：双摄 30fps + 1–4× 变焦</text>
-    <text x="12" y="60" class="ns">• defects.html：KPI 4 联卡 + SQLite 缺陷图墙/PDF      • map2.html：Canvas 2D 实时点云栅格</text>
-    <text x="12" y="78" class="ns">• settings.html：亮度/音量/4 主题/字号/HUD 控制台      • :8010 六步巡检  ·  :8005 五步标定</text>
-    <text x="12" y="96" class="ns">★ 统一视觉规范：Claude 暖羊皮纸 #f4ede1 默认 · WCAG AAA #11100e 浓墨 · 2.2px 粗框线</text>
+  <!-- Card 1B: 7 Web Apps -->
+  <g transform="translate(402, 134)">
+    <rect width="468" height="142" rx="10" class="node-accent"/>
+    <text x="16" y="28" class="nt">7 套零框架车载 Web 应用</text>
+    <rect x="386" y="10" width="66" height="24" rx="12" class="pill-o"/>
+    <text x="419" y="27" text-anchor="middle" class="port-o">:8015</text>
+    <text x="16" y="56" class="ns">• sensors.html（贝塞尔波形）· cams.html（双摄 30fps）</text>
+    <text x="16" y="80" class="ns">• defects.html（SQLite 图墙）· map2.html（激光栅格）</text>
+    <text x="16" y="104" class="ns">• settings.html（设置中心）· :8010 巡检 · :8005 标定</text>
+    <text x="16" y="128" class="ns">★ 暖羊皮纸 #f4ede1 默认 · WCAG AAA · 2.2px 粗框线</text>
   </g>
 
-  <!-- Theme Plugin -->
-  <g transform="translate(772, 104)">
-    <rect width="310" height="110" rx="8" class="node-accent"/>
-    <text x="12" y="22" class="nt">跨端口主题与插件总线</text>
-    <text x="12" y="42" class="ns">• lunqu-claude-plugin.js（全页面注入）</text>
-    <text x="12" y="59" class="ns">• claude-theme.css + guizang-midnight.css</text>
-    <text x="12" y="77" class="ns">• localStorage 首屏防闪烁 + :8016 异步同步</text>
-    <text x="12" y="95" class="ns">• 底部快捷栏一键深浅切换 + iframe postMessage</text>
+  <!-- Card 1C: Cross-Port Theme Bus -->
+  <g transform="translate(888, 134)">
+    <rect width="348" height="142" rx="10" class="node-accent"/>
+    <text x="16" y="28" class="nt">跨端口主题与插件总线</text>
+    <text x="16" y="56" class="ns">• lunqu-claude-plugin.js（全页面注入）</text>
+    <text x="16" y="80" class="ns">• claude-theme.css + guizang-midnight.css</text>
+    <text x="16" y="104" class="ns">• localStorage 防闪烁 + :8016 实时同步</text>
+    <text x="16" y="128" class="ns">• 底部一键深浅切换 + iframe postMessage</text>
   </g>
 
-  <!-- Layer 2: Backend Microservices -->
-  <rect x="22" y="254" width="1076" height="132" rx="10" class="band-be"/>
-  <text x="36" y="274" class="band-title">BACKEND MICROSERVICES LAYER · Python 标准库 ThreadingHTTPServer + Docker ROS 2（JSON / MJPEG / WS）</text>
+  <!-- LAYER 2: BACKEND MICROSERVICES (2 rows x 3 cols = HUGE room, ZERO overlap!) -->
+  <rect x="26" y="324" width="1228" height="278" rx="12" class="band-be"/>
+  <text x="44" y="352" class="band-title">LAYER 2 · 后端微服务 API 集群（Python 标准库 ThreadingHTTPServer + Docker ROS 2）</text>
 
-  <g transform="translate(36, 286)">
-    <rect width="166" height="86" rx="8" class="node-accent"/>
-    <text x="10" y="20" class="nt">lunqu-settings</text>
-    <text x="124" y="20" class="port">:8016</text>
-    <text x="10" y="39" class="ns">GET /api/state</text>
-    <text x="10" y="55" class="ns">POST /api/set · /test</text>
-    <text x="10" y="71" class="ns">配置落盘 + 系统控制</text>
+  <!-- Row 2A -->
+  <g transform="translate(44, 368)">
+    <rect width="380" height="102" rx="10" class="node-accent"/>
+    <text x="16" y="28" class="nt">系统设置中心 lunqu-settings</text>
+    <rect x="298" y="10" width="66" height="24" rx="12" class="pill-o"/>
+    <text x="331" y="27" text-anchor="middle" class="port-o">:8016</text>
+    <text x="16" y="56" class="ns">GET /api/state · POST /api/set · /api/test_voice</text>
+    <text x="16" y="82" class="ns">实时调 HDMI-2 亮度 / PipeWire 音量 / 4 主题持久化</text>
   </g>
 
-  <g transform="translate(214, 286)">
-    <rect width="166" height="86" rx="8" class="node-blue"/>
-    <text x="10" y="20" class="nt">sensor_reader</text>
-    <text x="124" y="20" class="port-b">:8002</text>
-    <text x="10" y="39" class="ns">GET /data (10Hz)</text>
-    <text x="10" y="55" class="ns">/cmd · /tune · /history</text>
-    <text x="10" y="71" class="ns">Keep-Alive + CORS</text>
+  <g transform="translate(444, 368)">
+    <rect width="380" height="102" rx="10" class="node-blue"/>
+    <text x="16" y="28" class="nt">串口遥测桥 sensor_reader</text>
+    <rect x="298" y="10" width="66" height="24" rx="12" class="pill-b"/>
+    <text x="331" y="27" text-anchor="middle" class="port-b">:8002</text>
+    <text x="16" y="56" class="ns">GET /data (10 Hz) · /cmd · /tune · /history</text>
+    <text x="16" y="82" class="ns">STM32 /dev/ttyAMA0 Keep-Alive + CORS 桥接</text>
   </g>
 
-  <g transform="translate(392, 286)">
-    <rect width="166" height="86" rx="8" class="node-blue"/>
-    <text x="10" y="20" class="nt">双摄视频后端</text>
-    <text x="90" y="20" class="port-b">:8001/:8013</text>
-    <text x="10" y="39" class="ns">IMX219 Picamera2</text>
-    <text x="10" y="55" class="ns">USB FFmpeg 30fps</text>
-    <text x="10" y="71" class="ns">6s / 4s 断流看门狗</text>
+  <g transform="translate(844, 368)">
+    <rect width="392" height="102" rx="10" class="node-blue"/>
+    <text x="16" y="28" class="nt">双摄视频推流后端</text>
+    <rect x="256" y="10" width="120" height="24" rx="12" class="pill-b"/>
+    <text x="316" y="27" text-anchor="middle" class="port-b">:8001 / :8013</text>
+    <text x="16" y="56" class="ns">IMX219 Picamera2 1–8× 变焦 · USB FFmpeg 30fps</text>
+    <text x="16" y="82" class="ns">内置 6 s CSI 无帧看门狗 + 4 s FFmpeg 强杀重建</text>
   </g>
 
-  <g transform="translate(570, 286)">
-    <rect width="166" height="86" rx="8" class="node-blue"/>
-    <text x="10" y="20" class="nt">defect &amp; report</text>
-    <text x="90" y="20" class="port-b">:8003/:8008</text>
-    <text x="10" y="39" class="ns">SQLite 缺陷库 + 图墙</text>
-    <text x="10" y="55" class="ns">/report.pdf 无头导出</text>
-    <text x="10" y="71" class="ns">/speak PipeWire 播报</text>
+  <!-- Row 2B -->
+  <g transform="translate(44, 486)">
+    <rect width="380" height="102" rx="10" class="node-blue"/>
+    <text x="16" y="28" class="nt">取证与裂缝检测服务</text>
+    <rect x="244" y="10" width="120" height="24" rx="12" class="pill-b"/>
+    <text x="304" y="27" text-anchor="middle" class="port-b">:8003 / :8008</text>
+    <text x="16" y="56" class="ns">/capture · /gallery · /report.pdf · /speak</text>
+    <text x="16" y="82" class="ns">TinyU-Net ONNX 95ms · SQLite 缺陷库 · 12 向顶帽</text>
   </g>
 
-  <g transform="translate(748, 286)">
-    <rect width="166" height="86" rx="8" class="node-green"/>
-    <text x="10" y="20" class="nt">流程 · 标定 · 语音</text>
-    <text x="72" y="20" class="port-g">:8010/:05/:09</text>
-    <text x="10" y="39" class="ns">manual_flow 六步态</text>
-    <text x="10" y="55" class="ns">calib_server 五步标定</text>
-    <text x="10" y="71" class="ns">voice_service /events</text>
+  <g transform="translate(444, 486)">
+    <rect width="380" height="102" rx="10" class="node-green"/>
+    <text x="16" y="28" class="nt">巡检流程 · 标定 · 离线语音</text>
+    <rect x="228" y="10" width="136" height="24" rx="12" class="pill-g"/>
+    <text x="296" y="27" text-anchor="middle" class="port-g">:8010/:05/:09</text>
+    <text x="16" y="56" class="ns">manual_flow 六步态 · calib_server 五步标定</text>
+    <text x="16" y="82" class="ns">voice_service Vosk 长轮询 /events + 回声抑制</text>
   </g>
 
-  <g transform="translate(926, 286)">
-    <rect width="156" height="86" rx="8" class="node-blue"/>
-    <text x="10" y="20" class="nt">Docker ROS 2</text>
-    <text x="72" y="20" class="port-b">:8000/:9090</text>
-    <text x="10" y="39" class="ns">rosbridge WebSocket</text>
-    <text x="10" y="55" class="ns">Cartographer 2D 栅格</text>
-    <text x="10" y="71" class="ns">wheel_odom 去重</text>
+  <g transform="translate(844, 486)">
+    <rect width="392" height="102" rx="10" class="node-blue"/>
+    <text x="16" y="28" class="nt">Docker ROS 2 建图代理</text>
+    <rect x="256" y="10" width="120" height="24" rx="12" class="pill-b"/>
+    <text x="316" y="27" text-anchor="middle" class="port-b">:8000 / :9090</text>
+    <text x="16" y="56" class="ns">rosbridge WebSocket 推流 · Cartographer 2D</text>
+    <text x="16" y="82" class="ns">去重 wheel_odom.py + 栅格节点自动重启环</text>
   </g>
 
-  <!-- Layer 3: OS & Hardware Integration -->
-  <rect x="22" y="410" width="1076" height="86" rx="10" class="band"/>
-  <text x="36" y="430" class="band-title">OS &amp; HARDWARE ADAPTER LAYER · Debian 13 trixie · Systemd 运维与外设桥接</text>
+  <!-- LAYER 3: OS & HARDWARE -->
+  <rect x="26" y="630" width="1228" height="124" rx="12" class="band-os"/>
+  <text x="44" y="658" class="band-title">LAYER 3 · Debian 13 trixie 底层系统、硬件适配与 Systemd 进程托管</text>
 
-  <g transform="translate(36, 440)">
-    <rect width="248" height="44" rx="7" class="node"/>
-    <text x="12" y="19" class="nt">显示与音频控制</text>
-    <text x="12" y="35" class="ns">xrandr HDMI-2 · wpctl · hdmi-audio-fix.sh</text>
+  <g transform="translate(44, 672)">
+    <rect width="286" height="66" rx="9" class="node"/>
+    <text x="14" y="26" class="nt">显示与音频控制</text>
+    <text x="14" y="50" class="ns">xrandr HDMI-2 · wpctl · audio-fix</text>
   </g>
-  <g transform="translate(300, 440)">
-    <rect width="248" height="44" rx="7" class="node"/>
-    <text x="12" y="19" class="nt">串口与相机设备</text>
-    <text x="12" y="35" class="ns">/dev/ttyAMA0 · CAM0 IMX219 · /dev/video0</text>
+  <g transform="translate(346, 672)">
+    <rect width="286" height="66" rx="9" class="node"/>
+    <text x="14" y="26" class="nt">外设总线与设备锁定</text>
+    <text x="14" y="50" class="ns">/dev/ttyAMA0 · CAM0 · /dev/ldlidar</text>
   </g>
-  <g transform="translate(564, 440)">
-    <rect width="248" height="44" rx="7" class="node"/>
-    <text x="12" y="19" class="nt">持久化与配置基线</text>
-    <text x="12" y="35" class="ns">lunqu-settings.json · defects.db · udev</text>
+  <g transform="translate(648, 672)">
+    <rect width="286" height="66" rx="9" class="node"/>
+    <text x="14" y="26" class="nt">本地状态持久化</text>
+    <text x="14" y="50" class="ns">lunqu-settings.json · defects.db</text>
   </g>
-  <g transform="translate(828, 440)">
-    <rect width="254" height="44" rx="7" class="node"/>
-    <text x="12" y="19" class="nt">Systemd 进程托管</text>
-    <text x="12" y="35" class="ns">19 套单元 · XDG_RUNTIME_DIR · 自动拉起</text>
+  <g transform="translate(950, 672)">
+    <rect width="286" height="66" rx="9" class="node"/>
+    <text x="14" y="26" class="nt">Systemd 生产运维</text>
+    <text x="14" y="50" class="ns">19 套单元 · XDG_RUNTIME_DIR</text>
   </g>
 
-  <!-- Arrows -->
-  <path d="M 154 214 L 154 240 L 296 240 L 296 284" class="edge-g" marker-end="url(#arr-green)"/>
-  <path d="M 522 214 L 522 242 L 475 242 L 475 284" class="edge" marker-end="url(#arr-dark)"/>
-  <path d="M 522 242 L 653 242 L 653 284" class="edge" marker-end="url(#arr-dark)"/>
-  <path d="M 522 242 L 831 242 L 831 284" class="edge" marker-end="url(#arr-dark)"/>
-  <path d="M 522 242 L 1004 242 L 1004 284" class="edge" marker-end="url(#arr-dark)"/>
-  <path d="M 927 214 L 927 234 L 119 234 L 119 284" class="edge-o" marker-end="url(#arr-orange)"/>
+  <!-- Connectors -->
+  <path d="M 214 276 L 214 306 L 634 306 L 634 366" class="edge-g" marker-end="url(#arr-green)"/>
+  <path d="M 636 276 L 636 306 L 1040 306 L 1040 366" class="edge" marker-end="url(#arr-dark)"/>
+  <path d="M 1062 276 L 1062 296 L 234 296 L 234 366" class="edge-o" marker-end="url(#arr-orange)"/>
 
-  <path d="M 119 372 L 119 438" class="edge-o" marker-end="url(#arr-orange)"/>
-  <path d="M 475 372 L 475 438" class="edge" marker-end="url(#arr-dark)"/>
-  <path d="M 653 372 L 653 438" class="edge" marker-end="url(#arr-dark)"/>
-  <path d="M 960 372 L 960 438" class="edge" marker-end="url(#arr-dark)"/>
+  <path d="M 187 602 L 187 670" class="edge-o" marker-end="url(#arr-orange)"/>
+  <path d="M 489 602 L 489 670" class="edge" marker-end="url(#arr-dark)"/>
+  <path d="M 791 602 L 791 670" class="edge" marker-end="url(#arr-dark)"/>
+  <path d="M 1093 602 L 1093 670" class="edge" marker-end="url(#arr-dark)"/>
 </svg>
