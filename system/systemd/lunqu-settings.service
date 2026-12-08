@@ -1,0 +1,15 @@
+[Unit]
+Description=Lunqu System Settings Service (:8016)
+After=network.target graphical.target
+
+[Service]
+Type=simple
+User=sleeper
+Environment=DISPLAY=:0
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+ExecStart=/usr/bin/python3 /home/sleeper/bin/lunqu-settings.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

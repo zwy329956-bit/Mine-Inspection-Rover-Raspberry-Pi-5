@@ -1,0 +1,14 @@
+[Unit]
+Description=Image crack detection (8008)
+After=network.target
+
+[Service]
+User=sleeper
+WorkingDirectory=/home/sleeper/crack_img
+ExecStart=/usr/bin/python3 /home/sleeper/crack_img/imgcrack.py
+Restart=on-failure
+RestartSec=2
+Nice=-5
+
+[Install]
+WantedBy=multi-user.target

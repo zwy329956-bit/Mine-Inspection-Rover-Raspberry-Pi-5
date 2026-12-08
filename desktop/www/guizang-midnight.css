@@ -1,0 +1,209 @@
+:root {
+  /* DEFAULT = Claude 暖羊皮纸 · 极强对比版 (WCAG AAA > 14:1) */
+  --bg: #f3ece0;
+  --surface: #fcfaf4;
+  --surface-2: #ebe1cf;
+  --line: #26221c;
+  --line-strong: #11100e;
+  --ink: #11100e;
+  --muted: #2f2a22;
+  --accent: #b86818;
+  --accent-ink: #ffffff;
+  --badge-bg: #e7dcc8;
+  --good-fg: #14532d;
+  --good-bg: #dcfce7;
+  --warn-fg: #92400e;
+  --warn-bg: #fef3c7;
+  --bad-fg: #991b1b;
+  --bad-bg: #fee2e2;
+  --bw: 2.2px;
+  --font-claude: "Georgia", "Noto Serif CJK SC", "DejaVu Serif", serif;
+}
+
+html[data-border="thin"] { --bw: 1.2px; }
+
+/* Default & data-bg="parchment": Claude 暖羊皮纸 */
+html, body, html[data-bg="parchment"], html[data-bg="parchment"] body {
+  background-color: #f3ece0 !important;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(184, 104, 24, 0.09), transparent 52%),
+    linear-gradient(180deg, #f7f1e6 0%, #ebe0cd 100%) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+  color: var(--ink) !important;
+  font-family: var(--font-claude) !important;
+  font-weight: 600 !important;
+  text-shadow: none !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Kill ALL blurry dark text-shadows in parchment mode (root cause of muddy black text!) */
+html:not([data-bg="frost"]):not([data-bg="topo"]):not([data-bg="bedrock"]) *,
+html[data-bg="parchment"] * {
+  text-shadow: none !important;
+}
+
+/* Dark Theme A: 巡巡柔焦 */
+html[data-bg="frost"] {
+  --bg: #121620;
+  --surface: rgba(18, 22, 30, 0.84);
+  --surface-2: rgba(26, 32, 44, 0.92);
+  --line: rgba(238, 224, 194, 0.62);
+  --line-strong: #f7f1e3;
+  --ink: #f7f1e3;
+  --muted: #ded4c3;
+  --accent: #e0aa4f;
+  --accent-ink: #11100e;
+  --badge-bg: rgba(12, 15, 22, 0.82);
+  --good-fg: #86efac;
+  --good-bg: rgba(20, 83, 45, 0.45);
+  --warn-fg: #fcd34d;
+  --warn-bg: rgba(146, 64, 14, 0.45);
+  --bad-fg: #fca5a5;
+  --bad-bg: rgba(153, 27, 27, 0.45);
+}
+html[data-bg="frost"], html[data-bg="frost"] body {
+  background-color: #121620 !important;
+  background-image: url("http://127.0.0.1:8015/assets/bg-xunxun-frost.jpg") !important;
+}
+
+/* Dark Theme B: 暖炭等高线 */
+html[data-bg="topo"] {
+  --bg: #171513;
+  --surface: rgba(22, 20, 18, 0.88);
+  --surface-2: rgba(32, 29, 25, 0.94);
+  --line: rgba(238, 224, 194, 0.60);
+  --line-strong: #f7f1e3;
+  --ink: #f7f1e3;
+  --muted: #ded4c3;
+  --accent: #e0aa4f;
+  --accent-ink: #11100e;
+  --badge-bg: rgba(14, 13, 12, 0.82);
+  --good-fg: #86efac;
+  --good-bg: rgba(20, 83, 45, 0.45);
+  --warn-fg: #fcd34d;
+  --warn-bg: rgba(146, 64, 14, 0.45);
+  --bad-fg: #fca5a5;
+  --bad-bg: rgba(153, 27, 27, 0.45);
+}
+html[data-bg="topo"], html[data-bg="topo"] body {
+  background-color: #171513 !important;
+  background-image: url("http://127.0.0.1:8015/assets/bg-topo-dark.svg") !important;
+}
+
+/* Dark Theme C: 井巷暗岩 */
+html[data-bg="bedrock"] {
+  --bg: #141311;
+  --surface: rgba(20, 19, 17, 0.86);
+  --surface-2: rgba(30, 28, 24, 0.94);
+  --line: rgba(238, 224, 194, 0.60);
+  --line-strong: #f7f1e3;
+  --ink: #f7f1e3;
+  --muted: #ded4c3;
+  --accent: #e0aa4f;
+  --accent-ink: #11100e;
+  --badge-bg: rgba(14, 13, 12, 0.82);
+  --good-fg: #86efac;
+  --good-bg: rgba(20, 83, 45, 0.45);
+  --warn-fg: #fcd34d;
+  --warn-bg: rgba(146, 64, 14, 0.45);
+  --bad-fg: #fca5a5;
+  --bad-bg: rgba(153, 27, 27, 0.45);
+}
+html[data-bg="bedrock"], html[data-bg="bedrock"] body {
+  background-image: linear-gradient(rgba(16, 15, 13, 0.42), rgba(16, 15, 13, 0.60)),
+                    url("http://127.0.0.1:8015/assets/workspace-bedrock.jpg") !important;
+}
+
+* { font-family: var(--font-claude); }
+
+/* Crisp weight hierarchy: 600 for small text (no stroke blobbing!), 700 for labels/buttons, 800-900 for large titles/numbers */
+body, p, span, div, label, a, li, td, th, input, select, textarea, small, dt {
+  font-weight: 600;
+}
+
+h1, h2, h3, h4, strong, b {
+  font-family: var(--font-claude) !important;
+  font-weight: 800 !important;
+  color: var(--ink) !important;
+}
+
+code, pre, .mono, .num, .val, .value, .idx {
+  font-family: var(--font-claude) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.card, .panel, .box, .tile, section, .cam-card, .cam, .cur, .status-card, .shot, .kpi, .telemetry {
+  background: var(--surface) !important;
+  border: var(--bw) solid var(--line) !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  color: var(--ink) !important;
+}
+
+header, .hdr, .topbar {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2.5px solid var(--line-strong) !important;
+  border-radius: 0 !important;
+}
+
+button, .btn, a.btn {
+  font-family: var(--font-claude) !important;
+  font-weight: 700 !important;
+  background: var(--surface-2) !important;
+  color: var(--ink) !important;
+  border: var(--bw) solid var(--line) !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+
+button:hover, .btn:hover, a.btn:hover {
+  border-color: var(--accent) !important;
+}
+
+button.primary, .btn.primary, button.pri, button.active, .btn.active, button[type="submit"], button.main, #mainBtn {
+  background: var(--accent) !important;
+  color: var(--accent-ink) !important;
+  border: var(--bw) solid var(--line-strong) !important;
+  font-weight: 800 !important;
+}
+
+input, select, textarea {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border: var(--bw) solid var(--line) !important;
+  border-radius: 3px !important;
+  font-weight: 700 !important;
+}
+
+#lunqu-quick-bar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 3px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#lunqu-quick-bar .qbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 11px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink) !important;
+  background: var(--surface) !important;
+  border: 2px solid var(--line-strong) !important;
+  border-radius: 3px;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+}
+#lunqu-quick-bar .qbtn:hover {
+  background: var(--accent) !important;
+  color: var(--accent-ink) !important;
+}

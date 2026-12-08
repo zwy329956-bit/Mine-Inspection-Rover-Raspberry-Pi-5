@@ -1,0 +1,17 @@
+[Unit]
+Description=Crack detect - front IMX219 (8012)
+After=network-online.target cam-stream.service
+Wants=cam-stream.service
+
+[Service]
+Type=simple
+User=sleeper
+WorkingDirectory=/home/sleeper/crack
+Environment=CRACK_SRC=imx
+Environment=CRACK_PORT=8012
+ExecStart=/usr/bin/python3 /home/sleeper/crack/live.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

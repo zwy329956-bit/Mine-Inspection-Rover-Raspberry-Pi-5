@@ -1,0 +1,12 @@
+FROM ros:jazzy-ros-base
+# arm64 基础镜像用的是 ports.ubuntu.com，ROS 官方源在热点下不通 -> 全部换清华
+RUN rm -f /etc/apt/sources.list.d/*ros*.list /etc/apt/sources.list.d/*ros*.sources 2>/dev/null; \
+    for f in /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list; do \
+      [ -f "$f" ] && sed -i "s|http://ports.ubuntu.com/ubuntu-ports|https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports|g; s|http://archive.ubuntu.com/ubuntu|https://mirrors.tuna.tsinghua.edu.cn/ubuntu|g; s|http://security.ubuntu.com/ubuntu|https://mirrors.tuna.tsinghua.edu.cn/ubuntu|g" "$f"; \
+    done; \
+    echo "deb [trusted=yes] https://mirrors.tuna.tsinghua.edu.cn/ros2/ubuntu noble main" > /etc/apt/sources.list.d/ros2-tuna.list
+
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      ros-jazzy-slam-toolbox ros-jazzy-rosbridge-suite ros-jazzy-tf2-tools \
+      ros-jazzy-nav2-map-server ros-jazzy-teleop-twist-keyboard \
+    && rm -rf /var/lib/apt/lists/*

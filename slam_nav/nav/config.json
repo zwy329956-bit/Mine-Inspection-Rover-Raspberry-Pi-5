@@ -1,0 +1,22 @@
+{
+  "counts_per_m": 8860.0,
+  "wheel_base": 0.245,
+  "sign_l": 1,
+  "sign_r": 1,
+  "v_cruise": 1000,
+  "v_turn": 800,
+  "v_min": 700,
+  "v_max": 4300,
+  "lookahead_a": 0.25,
+  "lookahead_b": 0.4,
+  "goal_xy": 0.12,
+  "goal_yaw_deg": 15,
+  "inflation_m": 0.18,
+  "rad_min": 0.22,
+  "rad_slow": 0.35,
+  "pose_timeout_s": 0.5,
+  "cmd_hz": 7,
+  "stuck_s": 10,
+  "jump_m": 0.3,
+  "calibrated_at": "2026-11-28 01:28:10"
+}

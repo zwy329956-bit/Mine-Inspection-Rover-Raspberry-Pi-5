@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>传感器遥测 · 轮曲</title>
+<link rel="stylesheet" href="/guizang-midnight.css?v=14">
+<script src="/lunqu-claude-plugin.js?v=14"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 20px 14px;
+    gap: 14px;
+  }
+  .hdr {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 2px solid #f3ead8 !important;
+    border-radius: 0 !important;
+  }
+  .hdr-l { display: flex; align-items: baseline; gap: 12px; }
+  .kicker {
+    background: #d4a04a;
+    color: #0e0d0c;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+  .title { font-size: 21px; font-weight: 900; color: var(--ink); }
+  .meta { font-size: 12px; font-weight: 800; color: var(--muted); display: flex; align-items: center; gap: 12px; }
+  .dot { display: inline-block; width: 7px; height: 7px; background: #7aa874; margin-right: 4px; vertical-align: middle; }
+  .dot.off { background: #c45c5c; }
+
+  .grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 14px;
+    min-height: 0;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 14px 16px 10px;
+    min-height: 0;
+  }
+  .card.lead { border-left: 4.5px solid var(--accent) !important; }
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .lbl { display: flex; align-items: baseline; gap: 10px; }
+  .idx { font-size: 19px; font-weight: 900; color: var(--muted); }
+  .name { font-size: 16px; font-weight: 900; color: var(--ink); }
+  .badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border: 2px solid var(--line);
+    background: var(--badge-bg);
+    color: var(--ink);
+    border-radius: 2px;
+  }
+  .badge.warn { border-color: #d4a04a; color: #e8ba66; }
+
+  .mid { display: flex; align-items: baseline; justify-content: space-between; margin: 2px 0 4px; }
+  .val-wrap { display: flex; align-items: baseline; gap: 6px; }
+  .val { font-size: 38px; font-weight: 900; line-height: 1.05; color: var(--ink); }
+  .unit { font-size: 14px; font-weight: 900; color: var(--accent); }
+  .sub { font-size: 12px; font-weight: 800; color: var(--muted); }
+
+  .spark { width: 100%; height: 60px; display: block; overflow: visible; }
+</style>
+</head>
+<body>
+  <div class="hdr">
+    <div class="hdr-l">
+      <span class="kicker">TELEMETRY</span>
+      <span class="title">传感器实时遥测</span>
+    </div>
+    <div class="meta">
+      <span>USART1 · 115200</span>
+      <span id="hz">-- Hz</span>
+      <span id="frames">#0</span>
+      <span><i id="dot" class="dot"></i><b id="st">连接中</b></span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card lead">
+      <div class="top">
+        <div class="lbl"><span class="idx">01</span><span class="name">环境温度</span></div>
+        <span class="badge" id="b-temp">--</span>
+      </div>
+      <div class="mid">
+        <div class="val-wrap"><span class="val" id="v-temp">--</span><span class="unit">°C</span></div>
+        <span class="sub" id="s-temp">板载热敏 · 10 Hz</span>
+      </div>
+      <svg class="spark" id="sp-temp"></svg>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="lbl"><span class="idx">02</span><span class="name">巷道光照</span></div>
+        <span class="badge" id="b-lig">--</span>
+      </div>
+      <div class="mid">
+        <div class="val-wrap"><span class="val" id="v-lig">--</span><span class="unit">/100</span></div>
+        <span class="sub" id="s-lig">ADC 归一化</span>
+      </div>
+      <svg class="spark" id="sp-lig"></svg>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="lbl"><span class="idx">03</span><span class="name">气敏传感 MQ-2</span></div>
+        <span class="badge" id="b-mq">--</span>
+      </div>
+      <div class="mid">
+        <div class="val-wrap"><span class="val" id="v-mq">--</span><span class="unit">mV</span></div>
+        <span class="sub" id="s-mq">基线比 --%</span>
+      </div>
+      <svg class="spark" id="sp-mq"></svg>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="lbl"><span class="idx">04</span><span class="name">前向声呐测距</span></div>
+        <span class="badge" id="b-dist">--</span>
+      </div>
+      <div class="mid">
+        <div class="val-wrap"><span class="val" id="v-dist">--</span><span class="unit">cm</span></div>
+        <span class="sub" id="s-dist">HC-SR04 · TIM4</span>
+      </div>
+      <svg class="spark" id="sp-dist"></svg>
+    </div>
+  </div>
+
+<script>
+const H = { temp: [], lig: [], mq: [], dist: [] };
+function push(arr, v) {
+  if (typeof v !== "number" || !isFinite(v)) return;
+  arr.push(v);
+  if (arr.length > 40) arr.shift();
+}
+
+let lastFrames = null, lastTs = 0;
+
+async function poll() {
+  try {
+    const r = await fetch("http://127.0.0.1:8002/data", { cache: "no-store" });
+    const d = await r.json();
+    const ok = d.ok !== false && (d.frames || 0) > 0;
+    document.getElementById("dot").className = "dot" + (ok ? "" : " off");
+    document.getElementById("st").textContent = ok ? "在线" : "离线";
+    document.getElementById("frames").textContent = "#" + (d.frames || 0);
+
+    const now = performance.now();
+    if (lastFrames !== null && now > lastTs) {
+      const hz = ((d.frames - lastFrames) * 1000) / (now - lastTs);
+      if (hz >= 0 && hz < 100) document.getElementById("hz").textContent = hz.toFixed(1) + " Hz";
+    }
+    lastFrames = d.frames || 0;
+    lastTs = now;
+
+    // Temperature
+    const tc = d.temp_c != null ? d.temp_c : (d.th != null ? (d.th > 80 ? d.th / 10 : d.th) : null);
+    if (tc != null) {
+      document.getElementById("v-temp").textContent = tc.toFixed(1);
+      const b = document.getElementById("b-temp");
+      b.textContent = tc > 40 ? "偏高" : "正常";
+      b.className = "badge" + (tc > 40 ? " warn" : "");
+      push(H.temp, tc);
+    }
+
+    // Light
+    const lig = d.light ?? d.lig;
+    if (lig != null) {
+      document.getElementById("v-lig").textContent = Math.round(lig);
+      document.getElementById("b-lig").textContent = lig < 25 ? "暗光" : (lig > 75 ? "强光" : "适中");
+      push(H.lig, lig);
+    }
+
+    // MQ-2
+    const mq = d.mq2_mv ?? d.mq2;
+    const mqr = d.mq2_ratio ?? d.mqr;
+    if (mq != null) {
+      document.getElementById("v-mq").textContent = Math.round(mq);
+      document.getElementById("s-mq").textContent = "基线比 " + (mqr != null ? Math.round(mqr) : "--") + "%";
+      const b = document.getElementById("b-mq");
+      const warn = (mqr != null && mqr > 140) || mq > 900;
+      b.textContent = warn ? "告警" : "正常";
+      b.className = "badge" + (warn ? " warn" : "");
+      push(H.mq, mq);
+    }
+
+    // Distance
+    const distMm = d.dist_mm ?? d.dist;
+    const distCm = d.dist_cm != null ? d.dist_cm : (distMm != null && distMm > 0 ? distMm / 10 : null);
+    if (distCm != null && distCm > 0 && distCm < 500) {
+      document.getElementById("v-dist").textContent = Math.round(distCm);
+      document.getElementById("s-dist").textContent = Math.round(distCm * 10) + " mm";
+      const b = document.getElementById("b-dist");
+      b.textContent = distCm < 35 ? "近障" : "通畅";
+      b.className = "badge" + (distCm < 35 ? " warn" : "");
+      push(H.dist, distCm);
+    } else {
+      document.getElementById("v-dist").textContent = "--";
+      document.getElementById("s-dist").textContent = "HC-SR04 · TIM4";
+      document.getElementById("b-dist").textContent = "无回波";
+    }
+
+    if (window.LunquSparkline) {
+      window.LunquSparkline.render(document.getElementById("sp-temp"), H.temp, { stroke: "#e5af52", strokeLight: "#b86b1f", fmt: v => v.toFixed(1) });
+      window.LunquSparkline.render(document.getElementById("sp-lig"),  H.lig,  { stroke: "#79b8e8", strokeLight: "#2e6b9e", fmt: v => v.toFixed(0) });
+      window.LunquSparkline.render(document.getElementById("sp-mq"),   H.mq,   { stroke: "#e28a55", strokeLight: "#b85423", fmt: v => v.toFixed(0) });
+      window.LunquSparkline.render(document.getElementById("sp-dist"), H.dist, { stroke: "#7fd1a8", strokeLight: "#2b7a54", fmt: v => v.toFixed(0) });
+    }
+  } catch (e) {
+    document.getElementById("dot").className = "dot off";
+    document.getElementById("st").textContent = "离线";
+  }
+}
+
+poll();
+setInterval(poll, 350);
+window.addEventListener('lunqu-bg-change', poll);
+</script>
+</body>
+</html>

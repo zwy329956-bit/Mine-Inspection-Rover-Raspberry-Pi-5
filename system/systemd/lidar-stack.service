@@ -1,0 +1,33 @@
+[Unit]
+Description=LD14P lidar + cartographer + rosbridge + web map UI
+# 等时钟同步完成再起：开机时 NTP 若把时钟往回拨，cartographer 会把之后的帧全丢掉
+After=docker.service network-online.target time-sync.target
+Requires=docker.service
+Wants=network-online.target time-sync.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# 清掉上次残留的同名容器（否则 docker run 报 name already in use，退出码 125）
+ExecStartPre=-/usr/bin/docker rm -f lidar_carto
+# 等 udev 把 /dev/ldlidar 建出来（雷达 USB 转接板枚举要几百毫秒到几秒，欠压时更慢）
+ExecStartPre=/bin/bash -c 'for i in $(seq 1 60); do [ -e /dev/ldlidar ] && exit 0; sleep 1; done; echo "/dev/ldlidar 没出现（雷达没插？）"; exit 1'
+# 等 NTP 把时钟对齐：Pi 5 没有 RTC，开机时 fake-hwclock 的时间可能比真实时间快十几分钟，
+# 此时起栈会让 cartographer 记下"未来"的帧时间，NTP 一回调，之后所有帧都被判为过期而丢弃
+# （现象：日志刷 Ignored subdivision、地图冻住）。最多等 120 秒。
+ExecStartPre=/bin/bash -c 'for i in $(seq 1 120); do [ "$(timedatectl show -p NTPSynchronized --value 2>/dev/null)" = "yes" ] && { echo "时钟已同步"; exit 0; }; sleep 1; done; echo "等待 NTP 超时（继续启动）"; exit 0'
+ExecStart=/usr/bin/docker run -d --name lidar_carto \
+  --network host \
+  --device=/dev/ldlidar:/dev/ttyUSB0 \
+  -v /home/sleeper/ros2_ws:/ws \
+  -v /home/sleeper/carto:/carto \
+  -v /home/sleeper/maps:/maps \
+  -v /home/sleeper/www:/www:ro \
+  -v /home/sleeper/stack_inner.sh:/stack.sh:ro \
+  --restart no \
+  lidar:2d bash /stack.sh
+ExecStop=/usr/bin/docker rm -f lidar_carto
+TimeoutStartSec=180
+
+[Install]
+WantedBy=multi-user.target

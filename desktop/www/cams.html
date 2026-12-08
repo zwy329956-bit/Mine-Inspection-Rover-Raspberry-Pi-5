@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双摄监控 · 轮曲</title>
+<style>
+:root{--paper:#0e0d0c;--card:#161513;--line:#2b2823;--ink:#ece2cf;--muted:#8f8779;--accent:#d4a04a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  height:100vh;overflow:hidden;background:var(--paper);color:var(--ink);
+  font:13px/1.4 "Inter","Noto Sans CJK SC","Microsoft YaHei UI",sans-serif;
+  display:grid;grid-template-rows:52px 1fr;gap:12px;padding:12px 18px 14px;
+}
+header{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:9px}
+.hl{display:flex;align-items:baseline;gap:12px}
+.kicker{font:600 11px/1 "DejaVu Sans Mono",monospace;letter-spacing:.12em;color:var(--paper);background:var(--accent);padding:4px 8px}
+h1{font-size:18px;font-weight:600}
+.hr{display:flex;align-items:center;gap:6px}
+button{
+  background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:2px;
+  padding:5px 11px;font:600 12px/1 "DejaVu Sans Mono",monospace;cursor:pointer;
+}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.pri{background:var(--accent);color:var(--paper);border-color:var(--accent);font-family:"Noto Sans CJK SC",sans-serif}
+main{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:0}
+.cam{background:#090807;border:1px solid var(--line);display:grid;grid-template-rows:30px 1fr;min-height:0}
+.ch{
+  display:flex;align-items:center;justify-content:space-between;padding:0 12px;
+  background:var(--surface-2);border-bottom:2px solid var(--line);
+  font:500 11px/1 "DejaVu Sans Mono",monospace;color:var(--muted);font-weight:800;
+}
+.ch b{color:var(--ink);font-weight:900}
+.vw{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:0}
+.vw img{width:100%;height:100%;object-fit:contain;display:block}
+#toast{position:fixed;bottom:14px;right:18px;background:var(--accent);color:var(--paper);padding:6px 12px;font:600 12px/1 "Noto Sans CJK SC",sans-serif;display:none}
+</style>
+<link rel="stylesheet" href="http://127.0.0.1:8015/guizang-midnight.css?v=14">
+<script src="http://127.0.0.1:8015/lunqu-claude-plugin.js?v=14"></script>
+</head>
+<body>
+<header>
+  <div class="hl"><span class="kicker">VISION</span><h1>双摄实时监控</h1></div>
+  <div class="hr">
+    <button onclick="setZoom(1)">1×</button>
+    <button onclick="setZoom(2)">2×</button>
+    <button onclick="setZoom(3)">3×</button>
+    <button onclick="setZoom(4)">4×</button>
+    <button class="pri" onclick="snap()">拍照取证</button>
+  </div>
+</header>
+<main>
+  <section class="cam">
+    <div class="ch"><b>01 · 侧视 USB</b><span>640×480 · 30 FPS</span></div>
+    <div class="vw"><img id="usb" alt="USB 侧视"></div>
+  </section>
+  <section class="cam">
+    <div class="ch"><b>02 · 顶板 IMX219</b><span id="ztag">720P · 2×</span></div>
+    <div class="vw"><img id="csi" alt="IMX219 顶板"></div>
+  </section>
+</main>
+<div id="toast"></div>
+<script>
+const H = location.hostname || '127.0.0.1';
+function bind(id, url){ const el=document.getElementById(id); const go=()=>{el.src=url+'?t='+Date.now();}; el.onerror=()=>setTimeout(go,2000); go(); }
+bind('usb', `http://${H}:8013/stream`);
+bind('csi', `http://${H}:8001/cam.mjpg`);
+function tip(m){ const t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; setTimeout(()=>t.style.display='none',2200); }
+async function setZoom(z){ try{ await fetch(`http://${H}:8001/zoom?z=${z}`); document.getElementById('ztag').textContent=`720P · ${z}×`; tip(`变焦 ${z}×`); }catch(e){ tip('变焦失败'); } }
+async function snap(){ tip('正在取证分析…'); try{ const r=await fetch(`http://${H}:8003/capture?cam=top&quiet=1`); const j=await r.json(); tip(j.found?`检出裂缝 ${j.width_mm||''}mm`:'已入库，未见裂缝'); }catch(e){ tip('抓拍失败'); } }
+</script>
+</body>
+</html>

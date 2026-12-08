@@ -1,0 +1,17 @@
+[Unit]
+Description=轮曲 里程计标定面板 (P0, :8005)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sleeper
+WorkingDirectory=/home/sleeper/nav
+Environment=PYTHONUNBUFFERED=1
+Environment=CALIB_PORT=8005
+ExecStart=/usr/bin/python3 /home/sleeper/nav/calib_server.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+[Unit]
+Description=Keep HDMI screen awake (DPMS off)
+After=display-manager.service graphical.target
+[Service]
+Type=simple
+User=sleeper
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/home/sleeper/.Xauthority
+ExecStart=/bin/sh -c 'while :; do xset s off -dpms s noblank 2>/dev/null; sleep 30; done'
+Restart=always
+RestartSec=5
+[Install]
+WantedBy=multi-user.target

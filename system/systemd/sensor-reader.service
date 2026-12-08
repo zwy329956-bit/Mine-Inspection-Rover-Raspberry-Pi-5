@@ -1,0 +1,14 @@
+[Unit]
+Description=STM32 sensor UART reader + HTTP dashboard (port 8002)
+After=network.target
+
+[Service]
+Type=simple
+User=sleeper
+WorkingDirectory=/home/sleeper
+ExecStart=/usr/bin/python3 /home/sleeper/sensor_reader.py -p /dev/ttyAMA0 --http 8002
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

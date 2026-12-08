@@ -1,0 +1,18 @@
+[Unit]
+Description=Manual inspection flow page (:8010)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sleeper
+WorkingDirectory=/home/sleeper
+Environment=FLOW_PORT=8010
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=PULSE_SERVER=unix:/run/user/1000/pulse/native
+ExecStart=/usr/bin/python3 /home/sleeper/manual_flow.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

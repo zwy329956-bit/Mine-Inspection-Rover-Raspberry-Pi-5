@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>系统设置 · 轮曲</title>
+<link rel="stylesheet" href="/guizang-midnight.css?v=14">
+<script src="/lunqu-claude-plugin.js?v=14"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 20px 26px;
+    gap: 12px;
+  }
+  .hdr {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 8px;
+  }
+  .hdr-l { display: flex; align-items: baseline; gap: 12px; }
+  .kicker {
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+  .title { font-size: 20px; font-weight: 900; color: var(--ink); }
+  .meta { font-size: 12px; font-weight: 800; color: var(--muted); }
+
+  .grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 12px;
+    min-height: 0;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 12px 15px;
+    min-height: 0;
+  }
+  .card.lead { border-left: 4.5px solid var(--accent) !important; }
+  .ctop { display: flex; align-items: center; justify-content: space-between; }
+  .clbl { display: flex; align-items: baseline; gap: 8px; }
+  .idx { font-size: 17px; font-weight: 900; color: var(--muted); }
+  .cname { font-size: 15.5px; font-weight: 900; color: var(--ink); }
+  .cval { font-size: 22px; font-weight: 900; color: var(--accent); }
+
+  .slider-row { display: flex; align-items: center; gap: 10px; margin: 4px 0; }
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1;
+    height: 10px;
+    border-radius: 5px;
+    background: var(--badge-bg) !important;
+    border: 2px solid var(--line) !important;
+    outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    background: var(--accent);
+    border: 2px solid var(--line-strong);
+    cursor: pointer;
+  }
+
+  .btns { display: flex; gap: 7px; flex-wrap: wrap; }
+  .btns button {
+    flex: 1;
+    padding: 6px 8px;
+    font-size: 12.5px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .theme-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-top: 4px;
+  }
+  .tbtn {
+    padding: 8px 10px;
+    font-size: 13px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+  .sw {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1.5px solid var(--line-strong);
+  }
+
+  .opt-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .opt-lbl { font-size: 13px; font-weight: 800; color: var(--ink); }
+  .seg { display: flex; gap: 5px; }
+  .seg button { padding: 4px 10px; font-size: 12px; cursor: pointer; }
+</style>
+</head>
+<body>
+  <div class="hdr">
+    <div class="hdr-l">
+      <span class="kicker">SETTINGS</span>
+      <span class="title">系统与界面设置中心</span>
+    </div>
+    <div class="meta" id="st-msg">HDMI-2 · PipeWire 音频 · 全局实时生效</div>
+  </div>
+
+  <div class="grid">
+    <div class="card lead">
+      <div class="ctop">
+        <div class="clbl"><span class="idx">01</span><span class="cname">屏幕显示亮度</span></div>
+        <span class="cval" id="val-bri">100%</span>
+      </div>
+      <div class="slider-row">
+        <input type="range" id="rng-bri" min="45" max="115" step="5" value="100">
+      </div>
+      <div class="btns">
+        <button onclick="setBri(65)">柔和 65%</button>
+        <button onclick="setBri(85)">舒适 85%</button>
+        <button onclick="setBri(100)">标准 100%</button>
+        <button onclick="setBri(112)">增强 112%</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ctop">
+        <div class="clbl"><span class="idx">02</span><span class="cname">声音与巡检播报</span></div>
+        <span class="cval" id="val-vol">100%</span>
+      </div>
+      <div class="slider-row">
+        <input type="range" id="rng-vol" min="0" max="150" step="5" value="100">
+      </div>
+      <div class="btns">
+        <button id="btn-mute" onclick="toggleMute()">♪ 静音：关</button>
+        <button onclick="setVol(80)">80%</button>
+        <button onclick="setVol(120)">洪亮 120%</button>
+        <button class="primary" onclick="testAudio()">▶ 试听语音</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ctop">
+        <div class="clbl"><span class="idx">03</span><span class="cname">用户界面背景主题（全局同步）</span></div>
+      </div>
+      <div class="theme-grid">
+        <button class="tbtn" id="th-parchment" onclick="setTheme('parchment')">
+          <span>☀ Claude 羊皮纸</span><i class="sw" style="background:#f4ede1"></i>
+        </button>
+        <button class="tbtn" id="th-frost" onclick="setTheme('frost')">
+          <span>☾ 巡巡深海柔焦</span><i class="sw" style="background:#1c2942"></i>
+        </button>
+        <button class="tbtn" id="th-topo" onclick="setTheme('topo')">
+          <span>◈ 暖炭等高线</span><i class="sw" style="background:#24201b"></i>
+        </button>
+        <button class="tbtn" id="th-bedrock" onclick="setTheme('bedrock')">
+          <span>▣ 井巷暗岩</span><i class="sw" style="background:#2d2925"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ctop">
+        <div class="clbl"><span class="idx">04</span><span class="cname">字号 · 框线粗细 · 桌面仪表盘</span></div>
+      </div>
+      <div class="opt-row">
+        <span class="opt-lbl">界面字号缩放</span>
+        <div class="seg">
+          <button id="fs-94"  onclick="setFs(94)">紧凑 94%</button>
+          <button id="fs-100" onclick="setFs(100)">标准 100%</button>
+          <button id="fs-108" onclick="setFs(108)">大字 108%</button>
+        </div>
+      </div>
+      <div class="opt-row">
+        <span class="opt-lbl">框线与桌面浮层</span>
+        <div class="seg">
+          <button id="bd-bold" onclick="toggleBorder()">框线：加粗</button>
+          <button id="hud-btn" onclick="toggleHud()">桌面仪表：显示</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const API = "http://127.0.0.1:8016";
+let S = { theme: "parchment", fontScale: 100, boldBorder: true, brightness: 100, volume: 100, muted: false, hudVisible: true };
+
+function renderUI() {
+  document.getElementById("rng-bri").value = S.brightness;
+  document.getElementById("val-bri").textContent = S.brightness + "%";
+
+  document.getElementById("rng-vol").value = S.volume;
+  document.getElementById("val-vol").textContent = S.muted ? "已静音" : (S.volume + "%");
+  const mb = document.getElementById("btn-mute");
+  mb.textContent = S.muted ? "× 已静音" : "♪ 静音：关";
+  mb.className = S.muted ? "active" : "";
+
+  ["parchment", "frost", "topo", "bedrock"].forEach(k => {
+    const el = document.getElementById("th-" + k);
+    if (el) el.className = "tbtn" + (S.theme === k ? " active" : "");
+  });
+
+  [94, 100, 108].forEach(v => {
+    const el = document.getElementById("fs-" + v);
+    if (el) el.className = (S.fontScale === v ? "active" : "");
+  });
+
+  const bdb = document.getElementById("bd-bold");
+  bdb.textContent = S.boldBorder ? "框线：实体屏加粗" : "框线：标准细线";
+  bdb.className = S.boldBorder ? "active" : "";
+
+  const hb = document.getElementById("hud-btn");
+  hb.textContent = S.hudVisible ? "桌面仪表：显示" : "桌面仪表：隐藏";
+  hb.className = S.hudVisible ? "active" : "";
+}
+
+async function loadState() {
+  try {
+    const r = await fetch(API + "/api/state", { cache: "no-store" });
+    const d = await r.json();
+    if (d.ok && d.settings) { S = d.settings; renderUI(); }
+  } catch (e) {}
+}
+
+async function patch(p, msg) {
+  Object.assign(S, p);
+  renderUI();
+  if (window.LunquSettings) await window.LunquSettings.set(p);
+  if (msg) document.getElementById("st-msg").textContent = "✓ " + msg;
+}
+
+let briTimer = null, volTimer = null;
+document.getElementById("rng-bri").addEventListener("input", e => {
+  const v = parseInt(e.target.value, 10);
+  document.getElementById("val-bri").textContent = v + "%";
+  clearTimeout(briTimer);
+  briTimer = setTimeout(() => patch({ brightness: v }, "屏幕亮度已调至 " + v + "%"), 80);
+});
+document.getElementById("rng-vol").addEventListener("input", e => {
+  const v = parseInt(e.target.value, 10);
+  document.getElementById("val-vol").textContent = v + "%";
+  clearTimeout(volTimer);
+  volTimer = setTimeout(() => patch({ volume: v, muted: false }, "音量已调至 " + v + "%"), 80);
+});
+
+function setBri(v) { patch({ brightness: v }, "屏幕亮度已调至 " + v + "%"); }
+function setVol(v) { patch({ volume: v, muted: false }, "音量已调至 " + v + "%"); }
+function toggleMute() { patch({ muted: !S.muted }, !S.muted ? "已静音" : "已取消静音"); }
+function setTheme(t) { patch({ theme: t }, "全局界面主题已切换"); }
+function setFs(v) { patch({ fontScale: v }, "界面字号已调至 " + v + "%"); }
+function toggleBorder() { patch({ boldBorder: !S.boldBorder }, S.boldBorder ? "已启用加粗框线" : "已切换标准框线"); }
+function toggleHud() { patch({ hudVisible: !S.hudVisible }, !S.hudVisible ? "桌面仪表已显示" : "桌面仪表已隐藏"); }
+async function testAudio() {
+  document.getElementById("st-msg").textContent = "▶ 正在通过 HDMI 扬声器播放测试语音…";
+  await fetch(API + "/api/test-audio", { method: "POST" });
+}
+
+window.addEventListener("lunqu-bg-change", e => { S.theme = e.detail; renderUI(); });
+loadState();
+</script>
+</body>
+</html>

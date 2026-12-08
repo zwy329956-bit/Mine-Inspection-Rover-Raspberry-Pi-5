@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Lunqu Live Desktop HUD
+Exec=/home/sleeper/bin/lunqu-hud.py
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

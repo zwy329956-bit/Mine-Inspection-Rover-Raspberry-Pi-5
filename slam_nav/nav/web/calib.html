@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>轮曲 · 里程计标定</title>
+<style>
+  :root{
+    --bg:#0e1116; --card:#171d26; --card2:#1e2733; --line:#2a3442;
+    --tx:#e6edf5; --dim:#8fa1b6; --good:#4ade80; --warn:#fbbf24; --bad:#f87171;
+    --accent:#38bdf8; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#16202c,#0e1116 60%);
+       color:var(--tx);font:15px/1.55 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+       padding:14px 14px 40px;max-width:940px;margin:0 auto}
+  h1{font-size:19px;margin:6px 0 10px;display:flex;align-items:center;gap:10px;font-weight:650}
+  h1 .sub{font-size:12px;color:var(--dim);font-weight:400}
+  .pill{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;
+        font-size:13px;background:var(--card2);border:1px solid var(--line)}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--dim)}
+  .dot.good{background:var(--good);box-shadow:0 0 10px #4ade8088}
+  .dot.warn{background:var(--warn);box-shadow:0 0 10px #fbbf2488}
+  .dot.bad{background:var(--bad);box-shadow:0 0 10px #f8717188}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 15px;margin:12px 0}
+  .card h2{font-size:15px;margin:0 0 4px;display:flex;align-items:center;gap:8px;font-weight:650}
+  .card h2 .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;
+              background:#22303f;color:var(--accent);font:600 12px/1 var(--mono)}
+  .hint{color:var(--dim);font-size:13px;margin:4px 0 10px}
+  .grid{display:grid;gap:10px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:620px){.g3{grid-template-columns:repeat(2,1fr)}}
+  .tile{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+  .tile .k{font-size:12px;color:var(--dim)}
+  .tile .v{font:650 20px/1.25 var(--mono);margin-top:3px}
+  .tile .u{font-size:12px;color:var(--dim);font-weight:400;margin-left:3px}
+  button{font:600 15px system-ui,sans-serif;color:var(--tx);background:#243141;border:1px solid #33445a;
+         border-radius:11px;padding:12px 16px;cursor:pointer;transition:.12s}
+  button:hover{background:#2c3c50}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.42;cursor:not-allowed}
+  button.primary{background:linear-gradient(180deg,#1d7f5f,#146b4f);border-color:#28a179}
+  button.primary:hover{background:linear-gradient(180deg,#25936d,#17805d)}
+  button.danger{background:#5a2222;border-color:#7c2d2d}
+  button.big{width:100%;padding:16px;font-size:17px}
+  button.ghost{background:transparent;border-style:dashed}
+  input,textarea{font:inherit;color:var(--tx);background:#0f151d;border:1px solid #2b3a4b;
+                 border-radius:10px;padding:11px 12px;width:100%}
+  input:focus,textarea:focus{outline:2px solid #1d4e6b;border-color:#2f6c92}
+  textarea{font-family:var(--mono);font-size:13px;min-height:240px}
+  label{display:block;font-size:12px;color:var(--dim);margin:0 0 5px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--line);font-family:var(--mono)}
+  th{color:var(--dim);font:600 12px/1.3 system-ui,sans-serif;text-align:right}
+  td:first-child,th:first-child{text-align:left;font-family:system-ui,sans-serif}
+  .ok{color:var(--good)}.no{color:var(--bad)}.warnc{color:var(--warn)}
+  pre{margin:8px 0 0;background:#0b1016;border:1px solid var(--line);border-radius:10px;padding:10px;
+      font:12px/1.5 var(--mono);max-height:260px;overflow:auto;white-space:pre-wrap;color:#a9bccf}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .row>*{flex:1 1 160px}
+  .row .fix{flex:0 0 auto}
+  #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+         background:#20303f;border:1px solid #33506a;padding:11px 16px;border-radius:11px;font-size:14px;
+         transition:.22s;max-width:88vw;z-index:99;box-shadow:0 8px 30px #0009;white-space:pre-wrap}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  details{margin:12px 0}
+  summary{cursor:pointer;color:var(--dim);font-size:14px;padding:6px 0}
+  .kv{font:12px/1.7 var(--mono);color:var(--dim);word-break:break-all}
+  .banner{display:none;background:#3a1d1d;border:1px solid #7c2d2d;border-radius:12px;padding:12px 14px;margin:12px 0}
+  .banner.show{display:block}
+  .banner b{color:#fca5a5}
+  .banner ol{margin:8px 0 0 18px;padding:0;font-size:13px;color:#e3c9c9}
+  .banner li{margin:3px 0}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .chip{background:#1b2734;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font:600 13px var(--mono)}
+</style>
+<link rel="stylesheet" href="http://127.0.0.1:8015/guizang-midnight.css?v=14">
+<script src="http://127.0.0.1:8015/lunqu-claude-plugin.js?v=14"></script>
+<style id="hc-calib">:root{--tx:var(--ink)!important;--dim:var(--muted)!important;--card:var(--surface)!important;--card2:var(--surface-2)!important;--good:var(--good-fg)!important;--warn:var(--warn-fg)!important;--bad:var(--bad-fg)!important;}h1,h2,.tile .v,td,th,.pill,.chip,summary,label{color:var(--ink)!important;font-weight:700!important;}h1 .sub,.hint,.tile .k,.tile .u,.kv{color:var(--muted)!important;font-weight:700!important;}.pill,.chip{background:var(--surface-2)!important;border:2px solid var(--line)!important;border-radius:4px!important;}.card h2 .n{background:var(--accent)!important;color:var(--accent-ink)!important;border-radius:3px!important;font-weight:800!important;}pre{background:var(--surface-2)!important;color:var(--ink)!important;border:2px solid var(--line)!important;border-radius:4px!important;font-weight:600!important;}.banner{background:var(--bad-bg)!important;border:2px solid var(--bad-fg)!important;color:var(--ink)!important;border-radius:4px!important;}.banner b{color:var(--bad-fg)!important;font-weight:800!important;}.banner ol,.banner li{color:var(--ink)!important;font-weight:700!important;}button.danger{background:var(--bad-bg)!important;color:var(--bad-fg)!important;border:2px solid var(--bad-fg)!important;}#toast{background:var(--surface)!important;color:var(--ink)!important;border:2px solid var(--line-strong)!important;}</style>
+</head>
+<body>
+
+<h1>里程计标定 <span class="sub" id="clock"></span>
+  <span style="margin-left:auto" class="pill"><span class="dot" id="dot"></span><span id="hz">—</span></span>
+</h1>
+
+<div class="banner" id="banner">
+  <b>没收到编码器数据</b> —— 下面几项逐条查，弄好回到这里，灯变绿再标定。
+  <ol id="bannerList"></ol>
+</div>
+
+<div class="grid g3">
+  <div class="tile"><div class="k">左轮速率 vl</div><div class="v" id="tvl">—</div></div>
+  <div class="tile"><div class="k">右轮速率 vr</div><div class="v" id="tvr">—</div></div>
+  <div class="tile"><div class="k">累计计数（去重后）</div><div class="v" id="tcnt">0</div></div>
+</div>
+
+<div class="card">
+  <h2><span class="n">1</span>链路自检</h2>
+  <div class="hint">采 3 秒数据，确认是 10 Hz 的干净帧流。车辆不用动，上电即可。</div>
+  <button id="btnCheck">测 3 秒</button>
+  <div id="checkOut"></div>
+</div>
+
+<div class="card">
+  <h2><span class="n">2</span>轮距（卷尺量）</h2>
+  <div class="hint">量两个<b>触地轮的中心</b>之间的距离，不是轮胎外沿。填完自动记住。</div>
+  <div class="row">
+    <div><label>轮距（米）</label><input id="track" type="number" step="0.001" min="0.08" max="0.4" placeholder="0.163"></div>
+    <div class="fix" style="align-self:flex-end"><button id="btnSpin">原地转一圈测</button></div>
+  </div>
+  <div id="spinOut" class="hint"></div>
+</div>
+
+<div class="card">
+  <h2><span class="n">3</span>推车标定 counts/米</h2>
+  <div class="hint">两种走法，任选：<b>手推</b>（摆到起点点「开始记录」，推到终点点「到终点」）或 <b>让它自己走</b>（下面那排，走完量一次距离填进去）。自动走重复性更好，推荐第 2、3 次用它。</div>
+  <div class="row">
+    <div><label>推车距离（米）</label><input id="dist" type="number" step="0.1" min="1" max="20" value="5"></div>
+    <div class="fix" style="align-self:flex-end"><button id="btnReset">清空试次</button></div>
+  </div>
+  <div class="row" style="margin-top:8px;padding:11px;background:var(--card2);border:1px dashed #34506b;border-radius:12px">
+    <div><label>让它自己走 · 速度 counts/s</label><input id="autoV" type="number" value="1200" step="100" min="700" max="3000"></div>
+    <div><label>走多少秒</label><input id="autoSec" type="number" value="15" step="1" min="3" max="60"></div>
+    <div class="fix" style="align-self:flex-end"><button class="primary" id="btnAuto">🤖 自动走一段</button></div>
+    <div class="fix" style="align-self:flex-end"><button class="danger" id="btnStop">■ 停车</button></div>
+  </div>
+  <div class="hint" id="driveOut"></div>
+  <div id="pendingBox"></div>
+
+  <div class="grid g3" style="margin:12px 0">
+    <button class="primary big" id="btnStart">▶ 开始记录</button>
+    <button class="big" id="btnEnd" disabled>⏹ 到终点</button>
+    <div class="tile" id="liveBox">
+      <div class="k">本次已走（估计）</div>
+      <div class="v" id="lvDist">0.000<span class="u">m</span></div>
+      <div class="k" style="margin-top:6px">ΔL <span id="lvL" style="font-family:var(--mono)">0</span> ·
+        ΔR <span id="lvR" style="font-family:var(--mono)">0</span></div>
+    </div>
+  </div>
+  <div id="trials"></div>
+  <div id="sum"></div>
+</div>
+
+<div class="card">
+  <h2><span class="n">4</span>写入配置</h2>
+  <div class="hint">写 <code>~/nav/config.json</code> 并生成 <code>~/ros2_ws/odom_env.sh</code>（容器启动时自动 source）。</div>
+  <div class="grid g3" id="writePreview"></div>
+  <div style="margin-top:10px"><button class="primary big" id="btnWrite" disabled>写入并生成环境文件</button></div>
+  <div id="writeOut"></div>
+</div>
+
+<div class="card">
+  <h2><span class="n">5</span>验证 /odom</h2>
+  <div class="hint">在容器里起 wheel_odom（读同一路编码器），手推 5 米，看 x 是不是 ≈5.00、th 变化 &lt; 5°。</div>
+  <div class="row" style="margin-bottom:8px">
+    <button class="primary fix" id="btnOdom1">启动里程计</button>
+    <button class="danger fix" id="btnOdom0">停止</button>
+    <div class="chips" id="odomChips"></div>
+  </div>
+  <pre id="odomLog">（未启动）</pre>
+</div>
+
+<details class="card">
+  <summary>参数（config.json 全部字段，调完点保存）</summary>
+  <textarea id="cfgText" spellcheck="false"></textarea>
+  <div style="margin-top:10px"><button id="btnCfg">保存参数</button></div>
+  <div id="cfgOut" class="hint"></div>
+</details>
+
+<div class="kv" id="paths">config —   |   env —</div>
+
+<div id="toast"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let ST = null, TRIAL_LIVE = null, spinMode = false;
+
+function toast(msg, ms = 3600) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove("show"), ms);
+}
+const f = (v, n = 0) => (v === null || v === undefined || isNaN(v)) ? "—" : Number(v).toFixed(n);
+const esc = (s) => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+
+async function api(path, body) {
+  const opt = body === undefined ? {} : {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
+  };
+  const r = await fetch(path, opt);
+  let j = {};
+  try { j = await r.json(); } catch (e) { j = { error: "HTTP " + r.status }; }
+  if (j.error) toast(j.error, 5200);
+  return j;
+}
+
+function renderHealth(h) {
+  $("dot").className = "dot " + h.level;
+  $("hz").textContent = h.frames ? (f(h.fps, 1) + " Hz") : "无数据";
+  $("hz").style.color = h.level === "good" ? "var(--good)" : (h.level === "warn" ? "var(--warn)" : "var(--bad)");
+  const bad = h.level === "bad";
+  $("banner").classList.toggle("show", bad);
+  if (bad && !$("bannerList").children.length) {
+    const items = [
+      "STM32 上电了吗？上电会先跑 1.2 s 前进自检（RD_BOOT_TEST），车前留 30 cm",
+      "串口线：STM32 USART1 TX → 树莓派 GPIO15(RX)，必须共地；/dev/ttyAMA0 在不在",
+      "sensor_reader 在跑吗：在 Pi 上 curl -s localhost:8002/data",
+      "波特率 115200：sudo stty -F /dev/ttyAMA0 115200 raw -echo"
+    ];
+    $("bannerList").innerHTML = items.map(x => "<li>" + esc(x) + "</li>").join("");
+  }
+  $("tvl").innerHTML = h.ok ? (f(ST.live.vl, 0) + '<span class="u">c/s</span>') : "—";
+  $("tvr").innerHTML = h.ok ? (f(ST.live.vr, 0) + '<span class="u">c/s</span>') : "—";
+}
+
+function renderLive() {
+  if (!ST) return;
+  $("tcnt").textContent = f(ST.live.cnt_mid, 0);
+  const tr = ST.trial, dr = ST.drive || {};
+  $("btnStart").disabled = tr.active || dr.running;
+  $("btnEnd").disabled = !tr.active || dr.running;
+  $("btnAuto").disabled = dr.running || tr.active;
+  $("btnStop").disabled = !dr.running;
+  $("liveBox").style.borderColor = dr.running ? "#fbbf24" : (tr.active ? "#28a179" : "var(--line)");
+  if (dr.running) {
+    $("driveOut").innerHTML = `自动行驶中：v=${dr.v} counts/s，已发指令 ${dr.sent} 次 —— 走完自动停（别挡道）`;
+  } else if (dr.err) {
+    $("driveOut").textContent = "上次自动行驶结束：" + dr.err;
+  }
+  if (tr.active && TRIAL_LIVE) {
+    $("lvDist").innerHTML = f(TRIAL_LIVE.dist_est, 3) + '<span class="u">m</span>';
+    $("lvL").textContent = f(TRIAL_LIVE.dl, 0);
+    $("lvR").textContent = f(TRIAL_LIVE.dr, 0);
+  } else {
+    $("lvDist").innerHTML = '0.000<span class="u">m</span>';
+    $("lvL").textContent = "0"; $("lvR").textContent = "0";
+  }
+  renderPending();
+}
+
+let PENDING_KEY = "";
+function renderPending() {
+  const p = (ST && ST.pending) || {};
+  if (p.dl === null || p.dl === undefined) { $("pendingBox").innerHTML = ""; PENDING_KEY = ""; return; }
+  const key = p.t + "|" + p.dl + "|" + p.dr;
+  if (key === PENDING_KEY) return;      // 别在用户打字时重建输入框
+  PENDING_KEY = key;
+  const mean = (p.dl + p.dr) / 2;
+  $("pendingBox").innerHTML = `
+    <div style="margin:12px 0;padding:12px;background:#1b2734;border:1px solid #34506b;border-radius:12px">
+      <div style="font-weight:600;margin-bottom:6px">这一段它自己走了：ΔL ${f(p.dl,0)} · ΔR ${f(p.dr,0)} counts（${p.frames} 帧，${f(p.span,2)} s）</div>
+      <div class="hint">拿卷尺量一下<b>车头同一个点</b>从起点到停点多远，填进来（不用是整数）。</div>
+      <div class="row">
+        <div><label>实际走了（米）</label><input id="meters" type="number" step="0.01" min="0.2" max="20" placeholder="例如 3.42"></div>
+        <div class="fix" style="align-self:flex-end"><button class="primary" id="btnMeasure">确认距离，算 counts/米</button></div>
+      </div>
+      <div class="hint" id="measureHint"></div>
+    </div>`;
+  $("btnMeasure").onclick = async () => {
+    const m = parseFloat($("meters").value);
+    if (!m) { $("measureHint").textContent = "先填距离"; return; }
+    const j = await api("/api/push/measure", { meters: m });
+    if (j.ok) { toast("counts/米 = " + f(j.trial.cpm, 0)); poll(); }
+  };
+}
+
+function renderTrials() {
+  const ts = ST.trials || [];
+  if (!ts.length) { $("trials").innerHTML = ""; return; }
+  let h = "<table><tr><th>#</th><th>ΔL</th><th>ΔR</th><th>左 c/m</th><th>右 c/m</th><th>左右比</th><th>帧</th><th>判定</th></tr>";
+  ts.forEach((t, i) => {
+    const okc = t.ratio_ok ? "ok" : "no";
+    const cells = [
+      `<td>${i + 1}</td>`,
+      `<td>${f(t.dl, 0)}</td>`,
+      `<td>${f(t.dr, 0)}</td>`,
+      `<td>${f(t.cpm_l, 0)}</td>`,
+      `<td>${f(t.cpm_r, 0)}</td>`,
+      `<td class="${okc}">${f(t.ratio, 4)}</td>`,
+      `<td>${t.frames}</td>`,
+      `<td class="${t.ratio_ok ? "ok" : "no"}">${t.ratio_ok ? "✓" : "⚠"}</td>`
+    ];
+    h += "<tr>" + cells.join("") + "</tr>";
+  });
+  $("trials").innerHTML = h + "</table>";
+}
+
+function renderSummary() {
+  const s = ST.summary;
+  if (!s) { $("sum").innerHTML = ""; return; }
+  const chip = (ok, t) => `<span class="chip ${ok ? "ok" : "no"}">${t}</span>`;
+  $("sum").innerHTML =
+    `<div style="margin-top:12px;padding:12px;background:var(--card2);border:1px solid ${s.pass ? "#28a179" : "var(--line)"};border-radius:12px">
+       <div style="display:flex;align-items:baseline;gap:10px">
+         <div style="font:700 30px/1.1 var(--mono)">${f(s.cpm, 0)}</div>
+         <div style="color:var(--dim)">counts/米（中位数，${s.n} 次）</div>
+       </div>
+       <div class="chips" style="margin-top:9px">
+         ${chip(s.spread_ok, "极差 " + f(s.spread, 2) + "%")}
+         ${chip(s.ratio_ok, "左右比正常")}
+         ${chip(s.sign_ok, "方向 " + s.sign)}
+         <span class="chip ${s.pass ? "ok" : ""}">${s.pass ? "✓ 可以写入" : (s.n < 3 ? "再做 " + (3 - s.n) + " 次更稳" : "再看一眼数据")}</span>
+       </div>
+     </div>`;
+}
+
+function renderWrite() {
+  const cfg = ST.cfg || {};
+  const s = ST.summary;
+  const cpm = (s && s.cpm) || cfg.counts_per_m;
+  const track = parseFloat($("track").value);
+  const sl = s ? s.sign_l : (cfg.sign_l || 1), sr = s ? s.sign_r : (cfg.sign_r || 1);
+  const ready = cpm && track > 0.08 && track < 0.4;
+  $("writePreview").innerHTML = `
+    <div class="tile"><div class="k">counts_per_m</div><div class="v">${cpm ? f(cpm, 1) : "—"}</div></div>
+    <div class="tile"><div class="k">wheel_base</div><div class="v">${track ? f(track, 4) : "—"}</div></div>
+    <div class="tile"><div class="k">sign_l / sign_r</div><div class="v">${sl>=0?"+":""}${sl} / ${sr>=0?"+":""}${sr}</div></div>`;
+  $("btnWrite").disabled = !ready;
+  $("btnWrite").textContent = ready ? "写入并生成环境文件" : (cpm ? "先填轮距（第 2 步）" : "先做推车标定（第 3 步）");
+}
+
+function renderOdom() {
+  const o = ST.odom || {};
+  const p = o.parsed;
+  $("odomChips").innerHTML = p
+    ? `<span class="chip">x ${f(p.x, 3)}</span><span class="chip">y ${f(p.y, 3)}</span><span class="chip">th ${f(p.th, 1)}°</span>`
+    : `<span class="chip">${o.running ? "等第一帧…" : "未启动"}</span>`;
+  const log = (o.lines || []).join("\n");
+  $("odomLog").textContent = log || (o.err ? o.err : "（未启动）");
+  $("odomLog").scrollTop = $("odomLog").scrollHeight;
+  $("btnOdom1").disabled = !!o.running;
+  $("btnOdom0").disabled = !o.running;
+}
+
+async function poll() {
+  try {
+    const r = await fetch("/api/state", { cache: "no-store" });
+    ST = await r.json();
+    renderHealth(ST.health);
+    renderLive();
+    renderTrials();
+    renderSummary();
+    renderWrite();
+    renderOdom();
+    $("clock").textContent = "· " + ST.now;
+    $("paths").textContent = "config " + ST.paths.config + "   |   env " + ST.paths.env;
+    if (!spinMode) TRIAL_LIVE = (ST.trial && ST.trial.active) ? ST.trial.live : null;
+  } catch (e) {
+    $("dot").className = "dot bad";
+    $("hz").textContent = "面板掉线";
+  }
+}
+setInterval(poll, 900);
+poll();
+
+$("btnCheck").onclick = async () => {
+  const b = $("btnCheck"); b.disabled = true; b.textContent = "采样中…";
+  const j = await api("/api/check", { sec: 3 });
+  b.disabled = false; b.textContent = "测 3 秒";
+  if (!j.frames && j.error) { $("checkOut").innerHTML = ""; return; }
+  const h = j.health || {};
+  $("checkOut").innerHTML = `<pre>有效帧 ${j.frames} / ${j.seconds}s   →   ${f(j.fps, 2)} Hz ${j.pass ? "✓" : "⚠"}
+重复帧 ${h.dups} · 最大间隔 ${f(h.gap_max, 3)}s · ok=${h.ok} · age_ms=${h.age_ms}
+raw=${esc(JSON.stringify(h.raw))}</pre>` +
+    (j.pass ? "" : `<div class="hint no">帧率不够（要 ≈10 Hz），先修链路。</div>` +
+      `<ol class="hint">${(j.hint || []).map(x => "<li>" + esc(x) + "</li>").join("")}</ol>`);
+};
+
+$("track").oninput = () => { localStorage.setItem("track", $("track").value); renderWrite(); };
+$("track").value = localStorage.getItem("track") || "";
+$("dist").value = localStorage.getItem("dist") || "5";
+$("dist").oninput = () => localStorage.setItem("dist", $("dist").value);
+
+$("btnAuto").onclick = async () => {
+  const v = parseInt($("autoV").value) || 1200;
+  const sec = parseFloat($("autoSec").value) || 15;
+  if (!confirm(`让车以 ${v} counts/s 直行 ${sec} 秒？\n车前方留出 1 米以上空档，人站远一点。`)) return;
+  const j = await api("/api/auto/start", { v, sec });
+  if (j.ok) toast("开始自动直行，走完会提示你量距离");
+};
+$("btnStop").onclick = async () => { await api("/api/auto/stop", {}); toast("已发停车"); poll(); };
+
+$("btnStart").onclick = async () => {
+  const j = await api("/api/push/start", { dist: parseFloat($("dist").value) || 5 });
+  if (j.ok) { TRIAL_LIVE = null; toast("开始记录 —— 匀速推到终点"); poll(); }
+};
+$("btnEnd").onclick = async () => {
+  $("btnEnd").disabled = true;
+  const j = await api("/api/push/end");
+  poll();
+};
+$("btnReset").onclick = async () => {
+  if (!confirm("清空本次所有试次？")) return;
+  await api("/api/push/reset", {}); poll(); toast("已清空");
+};
+
+$("btnSpin").onclick = async () => {
+  if (!spinMode) {
+    const j = await api("/api/spin/start", { deg: 360 });
+    if (j.ok) { spinMode = true; $("btnSpin").textContent = "转完 360° 了"; $("spinOut").textContent = "把车绕两轮中点匀速转一圈（别平移），转到位后点右边按钮"; }
+  } else {
+    const j = await api("/api/spin/end", {});
+    spinMode = false; $("btnSpin").textContent = "原地转一圈测";
+    if (j.ok) $("spinOut").innerHTML = `有效轮距 b = <b>${f(j.b_eff, 4)} m</b>（左轮走 ${f(j.dl_m, 3)} m / 右轮 ${f(j.dr_m, 3)} m）`;
+  }
+};
+
+$("btnWrite").onclick = async () => {
+  const s = ST.summary;
+  const cfg = ST.cfg || {};
+  const body = {
+    track: parseFloat($("track").value),
+    cpm: s ? s.cpm : cfg.counts_per_m,
+    sign_l: s ? s.sign_l : cfg.sign_l,
+    sign_r: s ? s.sign_r : cfg.sign_r
+  };
+  const j = await api("/api/write", body);
+  if (j.ok) {
+    $("writeOut").innerHTML = `<pre>${esc(j.text)}\n${esc(JSON.stringify(j.cfg, null, 2))}</pre>`;
+    toast("已写入 ✓");
+    poll();
+  }
+};
+
+$("btnOdom1").onclick = async () => { await api("/api/odom/start", {}); poll(); };
+$("btnOdom0").onclick = async () => { await api("/api/odom/stop", {}); poll(); };
+
+$("btnCfg").onclick = async () => {
+  let cfg;
+  try { cfg = JSON.parse($("cfgText").value); } catch (e) { toast("JSON 格式不对：" + e.message, 5000); return; }
+  const j = await api("/api/config", { cfg });
+  if (j.ok) { $("cfgOut").textContent = "已保存 " + new Date().toLocaleTimeString(); toast("参数已保存"); poll(); }
+};
+setTimeout(() => {
+  fetch("/api/config").then(r => r.json()).then(j => { $("cfgText").value = JSON.stringify(j.cfg, null, 2); });
+}, 400);
+</script>
+</body>
+</html>

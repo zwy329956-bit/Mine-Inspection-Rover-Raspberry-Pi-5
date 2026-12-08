@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" role="img" aria-label="Raspberry Pi 5 边缘计算架构与微服务拓扑图">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4A4640"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#C85D3B"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3E6B4C"/>
+    </marker>
+    <style>
+      .canvas { fill: #FAF7F2; stroke: #DFD8CC; stroke-width: 1.5; }
+      .band { fill: #F2ECE1; stroke: #DDD4C5; stroke-width: 1.2; }
+      .band-docker { fill: #EDF3F7; stroke: #C3D4E2; stroke-width: 1.4; stroke-dasharray: 6 4; }
+      .node { fill: #FFFFFF; stroke: #D6CEC0; stroke-width: 1.3; }
+      .node-accent { fill: #FFF8F4; stroke: #D97757; stroke-width: 1.5; }
+      .node-green { fill: #F4FAF6; stroke: #4A7C59; stroke-width: 1.5; }
+      .node-blue { fill: #F5F9FC; stroke: #4B647D; stroke-width: 1.5; }
+      .title { font-family: Georgia, "Noto Serif SC", serif; font-size: 18px; font-weight: 700; fill: #1F1E1C; }
+      .subtitle { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #6B655D; }
+      .band-title { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; font-size: 12px; font-weight: 700; fill: #4E4942; letter-spacing: 0.4px; }
+      .nt { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; font-size: 12.5px; font-weight: 700; fill: #23211E; }
+      .ns { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; font-size: 10.5px; fill: #605A52; }
+      .port { font-family: Consolas, monospace; font-size: 10.5px; font-weight: 700; fill: #C85D3B; }
+      .port-b { font-family: Consolas, monospace; font-size: 10.5px; font-weight: 700; fill: #3B5B78; }
+      .port-g { font-family: Consolas, monospace; font-size: 10.5px; font-weight: 700; fill: #3E6B4C; }
+      .edge { stroke: #4A4640; stroke-width: 1.5; fill: none; }
+      .edge-o { stroke: #C85D3B; stroke-width: 1.6; fill: none; }
+      .edge-g { stroke: #3E6B4C; stroke-width: 1.6; fill: none; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="1118" height="558" rx="14" class="canvas"/>
+  <text x="26" y="34" class="title">Raspberry Pi 5 边缘计算软件架构与微服务拓扑</text>
+  <text x="26" y="54" class="subtitle">Debian 13 trixie aarch64 · Kernel 6.18.50 · 4 GB RAM · 宿主机轻量 Python 微服务 + Docker ROS 2 Jazzy（--network host）</text>
+
+  <!-- Band 1: Hardware & Kernel Interfaces -->
+  <rect x="22" y="72" width="1076" height="92" rx="10" class="band"/>
+  <text x="36" y="92" class="band-title">LAYER 1 · 硬件外设总线与内核驱动层（config.txt / cmdline.txt / udev）</text>
+
+  <g transform="translate(36, 102)">
+    <rect width="196" height="50" rx="8" class="node"/>
+    <text x="12" y="21" class="nt">STM32F103 电控底盘</text>
+    <text x="12" y="39" class="ns">/dev/ttyAMA0 · 115200 8N1</text>
+  </g>
+  <g transform="translate(248, 102)">
+    <rect width="196" height="50" rx="8" class="node"/>
+    <text x="12" y="21" class="nt">LD14P 2D 激光雷达</text>
+    <text x="12" y="39" class="ns">CH9102 udev → /dev/ldlidar</text>
+  </g>
+  <g transform="translate(460, 102)">
+    <rect width="196" height="50" rx="8" class="node"/>
+    <text x="12" y="21" class="nt">IMX219 8MP 顶板相机</text>
+    <text x="12" y="39" class="ns">CAM0 · dtoverlay=imx219</text>
+  </g>
+  <g transform="translate(672, 102)">
+    <rect width="196" height="50" rx="8" class="node"/>
+    <text x="12" y="21" class="nt">Microdia USB 侧壁相机</text>
+    <text x="12" y="39" class="ns">/dev/video0 · MJPG 30fps</text>
+  </g>
+  <g transform="translate(884, 102)">
+    <rect width="198" height="50" rx="8" class="node"/>
+    <text x="12" y="21" class="nt">7" HDMI 屏 + 音频 / 麦</text>
+    <text x="12" y="39" class="ns">HDMI-A-2 1024×600 · PipeWire</text>
+  </g>
+
+  <!-- Band 2: Host Microservices & Docker SLAM -->
+  <rect x="22" y="186" width="700" height="200" rx="10" class="band"/>
+  <text x="36" y="206" class="band-title">LAYER 2A · 宿主机 Python 边缘微服务集群（systemd 守护）</text>
+
+  <!-- Row 1 of Host Services -->
+  <g transform="translate(36, 218)">
+    <rect width="160" height="68" rx="8" class="node-accent"/>
+    <text x="10" y="20" class="nt">sensor_reader.py</text>
+    <text x="118" y="20" class="port">:8002</text>
+    <text x="10" y="38" class="ns">10Hz /data · /cmd 限幅</text>
+    <text x="10" y="54" class="ns">/tune 调参 · 30m 历史</text>
+  </g>
+  <g transform="translate(208, 218)">
+    <rect width="160" height="68" rx="8" class="node-accent"/>
+    <text x="10" y="20" class="nt">cam_stream.py</text>
+    <text x="118" y="20" class="port">:8001</text>
+    <text x="10" y="38" class="ns">Picamera2 多播 MJPEG</text>
+    <text x="10" y="54" class="ns">1-8× 变焦 · 6s 看门狗</text>
+  </g>
+  <g transform="translate(380, 218)">
+    <rect width="160" height="68" rx="8" class="node-accent"/>
+    <text x="10" y="20" class="nt">mjpeg_relay.py</text>
+    <text x="118" y="20" class="port">:8013</text>
+    <text x="10" y="38" class="ns">FFmpeg 30fps 原样直通</text>
+    <text x="10" y="54" class="ns">4s 无数据强杀重拉</text>
+  </g>
+  <g transform="translate(552, 218)">
+    <rect width="156" height="68" rx="8" class="node-green"/>
+    <text x="10" y="20" class="nt">voice_service.py</text>
+    <text x="114" y="20" class="port-g">:8009</text>
+    <text x="10" y="38" class="ns">Vosk 中文 5 指令识别</text>
+    <text x="10" y="54" class="ns">pw-dump 播报回声抑制</text>
+  </g>
+
+  <!-- Row 2 of Host Services -->
+  <g transform="translate(36, 302)">
+    <rect width="212" height="70" rx="8" class="node-accent"/>
+    <text x="10" y="20" class="nt">defect_service + report</text>
+    <text x="170" y="20" class="port">:8003</text>
+    <text x="10" y="38" class="ns">双摄取证 · TinyU-Net ONNX 95ms</text>
+    <text x="10" y="54" class="ns">SQLite 缺陷库 · A4 PDF · HDMI 播报</text>
+  </g>
+  <g transform="translate(260, 302)">
+    <rect width="144" height="70" rx="8" class="node"/>
+    <text x="10" y="20" class="nt">imgcrack / live</text>
+    <text x="102" y="20" class="port">:8008</text>
+    <text x="10" y="38" class="ns">12 向顶帽离线检测</text>
+    <text x="10" y="54" class="ns">4 向黑帽 + 场景守卫</text>
+  </g>
+  <g transform="translate(416, 302)">
+    <rect width="140" height="70" rx="8" class="node"/>
+    <text x="10" y="20" class="nt">manual_flow.py</text>
+    <text x="98" y="20" class="port">:8010</text>
+    <text x="10" y="38" class="ns">六步巡检引导页</text>
+    <text x="10" y="54" class="ns">3s 防连点 · 急停直连</text>
+  </g>
+  <g transform="translate(568, 302)">
+    <rect width="140" height="70" rx="8" class="node"/>
+    <text x="10" y="20" class="nt">calib_server.py</text>
+    <text x="98" y="20" class="port">:8005</text>
+    <text x="10" y="38" class="ns">五步图形化标定面板</text>
+    <text x="10" y="54" class="ns">CPM=8860 · B=0.245m</text>
+  </g>
+
+  <!-- Band 2B: Docker ROS 2 SLAM -->
+  <rect x="738" y="186" width="360" height="200" rx="10" class="band-docker"/>
+  <text x="752" y="206" class="band-title">LAYER 2B · Docker ROS 2 Jazzy (lidar:2d)</text>
+
+  <g transform="translate(752, 218)">
+    <rect width="160" height="68" rx="8" class="node-blue"/>
+    <text x="10" y="20" class="nt">ldlidar + wheel_odom</text>
+    <text x="10" y="38" class="ns">/scan 6Hz · /odom 去重</text>
+    <text x="10" y="54" class="ns">读取 /ws/odom_env.sh</text>
+  </g>
+  <g transform="translate(924, 218)">
+    <rect width="160" height="68" rx="8" class="node-blue"/>
+    <text x="10" y="20" class="nt">Cartographer 2D</text>
+    <text x="10" y="38" class="ns">建图 / 纯定位双模式</text>
+    <text x="10" y="54" class="ns">map → odom → base</text>
+  </g>
+  <g transform="translate(752, 302)">
+    <rect width="160" height="70" rx="8" class="node-blue"/>
+    <text x="10" y="20" class="nt">occupancy_grid</text>
+    <text x="10" y="38" class="ns">2–3 cm 栅格发布</text>
+    <text x="10" y="54" class="ns">自动重启环防 4G OOM</text>
+  </g>
+  <g transform="translate(924, 302)">
+    <rect width="160" height="70" rx="8" class="node-blue"/>
+    <text x="10" y="20" class="nt">rosbridge + web</text>
+    <text x="116" y="20" class="port-b">:8000</text>
+    <text x="10" y="38" class="ns">WS :9090 实时地图推流</text>
+    <text x="10" y="54" class="ns">drive_to.py 闭环实验</text>
+  </g>
+
+  <!-- Band 3: Car-PC Desktop & Web UI -->
+  <rect x="22" y="408" width="1076" height="128" rx="10" class="band"/>
+  <text x="36" y="428" class="band-title">LAYER 3 · 车载 1024×600「巡巡」桌面套件、设置中心与跨端交互层</text>
+
+  <g transform="translate(36, 440)">
+    <rect width="246" height="80" rx="8" class="node-green"/>
+    <text x="12" y="22" class="nt">桌面实时 HUD + 悬浮 Dock</text>
+    <text x="12" y="41" class="ns">lunqu-hud.py · 4 路传感 + 6 服务心跳</text>
+    <text x="12" y="59" class="ns">lunqu-dock.py · 7 图标应用一键唤起</text>
+  </g>
+  <g transform="translate(298, 440)">
+    <rect width="256" height="80" rx="8" class="node-accent"/>
+    <text x="12" y="22" class="nt">系统设置中心 lunqu-settings</text>
+    <text x="210" y="22" class="port">:8016</text>
+    <text x="12" y="41" class="ns">xrandr HDMI-2 亮度 · wpctl 音量/试听</text>
+    <text x="12" y="59" class="ns">4 主题跨端口同步 · 字号/粗框线/HUD 显隐</text>
+  </g>
+  <g transform="translate(570, 440)">
+    <rect width="256" height="80" rx="8" class="node-accent"/>
+    <text x="12" y="22" class="nt">静态 Web 应用套件 lunqu-www</text>
+    <text x="210" y="22" class="port">:8015</text>
+    <text x="12" y="41" class="ns">sensors / cams / defects / map2 / settings</text>
+    <text x="12" y="59" class="ns">Claude 暖羊皮纸默认 + 一键深浅切换</text>
+  </g>
+  <g transform="translate(842, 440)">
+    <rect width="240" height="80" rx="8" class="node"/>
+    <text x="12" y="22" class="nt">Kiosk 切页与运维看守</text>
+    <text x="192" y="22" class="port">:8011</text>
+    <text x="12" y="41" class="ns">screen_ctl /host + iframe 1s 无白屏</text>
+    <text x="12" y="59" class="ns">hdmi-audio-fix.sh · selfcheck :8014</text>
+  </g>
+
+  <!-- Vertical Connectors -->
+  <path d="M 116 152 L 116 216" class="edge-o" marker-end="url(#arr-orange)"/>
+  <path d="M 346 152 L 346 174 L 832 174 L 832 216" class="edge" marker-end="url(#arr-dark)"/>
+  <path d="M 558 152 L 558 174 L 288 174 L 288 216" class="edge-o" marker-end="url(#arr-orange)"/>
+  <path d="M 770 152 L 770 168 L 460 168 L 460 216" class="edge" marker-end="url(#arr-dark)"/>
+  <path d="M 982 152 L 982 168 L 630 168 L 630 216" class="edge-g" marker-end="url(#arr-green)"/>
+
+  <!-- Layer 2 to Layer 3 Connectors -->
+  <path d="M 116 372 L 116 438" class="edge-g" marker-end="url(#arr-green)"/>
+  <path d="M 486 372 L 486 438" class="edge-o" marker-end="url(#arr-orange)"/>
+  <path d="M 698 372 L 698 438" class="edge" marker-end="url(#arr-dark)"/>
+  <path d="M 1004 372 L 1004 438" class="edge" marker-end="url(#arr-dark)"/>
+</svg>

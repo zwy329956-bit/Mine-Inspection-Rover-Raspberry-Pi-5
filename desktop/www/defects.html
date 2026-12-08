@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>裂缝报告 · 轮曲</title>
+<link rel="stylesheet" href="/guizang-midnight.css?v=14">
+<script src="/lunqu-claude-plugin.js?v=14"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 18px 26px;
+    gap: 10px;
+  }
+  .hdr {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 8px;
+  }
+  .hdr-l { display: flex; align-items: baseline; gap: 12px; }
+  .kicker {
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+  .title { font-size: 20px; font-weight: 800; color: var(--ink); }
+  .meta { font-size: 12.5px; font-weight: 700; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--good-fg); margin-right: 4px; }
+  .dot.off { background: var(--bad-fg); }
+
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .kpi-box {
+    background: var(--surface);
+    border: var(--bw) solid var(--line);
+    border-radius: 4px;
+    padding: 7px 12px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .kpi-box.lead { border-left: 4.5px solid var(--accent); }
+  .kpi-k { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .kpi-v { font-size: 21px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .kpi-v small { font-size: 12px; font-weight: 700; color: var(--accent); margin-left: 3px; }
+
+  .wall-wrap {
+    flex: 1;
+    min-height: 0;
+    background: var(--surface);
+    border: var(--bw) solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .wall-wrap iframe {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+  }
+</style>
+</head>
+<body>
+  <div class="hdr">
+    <div class="hdr-l">
+      <span class="kicker">DEFECTS</span>
+      <span class="title">巷道裂缝检测报告</span>
+    </div>
+    <div class="meta">
+      <span>侧视 USB · 0.28 mm/px</span>
+      <span><i id="dot" class="dot"></i><b id="link">读取中…</b></span>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi-box lead"><span class="kpi-k">01 本次裂缝</span><span class="kpi-v" id="cnt">—</span></div>
+    <div class="kpi-box"><span class="kpi-k">02 最宽裂缝</span><span class="kpi-v" id="wide">—</span></div>
+    <div class="kpi-box"><span class="kpi-k">03 巡检里程</span><span class="kpi-v" id="dist">—</span></div>
+    <div class="kpi-box"><span class="kpi-k">04 起始时间</span><span class="kpi-v" id="since" style="font-size:17px">—</span></div>
+  </div>
+
+  <div class="wall-wrap">
+    <iframe id="wall" src="about:blank" title="缺陷图墙"></iframe>
+  </div>
+
+<script>
+const H = location.hostname || "127.0.0.1";
+const DEF = `http://${H}:8003`;
+const qs = new URLSearchParams(location.search);
+const SINCE = qs.get("since") ? Number(qs.get("since")) : null;
+const $ = id => document.getElementById(id);
+
+$("wall").src = DEF + "/?v=14" + (SINCE ? "&since=" + SINCE : "");
+
+async function poll() {
+  try {
+    const r = await fetch(DEF + "/api/list" + (SINCE ? "?since=" + SINCE : ""), { cache: "no-store" });
+    const j = await r.json();
+    let rows = Array.isArray(j) ? j : (j.rows || j.items || []);
+    if (SINCE) rows = rows.filter(it => Number(it.ts || 0) >= SINCE - 2);
+    const n = rows.length;
+    let wide = 0, dist = 0, first = null;
+    for (const it of rows) {
+      const w = Number(it.width_mm || it.w_mm || 0);
+      if (w > wide) wide = w;
+      const d = Number(it.mileage_m || it.dist_m || 0);
+      if (d > dist) dist = d;
+      const t = Number(it.ts || 0);
+      if (t && (!first || t < first)) first = t;
+    }
+    $("cnt").innerHTML = n + "<small>处</small>";
+    $("wide").innerHTML = n ? wide.toFixed(2) + "<small>mm</small>" : "—";
+    $("dist").innerHTML = n ? dist.toFixed(2) + "<small>m</small>" : "—";
+    $("since").textContent = SINCE
+      ? new Date(SINCE * 1000).toLocaleTimeString("zh-CN", { hour12: false })
+      : (first ? new Date(first * 1000).toLocaleTimeString("zh-CN", { hour12: false }) : "—");
+    $("dot").className = "dot";
+    $("link").textContent = n ? ("共 " + n + " 条记录") : "暂无记录";
+  } catch (e) {
+    $("dot").className = "dot off";
+    $("link").textContent = "8003 离线";
+  }
+}
+poll();
+setInterval(poll, 3000);
+</script>
+</body>
+</html>

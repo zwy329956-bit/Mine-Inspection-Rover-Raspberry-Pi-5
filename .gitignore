@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+ttsvenv/
+
+# Runtime data, logs & databases
+*.log
+*.db
+*.db-journal
+*.pid
+*.jsonl
+flow_state.json
+
+# Large binary weights, media & backups
+*.onnx
+*.pt
+*.pbstream
+*.tar.gz
+*.zip
+*.wav
+*.mp3
+*.bak*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,6 @@
+# LD14P 雷达 USB 转接板 -> /dev/ldlidar
+# 实测芯片是 CH9102 (1a86:55d4)，不是手册写的 CP2102；
+# 本机同时插着两个同芯片设备，所以用序列号锁死到雷达那个适配器。
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55d4", ATTRS{serial}=="5B8E671745", SYMLINK+="ldlidar", MODE="0666"
+# CP2102 版转接板（备用）
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", SYMLINK+="ldlidar", MODE="0666"

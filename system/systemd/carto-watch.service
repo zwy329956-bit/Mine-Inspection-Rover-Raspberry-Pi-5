@@ -1,0 +1,13 @@
+[Unit]
+Description=Cartographer watchdog (OOM 后自动重启雷达栈)
+After=lidar-stack.service docker.service
+Wants=lidar-stack.service
+
+[Service]
+Type=simple
+ExecStart=/home/sleeper/carto_watch.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

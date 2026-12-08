@@ -1,0 +1,6 @@
+{
+ "roi": null,
+ "mm_per_px": 0.0,
+ "warn_width_mm": 0.5,
+ "dev": "/dev/video0"
+}

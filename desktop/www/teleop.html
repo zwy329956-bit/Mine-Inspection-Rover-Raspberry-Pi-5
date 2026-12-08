@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>轮曲 · 遥控（建图用）</title>
+<style>
+  :root{ --bg:#070a12; --card:#101726cc; --line:#1e2a44; --txt:#e6edf7; --dim:#8b9bb4;
+         --cyan:#22d3ee; --green:#34d399; --amber:#f5a524; --red:#f87171; }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;}
+  body{display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px;
+       user-select:none;touch-action:manipulation;}
+  header{width:100%;max-width:520px;display:flex;align-items:center;justify-content:space-between;}
+  h1{font-size:16px;margin:0;font-weight:600;letter-spacing:.5px;}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:6px;
+       box-shadow:0 0 10px currentColor;color:var(--red);}
+  .dot.ok{background:var(--green);color:var(--green);}
+  .dot.warn{background:var(--amber);color:var(--amber);}
+  #stat{font-family:ui-monospace,monospace;font-size:12px;color:var(--dim);}
+  .speeds{display:flex;gap:8px;width:100%;max-width:520px;}
+  .speeds button{flex:1;padding:10px 0;font-size:14px;border-radius:12px;border:1px solid var(--line);
+     background:#0d1522;color:var(--dim);}
+  .speeds button.on{border-color:var(--cyan);color:var(--cyan);background:rgba(34,211,238,.10);}
+  .pad{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);
+       gap:10px;width:min(92vw,430px);aspect-ratio:1/1;margin-top:4px;}
+  .pad button{border:1px solid var(--line);background:linear-gradient(180deg,#131c2b,#0d1520);
+     border-radius:18px;color:var(--txt);font-size:26px;display:flex;align-items:center;
+     justify-content:center;flex-direction:column;gap:2px;transition:transform .06s,background .1s;}
+  .pad button span{font-size:11px;color:var(--dim);}
+  .pad button.active{background:rgba(34,211,238,.18);border-color:var(--cyan);
+     transform:scale(.97);box-shadow:0 0 24px rgba(34,211,238,.25) inset;}
+  .pad .sp{visibility:hidden;}
+  #stop{width:min(92vw,430px);padding:16px;border-radius:16px;border:1px solid rgba(248,113,113,.5);
+     background:rgba(248,113,113,.12);color:var(--red);font-size:17px;font-weight:600;}
+  #stop:active{background:rgba(248,113,113,.3);}
+  .tips{width:100%;max-width:520px;color:var(--dim);font-size:12px;line-height:1.7;
+     border-top:1px solid var(--line);padding-top:10px;}
+  #msg{font-family:ui-monospace,monospace;font-size:12px;color:var(--amber);min-height:16px;}
+</style>
+</head>
+<body>
+<header>
+  <h1><span id="dot" class="dot"></span>轮曲 · 遥控</h1>
+  <div id="stat">—</div>
+</header>
+
+<div class="speeds" id="speeds">
+  <button data-v="600">慢 600</button>
+  <button data-v="900" class="on">中 900</button>
+  <button data-v="1300">快 1300</button>
+</div>
+
+<div class="pad">
+  <div class="sp"></div>
+  <button data-d="f"><b>▲</b><span>前进</span></button>
+  <div class="sp"></div>
+  <button data-d="l"><b>◀</b><span>原地左转</span></button>
+  <div class="sp"></div>
+  <button data-d="r"><b>▶</b><span>原地右转</span></button>
+  <div class="sp"></div>
+  <button data-d="b"><b>▼</b><span>后退</span></button>
+  <div class="sp"></div>
+</div>
+
+<button id="stop">■ 停车（0,0）</button>
+<div id="msg"></div>
+
+<div class="tips">
+  按住方向键走，松手立刻停。键盘：W A S D 或方向键。<br>
+  900 counts/s ≈ 0.10 m/s（标定 8860 counts/m）。建图时慢慢走、别碰东西、最后开回起点。
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const BASE = location.protocol + "//" + location.hostname + ":8002";
+const CMD  = BASE + "/cmd";
+const DATA = BASE + "/data";
+
+let speed = 900;
+let hold = null;            // 当前按住的键："f"/"b"/"l"/"r"
+let lastSent = null;        // 上一次发出去的 "l,r"
+let dataTs = 0, okDot = null;
+let lastStop = 0;
+
+function dirCmd(d, v){
+  if (d === "f") return [ v,  v];
+  if (d === "b") return [-v, -v];
+  if (d === "l") return [-v,  v];
+  if (d === "r") return [ v, -v];
+  return [0, 0];
+}
+
+async function send(l, r){
+  const key = l + "," + r;
+  if (key === lastSent) return;
+  lastSent = key;
+  try{
+    const r0 = await fetch(CMD + "?l=" + l + "&r=" + r, {cache:"no-store"});
+    const j  = await r0.json();
+    $("#msg").textContent = j.ok ? "" : ("发送失败：" + (j.err || j.reason || "串口没开"));
+  }catch(e){
+    $("#msg").textContent = "连不上车：" + e.message;
+    lastSent = null;
+  }
+}
+
+function stop(){
+  hold = null;
+  lastSent = null;
+  send(0, 0);
+  document.querySelectorAll(".pad button").forEach(b => b.classList.remove("active"));
+}
+
+// —— 触摸/鼠标 ——
+document.querySelectorAll(".pad button").forEach(btn => {
+  const d = btn.dataset.d;
+  const down = e => { e.preventDefault(); hold = d; btn.classList.add("active");
+                      const [l, r] = dirCmd(d, speed); lastSent = null; send(l, r); };
+  const up   = e => { e.preventDefault(); if (hold === d) stop(); };
+  btn.addEventListener("pointerdown", down);
+  btn.addEventListener("pointerup", up);
+  btn.addEventListener("pointercancel", up);
+  btn.addEventListener("pointerleave", up);
+});
+
+// —— 键盘 ——
+const KEYMAP = {ArrowUp:"f", w:"f", W:"f", ArrowDown:"b", s:"b", S:"b",
+                ArrowLeft:"l", a:"l", A:"l", ArrowRight:"r", d:"r", D:"r"};
+addEventListener("keydown", e => {
+  const k = KEYMAP[e.key];
+  if (!k) return;
+  e.preventDefault();
+  if (hold === k) return;
+  hold = k;
+  const [l, r] = dirCmd(k, speed); lastSent = null; send(l, r);
+});
+addEventListener("keyup", e => {
+  const k = KEYMAP[e.key];
+  if (k && hold === k) stop();
+});
+addEventListener("blur", stop);
+document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
+
+$("#stop").addEventListener("click", stop);
+document.querySelectorAll("#speeds button").forEach(b => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll("#speeds button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    speed = +b.dataset.v;
+    if (hold){ const [l, r] = dirCmd(hold, speed); lastSent = null; send(l, r); }
+  });
+});
+
+// 心跳：按住时每 150 ms 重发一次（固件 600 ms 收不到 $C 会自己停）
+setInterval(() => {
+  if (!hold) return;
+  const [l, r] = dirCmd(hold, speed);
+  lastSent = null;
+  send(l, r);
+}, 150);
+
+// 状态
+setInterval(async () => {
+  try{
+    const j = await (await fetch(DATA, {cache:"no-store"})).json();
+    const age = (Date.now()/1000) - (j.ts || 0);
+    dataTs = j.ts;
+    const dot = $("#dot");
+    dot.className = "dot " + (age < 0.6 ? "ok" : age < 1.5 ? "warn" : "");
+    $("#stat").textContent = `fps ${j.fps ?? "—"} · vl ${j.vl ?? "—"} · vr ${j.vr ?? "—"} · ${age.toFixed(1)}s`;
+  }catch(e){
+    $("#dot").className = "dot";
+    $("#stat").textContent = "车离线";
+  }
+}, 500);
+</script>
+</body>
+</html>

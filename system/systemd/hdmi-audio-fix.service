@@ -1,0 +1,12 @@
+[Unit]
+Description=Force HDMI EDID re-detect so screen speakers work
+After=multi-user.target
+Wants=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/hdmi-audio-fix.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

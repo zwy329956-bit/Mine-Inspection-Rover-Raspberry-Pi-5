@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Lunqu Native 1024x600 Display
+Exec=/home/sleeper/bin/hdmi-native.sh
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

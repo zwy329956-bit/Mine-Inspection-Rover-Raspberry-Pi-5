@@ -1,0 +1,1 @@
+console=serial0,115200 console=tty1 root=PARTUUID=8b4f7fc9-02 rootfstype=ext4 fsck.repair=yes rootwait quiet splash plymouth.ignore-serial-consoles cfg80211.ieee80211_regdom=CN usbhid.quirks=0x27c0:0x0859:0x40 consoleblank=0 drm.edid_firmware=HDMI-A-2:edid/panel.bin video=HDMI-A-2:1024x600@60

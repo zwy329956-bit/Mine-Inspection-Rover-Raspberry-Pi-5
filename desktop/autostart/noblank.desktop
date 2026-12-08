@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Disable screen blanking
+Exec=sh -c "xset s off; xset s noblank; xset -dpms"
+X-GNOME-Autostart-enabled=true

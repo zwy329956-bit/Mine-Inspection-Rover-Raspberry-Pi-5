@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>轮曲 · 巡检屏</title>
+<style>
+:root{--bg:#070b12;--pan:#0e1624;--pan2:#121c2e;--line:#1e2c44;--fg:#e6eef9;--dim:#8ea3bf;--ok:#3ddc97;--warn:#ffb020;--bad:#ff5c6c;--cyan:#38bdf8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Noto Sans SC",sans-serif}
+#app{display:flex;flex-direction:column;height:100%}
+#bar{display:flex;align-items:center;gap:16px;padding:8px 16px;background:#0a111c;border-bottom:1px solid var(--line);flex:0 0 auto}
+.brand{font-weight:700;letter-spacing:1px;color:var(--cyan)}
+.state{padding:3px 12px;border-radius:99px;background:#13233a;color:var(--cyan);font-weight:600;font-size:15px;white-space:nowrap}
+.item{color:var(--dim);font-size:14px;white-space:nowrap}
+.item b{color:var(--fg);font-size:18px;font-variant-numeric:tabular-nums}
+.sp{flex:1}
+#stage{flex:1;position:relative;min-height:0}
+.view{position:absolute;inset:0;display:none;padding:12px;gap:12px}
+.view.on{display:flex}
+.panel{background:var(--pan);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0;min-height:0}
+.panel h2{margin:0;padding:6px 12px;font-size:13px;font-weight:600;color:var(--dim);letter-spacing:.5px;border-bottom:1px solid var(--line);flex:0 0 auto}
+.panel .body{flex:1;position:relative;min-height:0;background:#000}
+.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.panel iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+#vA{display:none;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+#vA.on{display:grid}
+#sensors{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;background:var(--pan)}
+.card{background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:12px}
+.card .k{color:var(--dim);font-size:13px}
+.card .v{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.card .u{font-size:14px;color:var(--dim);margin-left:3px;font-weight:400}
+#vB.on{display:grid;grid-template-columns:1fr 1fr}
+#vC.on{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.sum{padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--pan);height:100%}
+.sum .k{color:var(--dim);font-size:13px}
+.sum .big{font-size:44px;font-weight:700;line-height:1.1}
+.sum .row{display:flex;justify-content:space-between;color:var(--dim);font-size:15px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.sum .row b{color:var(--fg);font-variant-numeric:tabular-nums}
+.btn{margin-top:auto;padding:12px;border-radius:10px;border:1px solid var(--line);background:#13233a;color:var(--fg);font-size:16px;cursor:pointer}
+.btn:active{background:#1b2f4c}
+.hint{color:var(--dim);font-size:12px;margin-top:6px}
+.tabs{display:flex;gap:6px;margin-left:10px}
+.tab{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#13233a;color:var(--dim);font-size:13px;cursor:pointer}
+.tab.on{background:#1c4d7a;color:#fff;border-color:#3a7fc1}
+#vD.on{display:flex}
+#mapc{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#mapinfo{position:absolute;left:10px;top:8px;font-size:12px;color:#9fb6d4;background:rgba(8,13,20,.72);border:1px solid var(--line);border-radius:8px;padding:3px 9px;pointer-events:none;font-variant-numeric:tabular-nums;z-index:2}
+#mapfit{position:absolute;right:10px;top:8px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:#13233a;color:var(--dim);font-size:12px;cursor:pointer;z-index:2}
+#mapempty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--dim);font-size:14px;gap:4px;pointer-events:none}
+#mapempty div{font-size:12px;color:#5f7693}
+</style>
+<link rel="stylesheet" href="http://127.0.0.1:8015/guizang-midnight.css?v=14">
+<script src="http://127.0.0.1:8015/lunqu-claude-plugin.js?v=14"></script>
+<style id="hc-map">#bar{background:var(--surface)!important;border-bottom:2.5px solid var(--line-strong)!important;}.brand{color:var(--accent)!important;font-weight:800!important;}.state{background:var(--accent)!important;color:var(--accent-ink)!important;border-radius:3px!important;font-weight:800!important;}.item,.panel h2,.card .k,.card .u,.sum .k,.sum .row,.hint{color:var(--muted)!important;font-weight:700!important;}.item b,.card .v,.sum .big,.sum .row b{color:var(--ink)!important;font-weight:800!important;}.panel h2{background:var(--surface-2)!important;border-bottom:2px solid var(--line)!important;color:var(--ink)!important;}#sensors,.sum{background:var(--surface)!important;}#mapinfo{background:var(--surface)!important;color:var(--ink)!important;border:2px solid var(--line-strong)!important;border-radius:3px!important;font-weight:800!important;}#mapfit{background:var(--surface)!important;color:var(--ink)!important;border:2px solid var(--line-strong)!important;border-radius:3px!important;font-weight:800!important;}#mapempty,#mapempty div{color:#e5ecf4!important;font-weight:700!important;}</style>
+</head>
+<body>
+<div id="app">
+  <div id="bar" style="display:none">
+    <div class="brand">轮曲 · 巡检屏</div>
+    <div class="state" id="st">就绪</div>
+    <div class="tabs">
+      <button class="tab on" data-m="a">就绪</button>
+      <button class="tab" data-m="b">进洞</button>
+      <button class="tab" data-m="c">报告</button>
+      <button class="tab" data-m="d">地图</button>
+      <button class="tab on" id="auto">自动</button>
+    </div>
+    <div class="item">速度 <b id="spd">0.00</b> m/s</div>
+    <div class="item">里程 <b id="dst">0.00</b> m</div>
+    <div class="item">裂缝 <b id="crk">--</b> 处</div>
+    <div class="sp"></div>
+    <div class="item" id="clk"></div>
+  </div>
+  <div id="stage">
+
+    <div class="view on" id="vA">
+      <div class="panel">
+        <h2>传感器</h2>
+        <div class="body" id="sensors">
+          <div class="card"><div class="k">温度</div><div class="v"><span id="vth">--</span><span class="u">°C</span></div></div>
+          <div class="card"><div class="k">光照</div><div class="v"><span id="vlig">--</span></div></div>
+          <div class="card"><div class="k">气敏 MQ2</div><div class="v"><span id="vmq">--</span></div></div>
+          <div class="card"><div class="k">前方距离</div><div class="v"><span id="vdist">--</span><span class="u">cm</span></div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>侧视相机（USB）· 裂缝检测</h2>
+        <div class="body"><img id="usbA" alt=""></div>
+      </div>
+    </div>
+
+    <div class="view" id="vB">
+      <div class="panel"><h2>侧视（USB）· 裂缝检测</h2><div class="body"><img id="usbB" alt=""></div></div>
+      <div class="panel"><h2>前视（IMX219）</h2><div class="body"><img id="imx" alt=""></div></div>
+    </div>
+
+    <div class="view" id="vC">
+      <div class="panel"><h2>裂缝报告（缺陷图墙）</h2><div class="body"><iframe id="rep" src="about:blank"></iframe></div></div>
+      <div class="panel">
+        <h2>本次巡检</h2>
+        <div class="sum">
+          <div><div class="k">本次裂缝</div><div class="big" id="crk2">--</div></div>
+          <div class="row"><span>巡检里程</span><b id="dst2">0.00 m</b></div>
+          <div class="row"><span>巡检用时</span><b id="dur2">--</b></div>
+          <div class="row"><span>平均速度</span><b id="aspd">--</b></div>
+          <div class="row"><span>最宽裂缝</span><b id="wmax">--</b></div>
+          <button class="btn" id="again">再来一次</button>
+          <div class="hint">按 8009 页“开始巡检”重新触发</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="view" id="vD">
+      <div class="panel" style="flex:1">
+        <h2>地图 · 点云（LD14P / cartographer）</h2>
+        <div class="body" id="mapstage">
+          <canvas id="mapc"></canvas>
+          <div id="mapinfo">等待 /map</div>
+          <button id="mapfit">适应视图</button>
+          <div id="mapempty">等待地图数据<div>需要 lidar-stack（cartographer）在跑</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<script>
+const H = location.hostname || '192.168.1.108';
+const $ = id => document.getElementById(id);
+const CPM = 8860;                    // counts per meter（wheat_odom 同款标定）
+let started = false, armed = false, x0 = 0, y0 = 0, maxD = 0, t0 = 0, tEnd = 0;
+let speed = 0, cur = 'a', lastCrk = null, rspeed = 0;
+let manual = false;
+
+function fmtDur(ms){
+  if(ms <= 0) return '--';
+  const s = Math.round(ms/1000);
+  return Math.floor(s/60) + '分' + String(s%60).padStart(2,'0') + '秒';
+}
+
+function setState(s){
+  if(s === cur) return;
+  cur = s;
+  $('vA').classList.toggle('on', s === 'a');
+  $('vB').classList.toggle('on', s === 'b');
+  $('vC').classList.toggle('on', s === 'c');
+  $('vD').classList.toggle('on', s === 'd');
+  $('st').textContent = {a:'就绪', b:'进洞检测', c:'巡检报告', d:'地图 / 点云'}[s];
+  if (s === 'd') { mapResize(); if (mapView.follow) mapFit(); }
+  document.querySelectorAll('.tab[data-m]').forEach(x =>
+    x.classList.toggle('on', x.dataset.m === s));
+  if(s === 'b'){
+    $('usbA').src = '';
+    $('usbB').src = 'http://' + H + ':8007/stream';
+    $('imx').src  = 'http://' + H + ':8001/cam.mjpg';
+  }
+  if(s === 'a'){
+    $('usbB').src = '';
+    $('imx').src  = '';
+    $('usbA').src = 'http://' + H + ':8007/stream';
+  }
+  if(s === 'c'){
+    tEnd = Date.now();
+    $('rep').src = 'http://' + H + ':8003/';
+    fillReport();
+  }
+}
+
+async function fillReport(){
+  $('dst2').textContent = maxD.toFixed(2) + ' m';
+  $('dur2').textContent = fmtDur(tEnd - t0);
+  $('aspd').textContent = (tEnd > t0 && maxD > 0)
+    ? (maxD / ((tEnd - t0)/1000)).toFixed(2) + ' m/s' : '--';
+  try{
+    const j = await (await fetch('http://' + H + ':8003/api/list?limit=200', {cache:'no-store'})).json();
+    const rows = (j.rows || []).filter(r => (r.ts * 1000) >= t0);
+    $('crk2').textContent = rows.length;
+    $('wmax').textContent = rows.length
+      ? Math.max.apply(null, rows.map(r => r.width_mm || 0)).toFixed(2) + ' mm' : '--';
+  }catch(_){}
+}
+
+function onOdom(x, y, v){
+  if(!armed){
+    // 停车时 odom 有静止毛刺，不能拿"第一帧"当起点；等真正动起来（|v|>0.12 m/s）再记起点
+    if(v !== null && v !== undefined && Math.abs(v) > 0.12){
+      armed = true; x0 = x; y0 = y; t0 = Date.now(); started = true;
+    } else {
+      $('spd').textContent = Math.abs(v || 0).toFixed(2);
+      return;
+    }
+  }
+  const d = Math.hypot(x - x0, y - y0);
+  if(d > maxD) maxD = d;
+  if(v !== null && v !== undefined) speed = v;
+  $('dst').textContent = d.toFixed(2);
+  $('spd').textContent = speed.toFixed(2);
+  // 自动切屏改由 lap3 写出的 state.json 驱动（1 s 轮询）；odom 只用来显示速度/里程，避免 A/B 来回跳
+  if(cur === 'b') $('st').textContent = (d >= 1.2) ? '进洞检测' : '前往巷道';
+  if(cur === 'c') fillReport();
+}
+
+// ============ 地图 · 点云（移植自队友 xunjian-main，Canvas 2D + rosbridge） ============
+const mapcv = $('mapc');
+const mapctx = mapcv.getContext('2d', { alpha: false });
+const mapStage = $('mapstage');
+const mapState = { map: null, mapCanvas: null, glowCanvas: null, points: [], buckets: [[], [], []], pose: null };
+const mapView = { scale: 30, ox: 0, oy: 0, follow: true };
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let mapDpr = 1, mapW = 0, mapH = 0;
+
+function mapResize() {
+  const w = mapStage.clientWidth, h = mapStage.clientHeight;
+  if (!w || !h) return;
+  mapDpr = Math.min(window.devicePixelRatio || 1, 2);
+  mapcv.width = Math.floor(w * mapDpr);
+  mapcv.height = Math.floor(h * mapDpr);
+  mapView.ox += (w - mapW) / 2;
+  mapView.oy += (h - mapH) / 2;
+  mapW = w; mapH = h;
+  if (mapView.follow) mapFit();
+}
+function mapW2S(x, y) { return [mapView.ox + x * mapView.scale, mapView.oy - y * mapView.scale]; }
+function mapS2W(px, py) { return [(px - mapView.ox) / mapView.scale, (mapView.oy - py) / mapView.scale]; }
+
+function mapBucketize(pts) {
+  const p0 = mapState.pose;
+  const b = [[], [], []];
+  for (const p of pts) {
+    const d = p0 ? Math.hypot(p.x - p0.x, p.y - p0.y) : Math.hypot(p.x, p.y);
+    b[d < 1.5 ? 0 : d < 3.5 ? 1 : 2].push(p);
+  }
+  return b;
+}
+
+function mapRebuild(msg) {
+  const info = msg.info;
+  const w = info.width, h = info.height;
+  const data = msg.data;
+  const img = new ImageData(w, h);
+  const px = img.data;
+  const gImg = new ImageData(w, h);
+  const gp = gImg.data;
+  for (let i = 0; i < w * h; i++) {
+    const v = data[i], o = ((h - 1 - Math.floor(i / w)) * w + i % w) * 4;
+    if (v < 0) { px[o] = 0; px[o + 1] = 0; px[o + 2] = 0; px[o + 3] = 0; }
+    else if (v >= 65) {
+      px[o] = 255; px[o + 1] = 255; px[o + 2] = 255; px[o + 3] = 255;
+      gp[o] = 150; gp[o + 1] = 215; gp[o + 2] = 255; gp[o + 3] = 255;
+    } else if (v <= 25) { px[o] = 38; px[o + 1] = 92; px[o + 2] = 132; px[o + 3] = 112; }
+    else { px[o] = 70; px[o + 1] = 110; px[o + 2] = 150; px[o + 3] = 62; }
+  }
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  c.getContext('2d').putImageData(img, 0, 0);
+  const flat = document.createElement('canvas');
+  flat.width = w; flat.height = h;
+  flat.getContext('2d').putImageData(gImg, 0, 0);
+  const glow = document.createElement('canvas');
+  glow.width = w; glow.height = h;
+  const gctx = glow.getContext('2d');
+  if (gctx.filter !== undefined) { gctx.filter = 'blur(2px)'; gctx.drawImage(flat, 0, 0); }
+  else { gctx.drawImage(flat, 0, 0); }
+
+  const prev = mapState.map;
+  mapState.mapCanvas = c;
+  mapState.glowCanvas = glow;
+  mapState.map = { w, h, res: info.resolution, ox: info.origin.position.x, oy: info.origin.position.y };
+  $('mapempty').style.display = 'none';
+  const shrunk = !prev || Math.abs(w - prev.w) > Math.max(30, prev.w * 0.35) ||
+    Math.abs(h - prev.h) > Math.max(30, prev.h * 0.35) ||
+    Math.hypot(mapState.map.ox - prev.ox, mapState.map.oy - prev.oy) > 1.0;
+  if (mapView.follow && shrunk) mapFit();
+  mapInfo();
+}
+
+function mapFit() {
+  if (!mapState.map || !mapW || !mapH) return;
+  const m = mapState.map;
+  const padding = 24;
+  const availW = Math.max(1, mapW - padding * 2);
+  const availH = Math.max(1, mapH - padding * 2);
+  const worldW = m.w * m.res, worldH = m.h * m.res;
+  const s = Math.min(availW / worldW, availH / worldH) * 0.985;
+  mapView.scale = s;
+  const cx = m.ox + worldW / 2, cy = m.oy + worldH / 2;
+  mapView.ox = mapW / 2 - cx * s;
+  mapView.oy = mapH / 2 + cy * s;
+  mapInfo();
+}
+
+function mapInfo() {
+  const m = mapState.map, p = mapState.pose;
+  const parts = [];
+  parts.push(m ? '地图 ' + m.w + '×' + m.h + '@' + m.res.toFixed(2) + 'm' : '等待 /map');
+  parts.push('点云 ' + mapState.points.length);
+  if (p) parts.push('位姿 ' + p.x.toFixed(2) + ',' + p.y.toFixed(2) + 'm');
+  parts.push(mapView.scale.toFixed(0) + 'px/m');
+  $('mapinfo').textContent = parts.join(' · ');
+}
+
+function mapDrawGrid(W, H) {
+  const step = mapView.scale > 14 ? 1 : (mapView.scale > 5 ? 5 : 10);
+  const [x0, y1] = mapS2W(0, 0), [x1, y0] = mapS2W(W, H);
+  const minor = [], major = [];
+  for (let x = Math.floor(x0 / step) * step; x <= x1; x += step) {
+    const [px] = mapW2S(x, 0);
+    (Math.abs(x % (step * 5)) < 1e-6 ? major : minor).push([px, 0, px, H]);
+  }
+  for (let y = Math.floor(y0 / step) * step; y <= y1; y += step) {
+    const [, py] = mapW2S(0, y);
+    (Math.abs(y % (step * 5)) < 1e-6 ? major : minor).push([0, py, W, py]);
+  }
+  mapctx.lineWidth = 1;
+  for (const [list, color] of [[minor, 'rgba(120,170,225,.06)'], [major, 'rgba(120,170,225,.14)']]) {
+    mapctx.strokeStyle = color;
+    mapctx.beginPath();
+    for (const [a, b, c, d] of list) { mapctx.moveTo(a + .5, b + .5); mapctx.lineTo(c + .5, d + .5); }
+    mapctx.stroke();
+  }
+}
+
+function mapScaleBar(H) {
+  const cands = [0.2, 0.5, 1, 2, 5, 10];
+  let m = cands[0];
+  for (const v of cands) { if (v * mapView.scale <= 150) m = v; }
+  const len = m * mapView.scale;
+  const x = 16, y = H - 16;
+  mapctx.strokeStyle = 'rgba(160,190,220,.55)';
+  mapctx.lineWidth = 1.5;
+  mapctx.beginPath();
+  mapctx.moveTo(x, y - 4); mapctx.lineTo(x, y); mapctx.lineTo(x + len, y); mapctx.lineTo(x + len, y - 4);
+  mapctx.stroke();
+  mapctx.fillStyle = 'rgba(170,195,220,.75)';
+  mapctx.font = '11px ui-sans-serif, system-ui, sans-serif';
+  mapctx.fillText(m + ' m', x, y - 8);
+}
+
+function mapDraw() {
+  requestAnimationFrame(mapDraw);
+  if (cur !== 'd' || !mapW || !mapH) return;
+  const W = mapW, H = mapH;
+  const t = performance.now() / 1000;
+  mapctx.setTransform(mapDpr, 0, 0, mapDpr, 0, 0);
+  mapctx.fillStyle = '#0b0f14';
+  mapctx.fillRect(0, 0, W, H);
+  mapDrawGrid(W, H);
+
+  const m = mapState.map;
+  if (m && mapState.mapCanvas) {
+    const [x, y] = mapW2S(m.ox, m.oy + m.h * m.res);
+    const wpx = m.w * m.res * mapView.scale;
+    const hpx = m.h * m.res * mapView.scale;
+    if (mapState.glowCanvas) {
+      mapctx.save();
+      mapctx.globalAlpha = .7;
+      mapctx.imageSmoothingEnabled = true;
+      mapctx.drawImage(mapState.glowCanvas, x, y, wpx, hpx);
+      mapctx.restore();
+    }
+    mapctx.imageSmoothingEnabled = false;
+    mapctx.drawImage(mapState.mapCanvas, x, y, wpx, hpx);
+  }
+
+  if (mapState.buckets) {
+    const big = mapView.scale > 25;
+    const colors = ['rgba(236,255,255,.98)', 'rgba(56,189,248,.96)', 'rgba(12,110,150,.92)'];
+    const radii = [big ? 1.7 : 1.25, big ? 1.5 : 1.1, big ? 1.35 : 1];
+    mapctx.save();
+    mapctx.globalCompositeOperation = 'lighter';
+    for (let b = 0; b < 3; b++) {
+      const pts = mapState.buckets[b];
+      if (!pts.length) continue;
+      mapctx.fillStyle = colors[b];
+      const r = radii[b];
+      mapctx.beginPath();
+      for (const p of pts) {
+        const [px, py] = mapW2S(p.x, p.y);
+        if (px < -40 || py < -40 || px > W + 40 || py > H + 40) continue;
+        mapctx.moveTo(px + r, py); mapctx.arc(px, py, r, 0, 6.2832);
+      }
+      mapctx.fill();
+    }
+    mapctx.fillStyle = 'rgba(56,189,248,.16)';
+    mapctx.beginPath();
+    for (const p of mapState.buckets[0]) {
+      const [px, py] = mapW2S(p.x, p.y);
+      if (px < -40 || py < -40 || px > W + 40 || py > H + 40) continue;
+      mapctx.moveTo(px + 3, py); mapctx.arc(px, py, 3, 0, 6.2832);
+    }
+    mapctx.fill();
+    mapctx.restore();
+  }
+
+  const [ox, oy] = mapW2S(0, 0);
+  mapctx.strokeStyle = 'rgba(150,175,205,.35)';
+  mapctx.lineWidth = 1;
+  mapctx.beginPath();
+  mapctx.moveTo(ox - 5, oy); mapctx.lineTo(ox + 5, oy);
+  mapctx.moveTo(ox, oy - 5); mapctx.lineTo(ox, oy + 5);
+  mapctx.stroke();
+
+  if (mapState.pose) {
+    const [px, py] = mapW2S(mapState.pose.x, mapState.pose.y);
+    if (!reducedMotion.matches) {
+      const k = (t % 1.8) / 1.8;
+      mapctx.beginPath();
+      mapctx.arc(px, py, 10 + 26 * k, 0, 6.2832);
+      mapctx.strokeStyle = 'rgba(245,165,36,' + (0.42 * (1 - k)) + ')';
+      mapctx.lineWidth = 2;
+      mapctx.stroke();
+    }
+    const glow = mapctx.createRadialGradient(px, py, 0, px, py, 26);
+    glow.addColorStop(0, 'rgba(245,165,36,.30)');
+    glow.addColorStop(1, 'rgba(245,165,36,0)');
+    mapctx.fillStyle = glow;
+    mapctx.beginPath(); mapctx.arc(px, py, 26, 0, 6.2832); mapctx.fill();
+    mapctx.save();
+    mapctx.translate(px, py);
+    mapctx.rotate(Math.PI / 2 - mapState.pose.yaw);
+    mapctx.beginPath();
+    mapctx.moveTo(0, -12); mapctx.lineTo(8.5, 8.5); mapctx.lineTo(0, 3.5); mapctx.lineTo(-8.5, 8.5);
+    mapctx.closePath();
+    mapctx.fillStyle = '#f5a524';
+    mapctx.fill();
+    mapctx.strokeStyle = 'rgba(255,220,160,.85)';
+    mapctx.lineWidth = 1;
+    mapctx.stroke();
+    mapctx.restore();
+  }
+  mapScaleBar(H);
+}
+
+function mapParseCloud(msg) {
+  const b64 = msg.data;
+  if (!b64) return [];
+  const bin = atob(b64);
+  const n = bin.length;
+  const buf = new Uint8Array(n);
+  for (let i = 0; i < n; i++) buf[i] = bin.charCodeAt(i);
+  const dv = new DataView(buf.buffer);
+  const fields = msg.fields || [];
+  const fx = fields.find(f => f.name === 'x');
+  const fy = fields.find(f => f.name === 'y');
+  if (!fx || !fy) return [];
+  const step = msg.point_step;
+  const total = msg.width * msg.height;
+  const little = !msg.is_bigendian;
+  const out = [];
+  for (let i = 0; i < total; i++) {
+    const off = i * step;
+    if (off + step > n) break;
+    const x = dv.getFloat32(off + fx.offset, little);
+    const y = dv.getFloat32(off + fy.offset, little);
+    if (!isFinite(x) || !isFinite(y)) continue;
+    out.push({ x, y });
+  }
+  return out;
+}
+
+function mapSetPose(x, y, q) {
+  const yaw = Math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z));
+  mapState.pose = { x, y, yaw };
+  if (mapView.follow && mapW && mapH) {
+    const [px, py] = mapW2S(x, y);
+    const m0 = 80;
+    if (px < m0 || py < m0 || px > mapW - m0 || py > mapH - m0) {
+      mapView.ox += mapW / 2 - px;
+      mapView.oy += mapH / 2 - py;
+    }
+  }
+  mapInfo();
+}
+
+function mapHandle(m) {
+  if (m.topic === '/map') {
+    mapRebuild(m.msg);
+  } else if (m.topic === '/scan_matched_points2') {
+    mapState.points = mapParseCloud(m.msg);
+    mapState.buckets = mapBucketize(mapState.points);
+    mapInfo();
+  } else if (m.topic === '/tracked_pose') {
+    const p = m.msg.pose.position, q = m.msg.pose.orientation;
+    mapSetPose(p.x, p.y, q);
+  } else if (m.topic === '/tf') {
+    for (const t of (m.msg.transforms || [])) {
+      const par = (t.header.frame_id || '').replace(/^\//, '');
+      const chi = (t.child_frame_id || '').replace(/^\//, '');
+      if (par === 'map' && (chi === 'base_link' || chi === 'base_laser')) {
+        const tr = t.transform.translation, ro = t.transform.rotation;
+        mapSetPose(tr.x, tr.y, ro);
+        if (chi === 'base_link') break;
+      }
+    }
+  }
+}
+
+let mapDragId = null, mapLastX = 0, mapLastY = 0;
+mapcv.addEventListener('pointerdown', e => {
+  if (mapDragId !== null || e.button !== 0) return;
+  mapDragId = e.pointerId; mapLastX = e.clientX; mapLastY = e.clientY;
+  try { mapcv.setPointerCapture(mapDragId); } catch (_) {}
+  mapcv.style.cursor = 'grabbing';
+});
+mapcv.addEventListener('lostpointercapture', () => { mapDragId = null; mapcv.style.cursor = 'grab'; });
+mapcv.addEventListener('pointermove', e => {
+  if (mapDragId !== e.pointerId) return;
+  if (e.clientX === mapLastX && e.clientY === mapLastY) return;
+  mapView.ox += e.clientX - mapLastX;
+  mapView.oy += e.clientY - mapLastY;
+  mapLastX = e.clientX; mapLastY = e.clientY;
+  mapView.follow = false;
+});
+mapcv.addEventListener('wheel', e => {
+  e.preventDefault();
+  const rect = mapcv.getBoundingClientRect();
+  const x = e.clientX - rect.left, y = e.clientY - rect.top;
+  const [wx, wy] = mapS2W(x, y);
+  const k = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+  mapView.scale = Math.min(Math.max(mapView.scale * k, 1), 400);
+  mapView.ox = x - wx * mapView.scale;
+  mapView.oy = y + wy * mapView.scale;
+  mapInfo();
+}, { passive: false });
+$('mapfit').onclick = () => { mapView.follow = true; mapFit(); };
+
+new ResizeObserver(mapResize).observe(mapStage);
+addEventListener('resize', mapResize);
+mapInfo();
+requestAnimationFrame(mapDraw);
+
+try { const qv = new URLSearchParams(location.search).get('v'); if (qv) setState(qv); } catch (_) {}
+
+function onRos(){
+  try{
+    const w = new WebSocket('ws://' + H + ':9090');
+    w.onopen = () => {
+      w.send(JSON.stringify({op:'subscribe', topic:'/odom', type:'nav_msgs/msg/Odometry', throttle_rate:150}));
+      w.send(JSON.stringify({op:'subscribe', topic:'/map', type:'nav_msgs/msg/OccupancyGrid'}));
+      w.send(JSON.stringify({op:'subscribe', topic:'/scan_matched_points2', type:'sensor_msgs/msg/PointCloud2'}));
+      w.send(JSON.stringify({op:'subscribe', topic:'/tracked_pose', type:'geometry_msgs/msg/PoseStamped'}));
+      w.send(JSON.stringify({op:'subscribe', topic:'/tf', type:'tf2_msgs/msg/TFMessage'}));
+    };
+    w.onmessage = e => {
+      try{
+        const m = JSON.parse(e.data);
+        if(m.op !== 'publish') return;
+        if(m.topic === '/odom' && m.msg && m.msg.pose){
+          const p = m.msg.pose.pose.position;
+          const t = (m.msg.twist && m.msg.twist.twist && m.msg.twist.twist.linear) ? m.msg.twist.twist.linear.x : 0;
+          onOdom(p.x, p.y, t);
+        } else {
+          mapHandle(m);
+        }
+      }catch(_){}
+    };
+    w.onclose = () => setTimeout(onRos, 2000);
+    w.onerror = () => { try{ w.close(); }catch(_){} };
+  }catch(_){ setTimeout(onRos, 2000); }
+}
+
+async function poll(){
+  try{
+    const d = await (await fetch('http://' + H + ':8002/data', {cache:'no-store'})).json();
+    if(d){
+      if(d.th != null) $('vth').textContent = d.th.toFixed(1);
+      if(d.lig != null) $('vlig').textContent = d.lig;
+      if(d.mq2 != null) $('vmq').textContent = d.mq2;
+      if(d.dist_mm != null) $('vdist').textContent = Math.round(d.dist_mm/10);
+      if(d.vl != null && d.vr != null && speed === 0){
+        const v = ((d.vl + d.vr)/2)/CPM;
+        $('spd').textContent = Math.abs(v).toFixed(2);
+      }
+    }
+  }catch(_){}
+  try{
+    const c = await (await fetch('http://' + H + ':8007/crack.json', {cache:'no-store'})).json();
+    if(c && c.n != null){ lastCrk = c.n; $('crk').textContent = c.n; }
+  }catch(_){}
+  setTimeout(poll, 500);
+}
+
+$('again').onclick = () => {
+  manual = false; $('auto').classList.add('on');
+  started = false; armed = false; maxD = 0; t0 = 0; tEnd = 0; speed = 0; lastCrk = null;
+  $('rep').src = 'about:blank';
+  $('st').textContent = '就绪'; cur = 'x'; setState('a');
+};
+
+// 手动切三屏（点了就暂停自动切屏；点"自动"恢复）
+document.querySelectorAll('.tab[data-m]').forEach(b => b.onclick = () => {
+  manual = true;
+  $('auto').classList.remove('on');
+  setState(b.dataset.m);
+});
+$('auto').onclick = () => {
+  manual = false;
+  $('auto').classList.add('on');
+};
+
+setInterval(() => {
+  $('clk').textContent = new Date().toLocaleTimeString('zh-CN', {hour12:false});
+}, 1000);
+
+// lap3 写 ~/www/state.json（ready/tunnel/map/report），这里 1 s 轮询自动切屏
+setInterval(async () => {
+  try {
+    const j = await (await fetch('state.json?t=' + Date.now(), {cache:'no-store'})).json();
+    const m = {ready:'a', tunnel:'b', map:'d', report:'c'}[j.state];
+    if(false){ setState(m); }
+  }catch(_){}
+}, 1000);
+
+// 相机源：让 8007 切到 USB（侧视）——它的 /src 是 GET，直接发请求即可
+new Image().src = 'http://' + H + ':8007/src?src=usb';
+
+$('usbA').src = 'http://' + H + ':8007/stream';
+onRos();
+poll();
+setState("d");
+// deep-link: hdmi.html#a|#b|#c|#d opens that view (kiosk remote switch)
+(function(){var h=(location.hash||"").replace("#","");if(["a","b","c","d"].indexOf(h)>=0){setTimeout(function(){manual=true;setState(h);},0);}})();
+
+</script>
+</body>
+</html>

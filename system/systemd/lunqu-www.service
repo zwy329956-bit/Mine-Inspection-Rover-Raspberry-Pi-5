@@ -1,0 +1,14 @@
+[Unit]
+Description=Lunqu Static Web UI (~/www on :8015)
+After=network.target
+
+[Service]
+Type=simple
+User=sleeper
+WorkingDirectory=/home/sleeper/www
+ExecStart=/usr/bin/python3 -m http.server 8015 --directory /home/sleeper/www --bind 0.0.0.0
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

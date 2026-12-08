@@ -1,0 +1,15 @@
+[Unit]
+Description=LD14P lidar watchdog (device change / data stall -> restart lidar-stack)
+After=lidar-stack.service docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+ExecStart=/home/sleeper/lidar_watch.sh
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

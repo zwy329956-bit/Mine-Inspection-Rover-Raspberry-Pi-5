@@ -1,0 +1,22 @@
+[Unit]
+Description=Kiosk screen control (switch page / screenshot on HDMI :0)
+After=network-online.target lightdm.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sleeper
+Group=sleeper
+WorkingDirectory=/home/sleeper
+Environment=SCREEN_PORT=8011
+Environment=HOME=/home/sleeper
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/home/sleeper/.Xauthority
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=PULSE_SERVER=unix:/run/user/1000/pulse/native
+ExecStart=/usr/bin/python3 /home/sleeper/screen_ctl.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
