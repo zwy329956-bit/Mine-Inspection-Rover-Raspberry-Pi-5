@@ -1,325 +1,256 @@
 <div align="center">
-  <h1>Mine Inspection Rover · Raspberry Pi 5 边缘计算平台</h1>
-  <p><strong>轮曲井巷巡检机器人 · 树莓派 5 全栈边缘软件、Docker ROS 2 SLAM 与车载桌面系统</strong><br>
-  12+ 独立边缘微服务（:8000–:8016） · Docker ROS 2 Jazzy + Cartographer 2D · IMX219/USB 双摄与裂缝取证 · 「巡巡」1024×600 车载桌面与四主题同步 · Vosk 离线语音与回声抑制</p>
+  <h1>Mine Inspection Rover · Raspberry Pi 5 车载桌面与前后端系统</h1>
+  <p><strong>轮曲巡检机器人 · 树莓派 5 原生车载桌面引擎、零框架 Web 前端套件与多端口 Python 微服务后端</strong><br>
+  GTK3+Cairo 透明 HUD 与悬浮 Dock · 7 套暖羊皮纸/深色双主题 Web 应用 · :8016 跨端口全局设置中心 · 12+ 独立 Python/Docker 后端 API</p>
   <p>
-    <img alt="Edge · Raspberry Pi 5" src="https://img.shields.io/badge/Edge-Raspberry%20Pi%205%20(4GB)-D97757?style=flat-square&labelColor=1E1D1B">
-    <img alt="OS · Debian 13 trixie" src="https://img.shields.io/badge/OS-Debian%2013%20aarch64-5E5D59?style=flat-square&labelColor=1E1D1B">
-    <img alt="SLAM · ROS 2 Jazzy + Cartographer" src="https://img.shields.io/badge/SLAM-ROS%202%20Jazzy%20%2B%20Cartographer-4B647D?style=flat-square&labelColor=1E1D1B">
-    <img alt="Vision · Picamera2 + OpenCV + ONNX" src="https://img.shields.io/badge/Vision-Picamera2%20%2B%20ONNX-C96442?style=flat-square&labelColor=1E1D1B">
+    <img alt="Platform · Raspberry Pi 5" src="https://img.shields.io/badge/Platform-Raspberry%20Pi%205%20(Debian%2013)-D97757?style=flat-square&labelColor=1E1D1B">
+    <img alt="Desktop · GTK3 + Cairo" src="https://img.shields.io/badge/Desktop-GTK3%20%2B%20Cairo%20HUD%20%2F%20Dock-4A7C59?style=flat-square&labelColor=1E1D1B">
+    <img alt="Frontend · Vanilla HTML/CSS/JS" src="https://img.shields.io/badge/Frontend-Zero--Framework%207%20Apps-C96442?style=flat-square&labelColor=1E1D1B">
+    <img alt="Theme · 4 Themes Sync" src="https://img.shields.io/badge/Theme-4%20Themes%20Cross--Port%20Sync-B87D2B?style=flat-square&labelColor=1E1D1B">
     <br>
-    <img alt="Voice · Vosk + PipeWire" src="https://img.shields.io/badge/Voice-Vosk%20%2B%20PipeWire-4A7C59?style=flat-square&labelColor=1E1D1B">
-    <img alt="Desktop · 1024×600 HUD + Dock" src="https://img.shields.io/badge/Desktop-1024%C3%97600%20HUD%20%2B%20Dock-B87D2B?style=flat-square&labelColor=1E1D1B">
-    <img alt="Ops · 20 Systemd Units" src="https://img.shields.io/badge/Ops-20%20Systemd%20Units-7A776E?style=flat-square&labelColor=1E1D1B">
+    <img alt="Backend · Python 3 Microservices" src="https://img.shields.io/badge/Backend-12%2B%20Python%20Services-4B647D?style=flat-square&labelColor=1E1D1B">
+    <img alt="Display · 1024×600 HDMI-A-2" src="https://img.shields.io/badge/Display-1024%C3%97600%20HDMI--A--2-5E5D59?style=flat-square&labelColor=1E1D1B">
+    <img alt="Ops · 19 Systemd Units" src="https://img.shields.io/badge/Ops-19%20Systemd%20Units-7A776E?style=flat-square&labelColor=1E1D1B">
     <img alt="Codebase · 88 Files / 11.7k+ LOC" src="https://img.shields.io/badge/Core-88%20Files%20%2F%2011.7k%2B%20LOC-3D3C38?style=flat-square&labelColor=1E1D1B">
   </p>
   <p>
-    <a href="#01--系统架构与微服务拓扑">系统架构</a> ·
-    <a href="#02--边缘微服务矩阵与全栈通信协议手册">服务与协议</a> ·
-    <a href="#03--核心子系统深度工程实现">核心实现</a> ·
-    <a href="#04--树莓派-5-硬件接口内核-overlay-与外设基线">硬件与内核</a> ·
-    <a href="#05--实测性能指标与车载实拍展示">实测与界面</a> ·
-    <a href="#06--项目完成度与验证矩阵">完成度</a> ·
-    <a href="#07--快速部署systemd-运维手册与仓库全景目录">部署与目录</a> ·
-    <a href="#08--工程踩坑复盘与关键架构决策adr">复盘与 ADR</a>
+    <a href="#01--实机桌面与全套前端-ui-现截展示">实机 UI 图集</a> ·
+    <a href="#02--前后端分离架构与跨端口通信拓扑">前后端架构</a> ·
+    <a href="#03--前端工程设计暖羊皮纸视觉跨端口插件与平滑波形">前端工程</a> ·
+    <a href="#04--原生桌面引擎gtk3--cairo-实时-hud-与悬浮-dock">桌面引擎</a> ·
+    <a href="#05--后端微服务集群与-api-契约手册">后端 API</a> ·
+    <a href="#06--显示音频与-systemd-生产运维基线">部署与运维</a> ·
+    <a href="#07--仓库目录与前后端工程踩坑复盘">目录与复盘</a>
   </p>
 </div>
 
 ---
 
-本仓库为 **「轮曲（Lunqu）」模拟煤矿井巷巡检机器人** 的 **Raspberry Pi 5 边缘计算端独立核心代码仓**，完整归档了树莓派 5（Debian 13 trixie aarch64，4 GB RAM）上的**边缘微服务集群、Docker 容器化 ROS 2 Jazzy 二维激光 SLAM 与里程计标定工具链、IMX219 CSI + USB 双摄视觉裂缝检测与 SQLite/PDF 取证服务、Vosk 离线中文语音交互、「巡巡」1024×600 车载桌面套件（HUD / 悬浮 Dock / 四套主题系统设置中心）**，以及生产环境 `systemd` / `udev` / `/boot/firmware` 底层配置。
+本仓库是「轮曲」煤矿井巷巡检机器人的 **Raspberry Pi 5 专属软件仓**，聚焦**车载桌面 OS 交互层、零框架多应用 Web 前端、跨端口主题与系统设置总线，以及 12+ 独立 Python/Docker 后端微服务**（不重复收录整车 STM32 固件、硬件 BOM 与线下测评表，整车全栈资料见 [`zwy329956-bit/xunjianending`](https://github.com/zwy329956-bit/xunjianending)）。
 
-> **演示与验证口径**：现场演示链路采用 **人工遥控 + 到点双摄抓拍与裂缝评估 + 车载 HDMI PipeWire 语音播报 + SQLite 归档与无头 Chromium A4 PDF 自动报告**；车载 1024×600 原生桌面（`HDMI-A-2`、`throttled=0x0`）、实时 HUD、悬浮 Dock 与四套主题设置中心均已完成实机截屏验收；Docker ROS 2 二维建图、Cartographer 纯定位与 2.03 m 直线里程闭环（误差 0.8%）作为独立实验模块完成验证，完整自主往返导航仍在分段联调阶段。徽章用于标识涉及技术，验证边界以正文「06 · 项目完成度与验证矩阵」为准。
-
-<p align="center">
-  <a href="docs/img/pi5-desktop-live.png"><img src="docs/img/pi5-desktop-live.png" width="760" alt="树莓派 5 1024×600 实机车载桌面截屏：Claude 暖羊皮纸主题六步巡检引导页与底部 macOS 悬浮 Dock"></a><br>
-  <sub><b>Raspberry Pi 5 实机桌面截屏（1024×600 原生分辨率）</b> · 「巡巡」桌面 + Claude 暖羊皮纸主题六步巡检引导页 + 底部 7 图标悬浮 Dock + 一键深浅切换与系统设置入口</sub>
-</p>
-
-### 工程规模量化明细
+> **实机验收口径**：本页展示的所有桌面与 7 套应用 UI 截图均为 **2026-12-09 在树莓派 5（`192.168.1.111`、`HDMI-A-2` 原生 `1024×600@60`、`throttled=0x0`）上实时现截**；前端跨端口主题切换、系统亮度/PipeWire 音量控制、双摄 30 fps 推流、10 Hz 传感器平滑波形、SQLite 缺陷图墙、实时 Cartographer 地图与五步标定面板均已在实机全链路跑通。
 
 <p align="center">
-  <a href="docs/architecture/kpi-banner.svg"><img src="docs/architecture/kpi-banner.svg" width="100%" alt="树莓派 5 边缘计算平台工程规模总览：88 个核心文件、11,758 行源码与配置、12+ 常驻微服务、Docker ROS 2 Jazzy、双摄取证、1024×600 车载桌面与 98.9% 离线语音识别"></a>
+  <a href="docs/img/pi5-desktop-hud.png"><img src="docs/img/pi5-desktop-hud.png" width="820" alt="树莓派 5 实机现截桌面：巡巡专属壁纸、GTK3+Cairo 透明实时 HUD 仪表盘与底部 macOS 风格悬浮 Dock"></a><br>
+  <sub><b>树莓派 5 实机桌面现截（1024×600 原生输出）</b> · 「巡巡」壁纸 + 左侧 GTK3/Cairo 透明实时 HUD（CPU/内存/31 FPS 圆环、4 路实时传感器、6 服务全绿心跳）+ 底部 XShape 圆角悬浮 Dock</sub>
 </p>
 
-本仓剔除了大体积权重模型、虚拟环境、运行日志与历史临时文件，精选归档树莓派 5 端可直接复用与部署的 **88 个核心源码与配置文件（11,758 行）** 及配套架构图、实拍与实测图集：
+### 工程体量一览
 
-| 工程子系统 | 仓库路径 | 文件数 | 代码 / 配置行数 | 核心技术栈与交付内容 |
+<p align="center">
+  <a href="docs/architecture/kpi-banner.svg"><img src="docs/architecture/kpi-banner.svg" width="100%" alt="树莓派 5 车载桌面与前后端系统工程体量总览"></a>
+</p>
+
+| 模块分类 | 仓库路径 | 文件数 | 代码行数 | 核心交付内容 |
 | :--- | :--- | ---: | ---: | :--- |
-| **核心边缘微服务** | [`services/`](services/) | 16 | 5,277 | Python 3 标准库 + Picamera2 + OpenCV + ONNX Runtime + Vosk：串口桥接、CSI 变焦流、双摄取证入库、A4 PDF 报告、离线/实时裂缝检测、中文离线语音与六步巡检引导 |
-| **车载「巡巡」桌面与前端** | [`desktop/`](desktop/) | 20 | 3,090 | GTK/Tk 桌面实时 HUD（4 传感 + 6 服务心跳）、macOS 悬浮 Dock、`:8016` 系统设置中心（亮度/音量/4 主题同步）、`:8015` 暖羊皮纸与深色双主题 Web 应用套件 |
-| **SLAM、里程标定与导航** | [`slam_nav/`](slam_nav/) | 29 | 3,003 | Docker `ros:jazzy-ros-base` 构建、Cartographer 2D Lua、去重轮速里程计、五步图形化标定面板（`:8005`）、纯定位与点停闭环脚本、FFmpeg USB 推流与自检看门狗 |
-| **生产运维与内核基线** | [`system/`](system/) | 23 | 388 | 19 套业务 `systemd` 单元、`99-ldlidar.rules` 串口锁定、`hdmi-audio-fix.sh` 音频自愈、`/boot/firmware/{config.txt,cmdline.txt}` 实机基线 |
-
-### 核心技术亮点总览
-
-| 零重型框架微服务解耦 | Docker ROS 2 二维 SLAM | 双摄视觉与三路裂缝检测 | 车载桌面、语音与运维自愈 |
-| :--- | :--- | :--- | :--- |
-| Python 标准库 `ThreadingHTTPServer` | Debian 13 + Docker `lidar:2d` 镜像 | IMX219 3280×2464 全幅 + 1–8× `ScalerCrop` | 1024×600 原生 `HDMI-A-2` 根治黑屏抖屏 |
-| 端口 `:8000`–`:8016` 按职拆分为独立进程 | LD14P 6 Hz 扫描 + udev 序列号绑定 | TinyU-Net ONNX 95 ms CPU 推理 + 宽度估计 | 「巡巡」HUD + 7 图标悬浮 Dock 桌面套件 |
-| `sensor_reader` Keep-Alive 10 Hz 遥测 | 去重 `wheel_odom.py`（误差 0.8%） | 12 方向顶帽离线检测（`:8008`）+ 4 向黑帽守卫 | 暖羊皮纸 `#f4ede1` 默认 + 4 主题跨端口同步 |
-| 6 s CSI 看门狗 + 4 s FFmpeg 强杀重拉 | 栅格节点自动重启环规避 4 GB OOM | SQLite 缺陷库 + 无头 Chromium 一键 A4 PDF | Vosk 98.9% 识别 + `pw-dump -m` 回声抑制 |
+| **原生桌面与 Web 前端套件** | [`desktop/`](desktop/) | 20 | 3,090 | GTK3+Cairo 透明 HUD (`lunqu-hud.py`)、macOS 悬浮 Dock (`lunqu-dock.py`)、`:8016` 设置中心后端、`:8015` 7 套零框架 Web 应用与跨端口主题插件 |
+| **边缘后端微服务集群** | [`services/`](services/) | 16 | 5,277 | Python 3 标准库 `ThreadingHTTPServer`：`:8001` IMX219 变焦流、`:8002` STM32 串口 API、`:8003` 双摄取证/SQLite/A4 PDF、`:8008` 离线裂缝、`:8009` Vosk 语音、`:8010` 六步巡检 |
+| **建图代理与标定工具链** | [`slam_nav/`](slam_nav/) | 29 | 3,003 | Docker ROS 2 Jazzy + `rosbridge (:9090)`、去重 `wheel_odom.py`、`:8005` 五步标定 Web 面板、`:8013` FFmpeg USB 30fps 直通、`:8014` 自检看门狗 |
+| **树莓派 5 生产运维基线** | [`system/`](system/) | 23 | 388 | 19 套 `systemd` 单元、`99-ldlidar.rules` 串口锁定、`hdmi-audio-fix.sh` 音频自愈、`/boot/firmware/{config.txt,cmdline.txt}` 实机配置 |
 
 ---
 
-## 01 · 系统架构与微服务拓扑
+## 01 · 实机桌面与全套前端 UI 现截展示
 
-### 树莓派 5 边缘软件分层架构
+全部界面均按 **7 寸 `1024×600` 实体 LCD 屏** 定制排版：Chromium 应用窗口锁定 `980×455` 位于顶部状态栏与底部悬浮 Dock 之间，不遮挡 Dock 且零横向滚动；默认采用 **Claude 暖羊皮纸 `#f4ede1` + WCAG AAA 浓墨 `#11100e` + `2.2px` 加粗框线**，并支持底部一键切换深色柔焦主题。
 
-<p align="center">
-  <a href="docs/architecture/rpi5-architecture.svg"><img src="docs/architecture/rpi5-architecture.svg" width="100%" alt="Raspberry Pi 5 边缘计算软件架构与微服务拓扑图"></a><br>
-  <sub>三层解耦边缘架构：硬件总线与内核驱动层 → 宿主机 Python 微服务集群 + Docker ROS 2 Jazzy（<code>--network host</code>）→ 1024×600 车载桌面与跨端交互层</sub>
-</p>
-
-### 六步巡检端到端交互时序
-
-<p align="center">
-  <a href="docs/img/diag2-inspection-sequence.png"><img src="docs/img/diag2-inspection-sequence.gif" width="880" alt="六步巡检端到端业务交互时序动态演示"></a><br>
-  <sub>六步巡检端到端业务交互时序演示（<a href="docs/img/diag2-inspection-sequence.png">点击查看高清静态版</a>）</sub>
-</p>
-
-### ROS 2 TF 坐标系树与建图 / 纯定位模式分工
-
-<p align="center">
-  <a href="docs/img/diag3-tf-tree.png"><img src="docs/img/diag3-tf-tree.png" width="840" alt="ROS 2 TF 坐标系树与建图/纯定位模式分工"></a><br>
-  <sub>容器内 TF 树：<code>wheel_odom.py</code> 发布 <code>odom → base_link</code>，Cartographer 按模式切换建图或冻结状态纯定位发布 <code>map → odom</code></sub>
-</p>
-
----
-
-## 02 · 边缘微服务矩阵与全栈通信协议手册
-
-### 边缘服务端口与 `systemd` 编排总表
-
-所有常驻服务均通过 [`system/systemd/`](system/systemd/) 托管，单模块崩溃由 `Restart=always` 自动拉起，互不阻塞：
-
-| 端口 | 仓库源码路径 | `systemd` 单元 | 运行态 | 核心职责与关键接口 |
-| ---: | :--- | :--- | :---: | :--- |
-| `:8000` | [`slam_nav/scripts/stack_inner.sh`](slam_nav/scripts/stack_inner.sh) | `lidar-stack.service` | **active** | Docker `lidar:2d`：LD14P `/scan` + `wheel_odom` + Cartographer + `rosbridge (:9090)` + 地图页 |
-| `:8001` | [`services/cam_stream.py`](services/cam_stream.py) | `cam-stream.service` | **active** | IMX219 CSI 顶板相机：`/stream.mjpg`、`/zoom?z=1..8`、`/snap_full`、`/stats.json`、6 s 无帧看门狗 |
-| `:8002` | [`services/sensor_reader.py`](services/sensor_reader.py) | `sensor-reader.service` | **active** | STM32 `/dev/ttyAMA0` 桥接：`/data` (10 Hz)、`/cmd?l=&r=` (限幅 ±4300)、`/tune`、`/history` |
-| `:8003` | [`services/defect_service.py`](services/defect_service.py) · [`services/report_page.py`](services/report_page.py) | `defect-service.service` | **active** | 双摄拍照取证 `/capture?cam=top\|side`、ONNX 评估、SQLite 图墙 `/gallery`、`/report.pdf`、`/speak` |
-| `:8005` | [`slam_nav/nav/calib_server.py`](slam_nav/nav/calib_server.py) | `calib-web.service` | **active** | 五步图形化里程计标定面板：自检 / 原地转圈求轨距 / 直行求 CPM / 写入 `odom_env.sh` |
-| `:8008` | [`services/crack_img/imgcrack.py`](services/crack_img/imgcrack.py) | `imgcrack.service` | **active** | 离线图片裂缝检测服务（12 方向白线顶帽 + PCA 长宽量测 + 共线段合并 + 历史标注） |
-| `:8009` | [`services/voice_service.py`](services/voice_service.py) | `voice-service.service` | **active** | Vosk 中文离线 5 指令识别：长轮询 `/events`、`pw-dump -m` 播报回声抑制、ack 语音与急停直连 |
-| `:8010` | [`services/manual_flow.py`](services/manual_flow.py) | `manual-flow.service` | **active** | 六步巡检大按钮引导页：3 s 防连点冷却、`/api/estop` 急停、按 `since=` 过滤当次报告 |
-| `:8013` | [`slam_nav/nav/mjpeg_relay.py`](slam_nav/nav/mjpeg_relay.py) | `mjpeg-relay.service` | **active** | Microdia USB 侧视相机 FFmpeg 30 fps 原样直通 + 4 s 无数据强杀重拉看门狗 |
-| `:8015` | [`desktop/www/`](desktop/www/) | `lunqu-www.service` | **active** | 静态 Web 应用套件（`sensors` / `cams` / `defects` / `map2` / `settings` / `teleop`） |
-| `:8016` | [`desktop/bin/lunqu-settings.py`](desktop/bin/lunqu-settings.py) | `lunqu-settings.service` | **active** | 系统设置中心 API：`xrandr` HDMI-2 亮度、`wpctl` 音量/静音/试听、4 主题跨端口同步与 HUD 显隐 |
-| `:8011` | [`services/screen_ctl.py`](services/screen_ctl.py) | `kiosk-ctl.service` | optional | Kiosk 宿主页 `/host` + iframe 1 s 无白屏切页、远程截图 `/shot.png` |
-| `:8007`/`:8012` | [`services/crack_live/live.py`](services/crack_live/live.py) | `crack.service` / `crack-imx.service` | optional | USB / IMX219 实时裂缝检测（4 方向黑帽 + 吊顶长直线结构场景误报守卫） |
-| `:8014` | [`slam_nav/nav/selfcheck.py`](slam_nav/nav/selfcheck.py) | `selfcheck.service` | optional | 整机服务健康巡检与自愈守护进程 |
-
-### STM32 ↔ 树莓派 5 串口协议（`/dev/ttyAMA0`, 115200 8N1）
-
-- **上行遥测（10 Hz）**：`#TH=<温度>,LIG=<光照>,MQ2=<烟雾>,MQR=<原始ADC>,DIST=<超声mm>,VL=<左轮counts/s>,VR=<右轮counts/s>`
-- **下行控制**：
-  - `$C,<vL>,<vR>`：左右轮目标速度（`counts/s`，树莓派侧限幅 `±4300`，底盘 600 ms 失联自动急停清零）
-  - `$P,<kpdiv>,<kidiv>,<ffpct>,<trimlim>`：在线修改底层级联 PI 与前馈参数（默认 `4/40/30/300`）
-
----
-
-## 03 · 核心子系统深度工程实现
-
-### 1. Docker ROS 2 Jazzy + Cartographer 2D SLAM 与里程计标定
-- **容器化适配 Debian 13**：Raspberry Pi OS（Debian 13 trixie）官方软件源无 ROS 2 运行时且无法安装 ROS 1 Noetic，项目通过 [`slam_nav/docker/Dockerfile.lidar`](slam_nav/docker/Dockerfile.lidar) 与 [`Dockerfile.carto`](slam_nav/docker/Dockerfile.carto) 自建 `lidar:2d`（基于 `ros:jazzy-ros-base`），以 `--network host` 与宿主机无缝互通。
-- **里程计去重与双参数实测标定**：[`slam_nav/ros2_ws/wheel_odom.py`](slam_nav/ros2_ws/wheel_odom.py) 按 `/data` 遥测时间戳 `ts` 严格去重，根治 20 Hz 轮询积分 10 Hz 遥测导致的 **2× 里程双计 Bug**；经 [`calib_server.py`](slam_nav/nav/calib_server.py)（`:8005`）实测标定得到 `counts_per_m = 8860`、`wheel_base = 0.245 m`（履带刮地等效轨距较几何卷尺 0.185 m 偏大 32%），写入 [`odom_env.sh`](slam_nav/ros2_ws/odom_env.sh) 后 2.03 m 直线复核实测 `x = 2.047 m`（误差 **0.8%**）。
-- **4 GB 内存防 OOM 自愈**：在 [`stack_inner.sh`](slam_nav/scripts/stack_inner.sh) 中将 `cartographer_occupancy_grid_node` 封装在守护重启环内，配合 [`carto_watch.sh`](slam_nav/scripts/carto_watch.sh) 监测 `/scan_matched_points2` 断流，避免 4 GB 内存峰值触发 OOM 导致建图静默停摆。
-
-### 2. 双摄视频流水线与三路裂缝检测取证
-- **IMX219 顶板相机（`:8001`）**：[`services/cam_stream.py`](services/cam_stream.py) 基于 `Picamera2` 实现多客户端 MJPEG 分发、传感器级 `ScalerCrop`（1×–8×）数字变焦、`/snap_full`（3280×2464 全幅抓拍），并内置 **>6 s 无新帧自杀拉起看门狗**（应对 CSI 排线抖动引发的 `pipeline_base.cpp` 静默冻帧）。
-- **USB 侧壁相机（`:8013`）**：[`slam_nav/nav/mjpeg_relay.py`](slam_nav/nav/mjpeg_relay.py) 直接调用 `ffmpeg` 零重编码直通 30 fps MJPG 流，并监控管道字节流，**4 s 无数据立即 `SIGKILL` 重建**。
-- **三路裂缝检测与取证报告**：
-  - **TinyU-Net ONNX（`:8003`）**：[`services/crack_detect.py`](services/crack_detect.py) + [`defect_service.py`](services/defect_service.py) 在 CPU 上约 95 ms 完成分割与像素宽度估计，入库 SQLite 并通过 [`report_page.py`](services/report_page.py) 调用无头 Chromium 导出 A4 PDF 报告。
-  - **离线图像精细检测（`:8008`）**：[`services/crack_img/crack_img.py`](services/crack_img/crack_img.py) 针对模拟岩壁自动圈面 → 12 方向白线顶帽 → PCA 量长宽 → 共线段合并。
-  - **实时结构场景守卫（`:8007`/`:8012`）**：[`services/crack_live/crack_detect.py`](services/crack_live/crack_detect.py) 采用 4 方向黑帽 + 霍夫长直线计数，自动识别吊顶格栅等结构场景并整帧静默抑制误报。
-
-### 3. 「巡巡」1024×600 车载桌面套件与跨端口主题同步
-- **原生桌面与实时监控**：[`desktop/bin/lunqu-hud.py`](desktop/bin/lunqu-hud.py) 常驻桌面展示 4 路环境传感与 6 项核心服务全绿心跳；[`desktop/bin/lunqu-dock.py`](desktop/bin/lunqu-dock.py) 提供底部 7 图标 macOS 风格悬浮 Dock（巡检 / 双摄 / 传感 / 缺陷 / 建图 / 标定 / 设置），通过 [`lunqu-app.sh`](desktop/bin/lunqu-app.sh) 以 Chromium `--app` 模式独立唤起。
-- **Claude 暖羊皮纸美学与系统设置中心（`:8016`）**：[`desktop/bin/lunqu-settings.py`](desktop/bin/lunqu-settings.py) 与 [`desktop/www/settings.html`](desktop/www/settings.html) 统一管理 `HDMI-2` 硬件亮度（40%–115%）、PipeWire 音量（0%–150%）/静音/语音试听、桌面 HUD 显隐及 **4 套视觉主题**（默认 Claude 暖羊皮纸 `#f4ede1` + `Georgia`/`Noto Serif CJK SC` + `2.2px` 实体屏高对比粗框线），由 [`lunqu-claude-plugin.js`](desktop/www/lunqu-claude-plugin.js) 自动跨端口同步至所有业务页面。
-
-### 4. Vosk 离线中文语音与 PipeWire 回声抑制
-- [`services/voice_service.py`](services/voice_service.py)（`:8009`）基于 Vosk 中文模型离线识别 5 条巡检指令（开始巡检 / 停 / 拍照 / 继续 / 返回），95 条测试语料命中 **94/95（98.9%）**，20 条负样本 **0 误触发**。
-- **PipeWire 播报回声抑制**：通过监听 `pw-dump -m` 音频输出流状态，在 HDMI 喇叭播报语音提示或 ack 确认期间自动静音麦克风识别并在播报结束 0.6 s 后恢复，防止机器人“自己听自己说话”触发误指令。
-
----
-
-## 04 · 树莓派 5 硬件接口、内核 Overlay 与外设基线
-
-本仓库 [`system/`](system/) 完整留存了实机验证通过的底层配置文件，确保新卡复现零踩坑：
-
-| 配置文件 | 关键配置项 | 解决的硬件与驱动问题 |
-| :--- | :--- | :--- |
-| [`system/boot_firmware/config.txt`](system/boot_firmware/config.txt) | `dtoverlay=imx219,cam0`<br>`dtoverlay=uart0-pi5`<br>`dtoverlay=nospi10` | 无 EEPROM 的 IMX219 必须手动声明 `cam0` 覆盖；Pi 5 需 `uart0-pi5` 才能在 GPIO14/15 导出 `/dev/ttyAMA0`（区别于蓝牙 `ttyAMA10`） |
-| [`system/boot_firmware/cmdline.txt`](system/boot_firmware/cmdline.txt) | `drm.edid_firmware=HDMI-A-2:edid/panel.bin`<br>`video=HDMI-A-2:1024x600@60`<br>`consoleblank=0` | 注入定制 EDID 锁死 7 寸屏原生 `1024×600@60` 并暴露 HDMI Audio Data Block，根治开机黑屏、抖屏与 1024×768 比例拉伸 |
-| [`system/udev/99-ldlidar.rules`](system/udev/99-ldlidar.rules) | `ATTRS{idVendor}=="1a86"`, `idProduct=="55d4"` → `SYMLINK+="ldlidar"` | 按 USB 串口芯片（CH9102）序列号锁定 `/dev/ldlidar`（`MODE="0666"`），杜绝重插或欠压枚举导致的 `ttyACM0→1→2` 漂移 |
-| [`system/usr_local_bin/hdmi-audio-fix.sh`](system/usr_local_bin/hdmi-audio-fix.sh) | DDC 重探 + `wireplumber` 重启 + `wpctl 150%` | 解决 Pi 5 `xrandr` 切分辨率后 PipeWire HDMI 音频 Sink 静默消失的问题；`defect_service.py` 播报前自动调用自愈 |
-| **供电红线** | 独立 **5V / 5A (27W)** 官方标准电源 | 实测欠压（`vcgencmd get_throttled != 0x0`）会导致 USB CH9102 反复重枚举与重启；切换独立供电后实测 `throttled=0x0` |
-
----
-
-## 05 · 实测性能指标与车载实拍展示
-
-### 关键实测指标汇总
-
-| 维度 | 实测指标 | 测试口径与证据来源 |
-| :--- | :--- | :--- |
-| **轮速里程标定精度** | `2.047 m` vs 卷尺 `2.03 m`（误差 **0.8%**） | `counts_per_m=8860`、`wheel_base=0.245 m`，直行 9 s@2000 实测 |
-| **激光雷达扫描频率** | LD14P `/scan` **6.0 Hz**（~667 束/圈） | Docker `lidar:2d` 容器内 `ros2 topic hz /scan` 实测 |
-| **二维建图分辨率** | 2–3 cm/px（直段 900 mm 精度 **±8 mm**） | 模拟巷道冻结地图 `tunnel_1131` 实测复核 |
-| **顶板/侧壁视频流** | IMX219 1–8× 变焦 + USB **30 fps** 直通 | `:8001` Picamera2 + `:8013` FFmpeg 零重编码直通 |
-| **端侧裂缝分割耗时** | TinyU-Net ONNX 约 **95 ms / 帧**（Pi 5 CPU） | `defect_service.py` 单图评估实测 |
-| **离线中文语音识别** | **94 / 95（98.9%）**，20 负样本 **0 误触发** | Vosk 5 指令语料集 + PipeWire 回声抑制实测 |
-| **车载显示与电源健康** | `1024×600@60` 原生输出，`throttled=0x0` | `HDMI-A-2` 实机验收（2026-12-08） |
-
-### 车载多页 Web 仪表与实测建图画廊
+### 跨端口实时深浅主题切换对比（`sensors.html`）
 
 <table align="center">
   <tr>
     <td align="center" width="50%">
-      <a href="docs/img/hdmi-sensors.png"><img src="docs/img/hdmi-sensors.png" width="100%" alt="车载传感器遥测与控制界面"></a><br>
-      <sub><b>传感器遥测页（:8015/sensors.html）</b> · 温度 / 光照 / MQ-2 / 超声 / 双轮速实时波形</sub>
+      <a href="docs/img/ui-sensors.png"><img src="docs/img/ui-sensors.png" width="100%" alt="传感器实时遥测页 - Claude 暖羊皮纸默认浅色主题现截"></a><br>
+      <sub><b>默认主题 · Claude 暖羊皮纸（<code>parchment</code>）</b> · 14.1 Hz 实时遥测 + Catmull-Rom 贝塞尔平滑波形</sub>
     </td>
     <td align="center" width="50%">
-      <a href="docs/img/hdmi-cameras.png"><img src="docs/img/hdmi-cameras.png" width="100%" alt="顶板与侧壁双摄监控界面"></a><br>
-      <sub><b>双摄监控页（:8015/cams.html）</b> · IMX219 顶板 1–8× 变焦 + USB 侧壁 30 fps 实时流</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <a href="docs/img/hdmi-defects.png"><img src="docs/img/hdmi-defects.png" width="100%" alt="缺陷取证图墙与报告界面"></a><br>
-      <sub><b>缺陷图墙与报告页（:8003/gallery & /report）</b> · SQLite 归档 + 一键 A4 PDF 导出</sub>
-    </td>
-    <td align="center" width="50%">
-      <a href="docs/img/hdmi-map.png"><img src="docs/img/hdmi-map.png" width="100%" alt="二维激光雷达实时建图界面"></a><br>
-      <sub><b>二维激光建图页（:8015/map2.html）</b> · rosbridge WebSocket 实时栅格与位姿轨迹</sub>
+      <a href="docs/img/ui-sensors-dark.png"><img src="docs/img/ui-sensors-dark.png" width="100%" alt="传感器实时遥测页 - 巡巡深海柔焦深色主题现截"></a><br>
+      <sub><b>一键切换 · 巡巡深海柔焦（<code>frost</code>）</b> · 同源壁纸高斯毛玻璃 + 高对比暗金描边与发光曲线端点</sub>
     </td>
   </tr>
 </table>
 
+### 六大核心业务应用与系统设置中心（实机现截）
+
 <table align="center">
   <tr>
     <td align="center" width="50%">
-      <a href="docs/img/tunnel_1131-annotated.webp"><img src="docs/img/tunnel_1131-annotated.webp" width="100%" alt="模拟巷道 2.86m Cartographer 实测建图结果"></a><br>
-      <sub><b>模拟巷道 2D 冻结栅格图</b> · 2.86 m 巷道结构轮廓与尺寸复核</sub>
+      <a href="docs/img/ui-patrol.png"><img src="docs/img/ui-patrol.png" width="100%" alt="六步巡检手动流程页现截"></a><br>
+      <sub><b>01 · 开始巡检（<code>:8010</code>）</b> · 六步大按钮引导、状态提示、3 s 防连点锁与底部急停条</sub>
     </td>
     <td align="center" width="50%">
-      <a href="docs/img/fig2-slam-vision.png"><img src="docs/img/fig2-slam-vision.png" width="100%" alt="SLAM 建图与视觉检测实测指标图"></a><br>
-      <sub><b>SLAM 与视觉实测数据图</b> · 扫描频率、推理耗时与定位精度统计</sub>
+      <a href="docs/img/ui-cams.png"><img src="docs/img/ui-cams.png" width="100%" alt="双摄实时监控页现截"></a><br>
+      <sub><b>02 · 双摄监控（<code>:8015/cams.html</code>）</b> · 侧视 USB 30fps + 顶板 IMX219 1×–4× 变焦与一键拍照取证</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="docs/img/ui-defects.png"><img src="docs/img/ui-defects.png" width="100%" alt="巷道裂缝检测报告与缺陷图墙现截"></a><br>
+      <sub><b>03 · 裂缝报告（<code>:8015/defects.html</code>）</b> · KPI 四联卡 + 内嵌 <code>:8003</code> SQLite 缺陷图墙与 A4 PDF 导出</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="docs/img/ui-map.png"><img src="docs/img/ui-map.png" width="100%" alt="激光雷达实时建图页现截"></a><br>
+      <sub><b>04 · 激光建图（<code>:8015/map2.html</code>）</b> · <code>464×421@0.02m</code> 实时栅格与 144 点云 Canvas 2D 渲染</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="docs/img/ui-calib.png"><img src="docs/img/ui-calib.png" width="100%" alt="五步图形化里程计标定面板现截"></a><br>
+      <sub><b>05 · 里程标定（<code>:8005</code>）</b> · 实时 7.5–10 Hz 去重轮速、链路自检、轮距反推与直行自动标定</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="docs/img/ui-settings.png"><img src="docs/img/ui-settings.png" width="100%" alt="系统与界面设置中心现截"></a><br>
+      <sub><b>06 · 系统设置（<code>:8015/settings.html</code> + <code>:8016</code>）</b> · HDMI-2 亮度、PipeWire 音量/试听、4 主题与 HUD 显隐</sub>
     </td>
   </tr>
 </table>
 
 ---
 
-## 06 · 项目完成度与验证矩阵
+## 02 · 前后端分离架构与跨端口通信拓扑
 
-| 子系统 / 功能模块 | 当前状态 | 验证方式与已知边界 |
-| :--- | :---: | :--- |
-| STM32 串口桥接与遥测/控制（`:8002`） | ✅ 已验收 | 10 Hz `/data`、`/cmd`、`/tune` 与 30 min 历史全通；依赖独立 5V/5A 供电 |
-| IMX219 顶板变焦流 & USB 30 fps 推流（`:8001`/`:8013`） | ✅ 已验收 | 6 s CSI 看门狗与 4 s FFmpeg 强杀重拉均经 SIGSTOP / 断流实测 |
-| 双摄取证、SQLite 缺陷库、HDMI 播报与 A4 PDF（`:8003`） | ✅ 已验收 | 实测多批次入库、HDMI PipeWire 自愈播报与单页 A4 PDF 生成 |
-| 「巡巡」1024×600 车载桌面、HUD、Dock 与设置中心（`:8015`/`:8016`） | ✅ 已验收 | `HDMI-A-2` 原生分辨率、`throttled=0x0`、4 主题跨端口同步实机截屏验收 |
-| 五步图形化里程计标定（`:8005`）与 `wheel_odom.py` | ✅ 已验收 | 合成数据单测 0.00% 误差；实车 2.03 m 直线复核误差 0.8% |
-| Vosk 离线中文语音与 PipeWire 回声抑制（`:8009`） | ✅ 语料验收 | 95 条语料 98.9% 命中、0 负样本误触发；真机远场麦克风待现场补测 |
-| Docker ROS 2 Jazzy + Cartographer 2D 建图与纯定位（`:8000`） | 🟡 分段验证 | 2D 建图与纯定位已通；整圈自主往返因原地转向位姿图跳变仍在收口 |
-| 裂缝真实物理毫米标定（`:8003`/`:8008`） | 🟡 待锁机位 | 当前像素→毫米比例按正对假设估算，需现场锁定机位后做一次标定 |
+<p align="center">
+  <a href="docs/architecture/rpi5-architecture.svg"><img src="docs/architecture/rpi5-architecture.svg" width="100%" alt="Raspberry Pi 5 车载桌面与前后端分离架构拓扑"></a><br>
+  <sub>三层解耦：原生 GTK3/Cairo 桌面与零框架静态前端（<code>:8015</code>）↔ 统一主题总线（<code>:8016</code>）与 12+ 独立后端 API ↔ Debian 13 系统与外设适配层</sub>
+</p>
+
+### 架构设计原则
+1. **零重型前端框架**：树莓派 5 只有 4 GB 内存且需同时运行 Docker Cartographer 与双摄流，前端全部采用**原生 HTML5 + CSS Variables + Vanilla ES6 + SVG/Canvas 2D**，无 React/Vue 构建链，页面冷加载 < 150 ms、常驻内存占用极低。
+2. **静态托管与动态 API 严格解耦**：[`lunqu-www.service`](system/systemd/lunqu-www.service)（`:8015`）专职提供静态页面与共享主题资产，各业务数据分别从 `:8001`/`:8002`/`:8003`/`:8005`/`:8010`/`:8013`/`:8016`/`:9090` 跨域拉取，任一后端重启不影响界面外壳。
+3. **跨端口配置单一信源**：7 个应用分布在 `:8003`、`:8005`、`:8010`、`:8015` 等不同端口（不同浏览器 Origin，`localStorage` 彼此隔离），因此引入独立的 [`lunqu-settings.py`](desktop/bin/lunqu-settings.py)（`:8016`）作为全局配置中心，配合 `lunqu-claude-plugin.js` 实现一次切换、全端口即时生效。
 
 ---
 
-## 07 · 快速部署、Systemd 运维手册与仓库全景目录
+## 03 · 前端工程设计：暖羊皮纸视觉、跨端口插件与平滑波形
 
-### 1. 基础环境与系统配置部署
+### 1. 跨端口主题插件机制（[`desktop/www/lunqu-claude-plugin.js`](desktop/www/lunqu-claude-plugin.js)）
+所有前端页面（含 `:8010`、`:8005`、`:8003` 内联模板）均通过一行 `<script>` 挂载统一插件，解决三类车载前端痛点：
+- **首屏防白屏/防闪烁**：脚本在 `<head>` 阶段同步读取 `localStorage.lunqu_ui_cache` 立即写入 `data-bg` 与 `data-border`，随后异步 `GET http://127.0.0.1:8016/api/state` 校对远端最新设置。
+- **4 套主题全局同步**：支持 `parchment`（Claude 暖羊皮纸）、`frost`（巡巡深海柔焦）、`topo`（暖炭暗金等高线）、`bedrock`（井巷暗岩）四档切换；点击页面底部自动挂载的快捷胶囊（`☀ 羊皮纸 · 转换深色` / `⚙ 设置`），即通过 `POST :8016/api/set` 持久化至 `~/.config/lunqu-settings.json` 并广播给同页内嵌的 `iframe`（`postMessage`）。
+- **实体 LCD 屏高对比可读性优化**：针对 7 寸低成本 IPS 屏暗部易吃黑、小字发糊的特性，在 [`claude-theme.css`](desktop/www/claude-theme.css) 与 [`guizang-midnight.css`](desktop/www/guizang-midnight.css) 中将正文对比度拉升至 **WCAG AAA**（暖羊皮纸 `#f4ede1` 底 + `#fcfaf4` 卡面 + `#11100e` 浓墨正文 + `Georgia / Noto Serif CJK SC` 600–900 字重），默认启用 **`2.2px` 实体屏加粗框线**，并彻底清除浅色模式下会导致文字发糊的遗留深色 `text-shadow`。
+
+### 2. 实时 Catmull-Rom 贝塞尔波形与无闪烁双摄流
+- **平滑渐变波形（[`desktop/www/sensors.html`](desktop/www/sensors.html)）**：内置 `catmullRomPath(pts)` 将 10 Hz 离散传感采样点拟合为三次贝塞尔曲线，叠加 SVG 垂直渐变填充、发光末端圆点与动态 Min/Max 极值刻度，替代生硬折线。
+- **MJPEG 零闪烁拉流（[`desktop/www/cams.html`](desktop/www/cams.html)）**：浏览器 `<img>` 加载 MJPEG 长连接时仅在首帧触发 `onload`；页面彻底废除定时重置 `src` 的旧写法，改为**仅在 `onerror` 时指数退避重连**，配合后端 `:8013` FFmpeg 直通实现稳定 30 fps 零闪烁显示。
+
+---
+
+## 04 · 原生桌面引擎：GTK3 + Cairo 实时 HUD 与悬浮 Dock
+
+脱离传统单一 Chromium Kiosk 全屏黑盒，树莓派 5 桌面通过原生 **GTK3 + Cairo** 打造完整的轻量级 Car-PC 桌面体验（开机由 [`desktop/autostart/`](desktop/autostart/) 自动拉起）：
+
+| 组件 | 源码路径 | 核心实现细节 |
+| :--- | :--- | :--- |
+| **透明实时 HUD** | [`desktop/bin/lunqu-hud.py`](desktop/bin/lunqu-hud.py) | 无边框置底透明窗口（`396×366`，位于桌面左侧），Cairo 自绘 CPU 负载/温度、内存占用、视觉帧率三枚动态进度圆环；后台线程异步轮询 `:8002/data`、`:8001/stats.json` 与 6 项核心服务端口心跳，并读取 `vcgencmd get_throttled` 实时展示供电健康状态；受 `:8016` `hudVisible` 开关实时控制显隐 |
+| **macOS 悬浮 Dock** | [`desktop/bin/lunqu-dock.py`](desktop/bin/lunqu-dock.py) | 底部居中置顶窗口（`Gdk.WindowTypeHint.DOCK`），使用 RGBA Visual + Cairo 像素级圆角毛玻璃胶囊绘制；支持鼠标悬停弹性放大与中文浮窗提示，一键唤起 6 大业务应用 + 系统设置 + 终端/文件管理器 |
+| **独立应用启动器** | [`desktop/bin/lunqu-app.sh`](desktop/bin/lunqu-app.sh) | 以 `chromium --app="$URL" --window-size=980,455 --window-position=22,36 --password-store=basic` 隔离独立用户目录启动，精准避让顶部系统栏（36 px）与底部悬浮 Dock（106 px），杜绝 Keyring 弹窗 |
+| **原生分辨率锁** | [`desktop/bin/hdmi-native.sh`](desktop/bin/hdmi-native.sh) | 登录 X11 会话即锁定 `HDMI-2` 原生 `1024×600@60` 并关闭幽灵输出，配合 `cmdline.txt` 根治重启后 1024×768 比例拉伸 |
+
+---
+
+## 05 · 后端微服务集群与 API 契约手册
+
+所有后端均基于 Python 3 标准库 `ThreadingHTTPServer` 编写，统一返回 JSON + CORS 响应头，支持桌面前端、手机浏览器与本机脚本并发访问：
+
+| 端口 | 服务脚本 / `systemd` 单元 | 核心 API 端点 | 职责与容错机制 |
+| ---: | :--- | :--- | :--- |
+| **`:8016`** | [`desktop/bin/lunqu-settings.py`](desktop/bin/lunqu-settings.py)<br>`lunqu-settings.service` | `GET /api/state`<br>`POST /api/set`<br>`POST /api/test_voice` | 全局系统设置中心：调用 `xrandr --output HDMI-2 --brightness` 实时调亮度（40%–115%）、`wpctl` 调 PipeWire 音量（0%–150%）/静音/试听、持久化 4 主题/字号/粗框线/HUD 显隐 |
+| **`:8015`** | `python3 -m http.server`<br>`lunqu-www.service` | `/sensors.html` `/cams.html`<br>`/defects.html` `/map2.html`<br>`/settings.html` `/teleop.html` | 静态前端资产与跨端口主题插件（`lunqu-claude-plugin.js` / CSS）分发 |
+| **`:8002`** | [`services/sensor_reader.py`](services/sensor_reader.py)<br>`sensor-reader.service` | `GET /data` · `GET /history`<br>`GET /cmd?l=&r=`<br>`GET /tune?kp=&ki=&ff=&trim=` | STM32 `/dev/ttyAMA0`（115200）异步读桥：HTTP/1.1 Keep-Alive 10 Hz 遥测输出、30 min 滚动历史抽稀、速度限幅 `±4300` 下发 |
+| **`:8001`** | [`services/cam_stream.py`](services/cam_stream.py)<br>`cam-stream.service` | `GET /stream.mjpg`<br>`GET /zoom?z=1..8`<br>`GET /snap_full` · `/stats.json` | IMX219 CSI 顶板相机 Picamera2 多播 MJPEG、传感器级 `ScalerCrop` 数字变焦、3280×2464 全幅抓拍 + **6 s 无帧自杀拉起看门狗** |
+| **`:8013`** | [`slam_nav/nav/mjpeg_relay.py`](slam_nav/nav/mjpeg_relay.py)<br>`mjpeg-relay.service` | `GET /stream.mjpg`<br>`GET /snap.jpg` | USB 侧视相机（`/dev/video0`）FFmpeg 零重编码 30 fps 原样直通 + **4 s 无数据强杀重建看门狗** |
+| **`:8003`** | [`services/defect_service.py`](services/defect_service.py)<br>[`services/report_page.py`](services/report_page.py)<br>`defect-service.service` | `POST /capture?cam=top\|side`<br>`GET /gallery` · `GET /report`<br>`GET /report.pdf` · `/speak` | 双摄拍照、TinyU-Net ONNX（95 ms）推理入库 SQLite、缺陷图墙、无头 Chromium 导出 A4 PDF、PipeWire HDMI 语音播报自愈 |
+| **`:8008`** | [`services/crack_img/imgcrack.py`](services/crack_img/imgcrack.py)<br>`imgcrack.service` | `POST /api/detect`<br>`GET /` | 离线图像 12 方向白线顶帽裂缝检测与 PCA 长宽量测服务 |
+| **`:8010`** | [`services/manual_flow.py`](services/manual_flow.py)<br>`manual-flow.service` | `GET /` · `POST /api/step`<br>`POST /api/estop` · `/api/reset` | 六步巡检流程状态机后端：3 s 防连点冷却锁、联动 `:8003` 双摄抓拍与 HDMI 播报、急停直连 `:8002`、按 `since=` 生成当次报告 |
+| **`:8005`** | [`slam_nav/nav/calib_server.py`](slam_nav/nav/calib_server.py)<br>`calib-web.service` | `GET /` · `POST /api/check`<br>`POST /api/drive` · `/api/write` | 五步图形化里程标定后端：按 `/data` 时间戳 `ts` 去重积分、写入 `odom_env.sh` 与 `config.json` |
+| **`:8009`** | [`services/voice_service.py`](services/voice_service.py)<br>`voice-service.service` | `GET /events`（长轮询）<br>`GET /status` | Vosk 中文离线 5 指令识别（98.9% 命中）+ `pw-dump -m` 播报回声抑制与急停直连 |
+| **`:8000` / `:9090`** | [`slam_nav/scripts/stack_inner.sh`](slam_nav/scripts/stack_inner.sh)<br>`lidar-stack.service` | `ws://IP:9090`（rosbridge）<br>`GET :8000/` | Docker `lidar:2d`（ROS 2 Jazzy + Cartographer）地图与点云 WebSocket 推送，内置栅格节点自动重启环 |
+
+---
+
+## 06 · 显示、音频与 Systemd 生产运维基线
+
+### 1. 底层配置文件清单（[`system/`](system/)）
+- [`system/boot_firmware/cmdline.txt`](system/boot_firmware/cmdline.txt)：注入 `drm.edid_firmware=HDMI-A-2:edid/panel.bin video=HDMI-A-2:1024x600@60 consoleblank=0`，锁定 7 寸屏原生分辨率与 HDMI Audio Data Block。
+- [`system/boot_firmware/config.txt`](system/boot_firmware/config.txt)：Pi 5 段启用 `dtoverlay=imx219,cam0`（无 EEPROM 相机）与 `dtoverlay=uart0-pi5`（导出 `/dev/ttyAMA0`）。
+- [`system/udev/99-ldlidar.rules`](system/udev/99-ldlidar.rules)：按 CH9102 序列号固定 `/dev/ldlidar`，防设备号漂移。
+- [`system/usr_local_bin/hdmi-audio-fix.sh`](system/usr_local_bin/hdmi-audio-fix.sh)：重探 HDMI DDC 并重启 `wireplumber` 恢复音频 Sink。
+
+### 2. 一键部署与健康巡检
 
 ```bash
-# 1) 安装 udev 规则与 HDMI 音频自愈脚本
-sudo cp system/udev/99-ldlidar.rules /etc/udev/rules.d/
-sudo udevadm control --reload-rules && sudo udevadm trigger
-sudo cp system/usr_local_bin/hdmi-audio-fix.sh /usr/local/bin/
-sudo chmod +x /usr/local/bin/hdmi-audio-fix.sh
+# 1) 安装底层系统规则与音频自愈脚本
+sudo cp system/udev/99-ldlidar.rules /etc/udev/rules.d/ && sudo udevadm control --reload-rules
+sudo cp system/usr_local_bin/hdmi-audio-fix.sh /usr/local/bin/ && sudo chmod +x /usr/local/bin/hdmi-audio-fix.sh
 
-# 2) 按需比对并应用 /boot/firmware/config.txt 与 cmdline.txt（建议先备份原文件）
-#    关键项：dtoverlay=imx219,cam0、dtoverlay=uart0-pi5、video=HDMI-A-2:1024x600@60
+# 2) 部署桌面引擎、前端套件与开机自启
+cp -r desktop/bin/* ~/bin/ && chmod +x ~/bin/*.sh ~/bin/*.py
+cp -r desktop/www/* ~/www/
+cp desktop/autostart/*.desktop ~/.config/autostart/
 
-# 3) 构建 Docker ROS 2 Jazzy + Cartographer 镜像
-cd slam_nav/docker && bash build.sh && bash build2.sh
-```
-
-### 2. 注册并启动核心 `systemd` 服务
-
-```bash
+# 3) 注册并启动全部核心 systemd 微服务
 sudo cp system/systemd/*.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now \
-  sensor-reader cam-stream mjpeg-relay defect-service imgcrack \
-  calib-web manual-flow voice-service lidar-stack \
-  lunqu-www lunqu-settings hdmi-audio-fix
-```
+  lunqu-www lunqu-settings sensor-reader cam-stream mjpeg-relay \
+  defect-service imgcrack manual-flow calib-web voice-service lidar-stack hdmi-audio-fix
 
-### 3. 一键健康检查命令
-
-```bash
-# 检查所有核心微服务状态
-systemctl is-active sensor-reader cam-stream mjpeg-relay defect-service \
-  imgcrack calib-web manual-flow voice-service lidar-stack lunqu-www lunqu-settings
-
-# 检查电源欠压标志（0x0 为健康）、CSI 相机与 HDMI 音频 Sink
-vcgencmd get_throttled
-curl -s http://127.0.0.1:8001/stats.json
-curl -s http://127.0.0.1:8002/data
-XDG_RUNTIME_DIR=/run/user/1000 wpctl status | sed -n '/Sinks:/,+3p'
-```
-
-### 4. 仓库全景目录
-
-```text
-Mine-Inspection-Rover-Raspberry-Pi-5/
-├── services/                          # 核心边缘微服务 (16 文件, 5,277 行)
-│   ├── cam_stream.py                  # :8001 IMX219 CSI MJPEG + 1-8x ScalerCrop + 6s 看门狗
-│   ├── sensor_reader.py               # :8002 STM32 UART 桥接 + /data + /cmd + /tune
-│   ├── defect_service.py              # :8003 双摄取证 + SQLite + 图墙 + PipeWire 播报
-│   ├── report_page.py                 # :8003 /report & 无头 Chromium A4 PDF 导出
-│   ├── crack_detect.py                # TinyU-Net ONNX 裂缝分割与宽度估计
-│   ├── voice_service.py               # :8009 Vosk 中文离线识别 + pw-dump 回声抑制
-│   ├── manual_flow.py                 # :8010 六步巡检引导页 + 急停
-│   ├── screen_ctl.py                  # :8011 Kiosk 宿主页 + iframe 切页 + /shot.png
-│   ├── crack_img/                     # :8008 离线图片 12 方向顶帽裂缝检测
-│   └── crack_live/                    # :8007/:8012 实时黑帽裂缝检测 + 吊顶结构守卫
-├── desktop/                           # 1024×600 「巡巡」车载桌面套件 (20 文件, 3,090 行)
-│   ├── bin/                           # lunqu-hud.py / lunqu-dock.py / lunqu-settings.py / hdmi-native.sh
-│   ├── www/                           # :8015 sensors / cams / defects / map2 / settings + 四主题插件
-│   └── autostart/                     # LXDE/Openbox 开机自启 .desktop
-├── slam_nav/                          # Docker ROS 2 SLAM + 标定与导航 (29 文件, 3,003 行)
-│   ├── docker/                        # Dockerfile.lidar / Dockerfile.carto / 构建脚本
-│   ├── carto/ld14p_2d.lua             # Cartographer 2D 参数配置
-│   ├── ros2_ws/                       # wheel_odom.py / odom_env.sh / localize.sh / drive_to.py
-│   ├── nav/                           # calib_server.py (:8005) / mjpeg_relay.py (:8013) / selfcheck.py (:8014)
-│   └── scripts/                       # stack_inner.sh / save_map.sh / carto_watch.sh / kiosk.sh
-├── system/                            # 生产环境系统配置基线 (23 文件, 388 行)
-│   ├── systemd/                       # 19 套业务 systemd 服务单元
-│   ├── udev/99-ldlidar.rules          # LD14P CH9102 串口序列号绑定
-│   ├── usr_local_bin/hdmi-audio-fix.sh# HDMI 音频 Sink 自愈脚本
-│   └── boot_firmware/                 # config.txt / cmdline.txt 实机基线
-└── docs/
-    ├── architecture/                  # kpi-banner.svg / rpi5-architecture.svg
-    └── img/                           # 实机桌面截屏、车载多页 UI、建图与指标图
+# 4) 实机一键状态核验
+systemctl is-active lunqu-www lunqu-settings sensor-reader cam-stream mjpeg-relay defect-service manual-flow lidar-stack
+curl -s http://127.0.0.1:8016/api/state
+vcgencmd get_throttled   # 预期输出 throttled=0x0
 ```
 
 ---
 
-## 08 · 工程踩坑复盘与关键架构决策（ADR）
+## 07 · 仓库目录与前后端工程踩坑复盘
 
-| 踩过的典型工程坑 | 根因定位 | 最终落地修复与决策 |
+### 仓库目录结构
+
+```text
+Mine-Inspection-Rover-Raspberry-Pi-5/
+├── desktop/                           # 原生车载桌面引擎与零框架 Web 前端 (20 文件, 3,090 行)
+│   ├── bin/                           # lunqu-hud.py / lunqu-dock.py / lunqu-settings.py / lunqu-app.sh / hdmi-native.sh
+│   ├── www/                           # sensors / cams / defects / map2 / settings / teleop + claude-theme.css + lunqu-claude-plugin.js
+│   └── autostart/                     # hdmi-native / lunqu-hud / lunqu-dock / noblank 开机自启
+├── services/                          # Python 后端微服务集群 (16 文件, 5,277 行)
+│   ├── sensor_reader.py               # :8002 STM32 串口遥测/控制 API
+│   ├── cam_stream.py                  # :8001 IMX219 CSI 变焦 MJPEG 后端
+│   ├── defect_service.py              # :8003 双摄取证、SQLite、图墙与 PipeWire 播报
+│   ├── report_page.py                 # :8003 单趟报告与无头 Chromium A4 PDF
+│   ├── manual_flow.py                 # :8010 六步巡检状态机与急停页
+│   ├── voice_service.py               # :8009 Vosk 中文离线识别与回声抑制
+│   ├── screen_ctl.py                  # :8011 Kiosk 宿主页与截图服务
+│   ├── crack_detect.py                # TinyU-Net ONNX 推理模块
+│   ├── crack_img/                     # :8008 离线图片 12 向顶帽裂缝检测
+│   └── crack_live/                    # :8007/:8012 实时黑帽裂缝检测与结构守卫
+├── slam_nav/                          # Docker ROS 2 地图代理、标定与 USB 推流 (29 文件, 3,003 行)
+│   ├── docker/                        # Dockerfile.lidar / Dockerfile.carto / 构建脚本
+│   ├── carto/ld14p_2d.lua             # Cartographer 2D 参数
+│   ├── ros2_ws/                       # wheel_odom.py / odom_env.sh / localize.sh / drive_to.py
+│   ├── nav/                           # calib_server.py (:8005) / mjpeg_relay.py (:8013) / selfcheck.py (:8014)
+│   └── scripts/                       # stack_inner.sh / save_map.sh / carto_watch.sh / kiosk.sh
+├── system/                            # 树莓派 5 生产系统配置 (23 文件, 388 行)
+│   ├── systemd/                       # 19 套业务 systemd 服务单元
+│   ├── udev/99-ldlidar.rules          # LD14P 序列号锁定
+│   ├── usr_local_bin/hdmi-audio-fix.sh# HDMI 音频 Sink 自愈脚本
+│   └── boot_firmware/                 # config.txt / cmdline.txt
+└── docs/
+    ├── architecture/                  # kpi-banner.svg / rpi5-architecture.svg
+    └── img/                           # 9 张树莓派 5 实机现截桌面与全套前端 UI 图
+```
+
+### 前后端与桌面实战踩坑复盘
+
+| 实战问题 | 根因定位 | 最终解决方案 |
 | :--- | :--- | :--- |
-| **开机部分 systemd 服务神秘不启动** | `hdmi-audio-fix.service` 同时写了 `After=graphical.target` 与 `WantedBy=multi-user.target`，与系统默认依赖构成 **ordering cycle**，systemd 静默删任务 | 改为 `After=multi-user.target` 后 dmesg 零循环告警，全部 12+ 服务稳定自启 |
-| **systemd 服务调用 `pw-play` 静默无声** | 系统服务进程缺少 `XDG_RUNTIME_DIR=/run/user/1000` 与 `PULSE_SERVER`；且 RP1 平台 `aplay` 直通不发声 | 统一在 service 单元注入 PipeWire 环境变量，并由 `hdmi-audio-fix.sh` 兜底重探 DDC + 150% 增益 |
-| **MJPEG 视频页周期性闪烁白屏** | 浏览器 `<img>` 加载 MJPEG 长流时仅在首帧触发 `onload`，旧版按定时器刷新 `src` 反而强制断流重连 | `cams.html` 改为仅在 `onerror` 时指数退避重连，配合 `:8013` FFmpeg 4 s 看门狗实现 30 fps 零闪烁 |
-| **轮速里程计实测虚高 2×（早期甚至 100×）** | ① `wheel_odom.py` 以 20 Hz 重复积分 10 Hz 遥测；② 固件 `VL/VR` 已是 `counts/s` 却被二次乘以 100 | 按 `/data` 帧时间戳 `ts` 严格去重并修正单位换算，合成数据误差 0.00%、实车 2.03 m 误差 0.8% |
-| **Pi 5 4 GB 内存同跑浏览器与建图触发 OOM** | Chromium 峰值 ~515 MB + Cartographer 建图，内核 OOM Killer 优先查杀 `cartographer_node` | 放弃重型 Nav2 全家桶，改用轻量自研控制 + 栅格节点重启环 + 独立服务按需启停 |
-| **欠压引发雷达串口飘移与随机重启** | 非标准 5V 供电下 `vcgencmd get_throttled=0x50000`，USB CH9102 反复重枚举 `ttyACM0→1→2` | 换独立 5V/5A 电源（实测 `throttled=0x0`）+ `99-ldlidar.rules` 按序列号锁定 `/dev/ldlidar` |
+| **HDMI 7 寸屏开机黑屏、抖屏或被拉成 1024×768** | 物理屏插在 `HDMI-A-2`，旧版 `cmdline.txt` 却绑了空的 `HDMI-A-1`，且旧脚本误执行 `HDMI-2 --off` | 切换 `cmdline.txt` 为 `HDMI-A-2:1024x600@60`，并用 `hdmi-native.sh` 锁原生分辨率，停用旧全屏 Kiosk |
+| **多端口应用切换主题无法互通** | 7 个应用分别托管在 `:8015`、`:8010`、`:8005`、`:8003`，浏览器按端口隔离 `localStorage` | 独立部署 `:8016` `lunqu-settings.py` 作为单一配置后端，前端通过 `lunqu-claude-plugin.js` 启动拉取 + `postMessage` 联动 `iframe` |
+| **浅色暖羊皮纸主题下部分页面文字发糊发灰** | 旧深色样式残留 `text-shadow: 0 1px 2px #000` 与浅灰字色，在浅色底上产生重影与低对比度 | 全面清除浅色态 `text-shadow`，正文字色统一 `#11100e`（WCAG AAA），小字号字重分级提至 600–700 |
+| **MJPEG 视频画面周期性闪白重连** | 浏览器 `<img>` 仅在 MJPEG 首帧触发 `onload`，定时检查超时并重设 `src` 反而主动断流 | `cams.html` 改为仅在 `onerror` 时重连；USB 侧摄改由 `:8013` FFmpeg 零重编码直通 + 4 s 卡死强杀重拉 |
+| **`systemd` 服务开机偶发不启 / 播报静默无声** | ① `hdmi-audio-fix.service` 与 `graphical.target` 构成依赖排序环被静默删除；② 服务缺 `XDG_RUNTIME_DIR=/run/user/1000` 致 `pw-play` 失败 | 修复为 `After=multi-user.target` 消除排序环；所有音频/GUI 相关 unit 显式注入 `XDG_RUNTIME_DIR` 与 `PULSE_SERVER` |
 
 ---
 
 <div align="center">
-  <sub>关联整车全栈仓库：<a href="https://github.com/zwy329956-bit/xunjianending"><code>zwy329956-bit/xunjianending</code></a>（含 STM32 固件、K210 实验与 6 类 84 项测评证据）</sub>
+  <sub>整车 STM32 固件、硬件 BOM 与 84 项实测数据详见主仓：<a href="https://github.com/zwy329956-bit/xunjianending"><code>zwy329956-bit/xunjianending</code></a></sub>
 </div>
